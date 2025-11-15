@@ -1,0 +1,9 @@
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.Domain\bin\Debug\netstandard2.1\HotelBookingSystem.Domain.deps.json
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.Domain\bin\Debug\netstandard2.1\HotelBookingSystem.Domain.dll
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.Domain\bin\Debug\netstandard2.1\HotelBookingSystem.Domain.pdb
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.Domain\obj\Debug\netstandard2.1\HotelBookingSystem.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.Domain\obj\Debug\netstandard2.1\HotelBookingSystem.Domain.AssemblyInfoInputs.cache
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.Domain\obj\Debug\netstandard2.1\HotelBookingSystem.Domain.AssemblyInfo.cs
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.Domain\obj\Debug\netstandard2.1\HotelBookingSystem.Domain.csproj.CoreCompileInputs.cache
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.Domain\obj\Debug\netstandard2.1\HotelBookingSystem.Domain.dll
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.Domain\obj\Debug\netstandard2.1\HotelBookingSystem.Domain.pdb

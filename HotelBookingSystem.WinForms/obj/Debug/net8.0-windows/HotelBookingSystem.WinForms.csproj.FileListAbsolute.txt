@@ -1,0 +1,14 @@
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\bin\Debug\net8.0-windows\HotelBookingSystem.WinForms.exe
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\bin\Debug\net8.0-windows\HotelBookingSystem.WinForms.deps.json
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\bin\Debug\net8.0-windows\HotelBookingSystem.WinForms.runtimeconfig.json
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\bin\Debug\net8.0-windows\HotelBookingSystem.WinForms.dll
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\bin\Debug\net8.0-windows\HotelBookingSystem.WinForms.pdb
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.AssemblyInfoInputs.cache
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.AssemblyInfo.cs
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.csproj.CoreCompileInputs.cache
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.dll
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\refint\HotelBookingSystem.WinForms.dll
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.pdb
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.genruntimeconfig.cache
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\ref\HotelBookingSystem.WinForms.dll
