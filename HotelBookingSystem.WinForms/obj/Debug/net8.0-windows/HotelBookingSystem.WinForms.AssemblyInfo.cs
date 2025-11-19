@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HotelBookingSystem.WinForms")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d7c152779487d3c431710864b2eedb8ecdb4e624")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af28fb08eba3ccf2be187500d8a7a52f930b4c05")]
 [assembly: System.Reflection.AssemblyProductAttribute("HotelBookingSystem.WinForms")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HotelBookingSystem.WinForms")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
