@@ -22,28 +22,25 @@ namespace HotelBookingSystem.WinForms
                 options.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=HotelBookingDB;Trusted_Connection=True;"));
             
             
-            // services.AddScoped<IHotelService, HotelService>();
-            // services.AddScoped<IBookingService, BookingService>();
-            // services.AddScoped<IAssetService, AssetService>();
-            //
-            //
-            // services.AddTransient<MainForm>();
+            services.AddScoped<IHotelService, HotelService>();
+            services.AddScoped<IBookingService, BookingService>();
+            services.AddScoped<IAssetService, AssetService>();
+            
+            
+            services.AddTransient<MainForm>();
             // services.AddTransient<HotelManagementPresenter>();
             // services.AddTransient<BookingPresenter>();
-            //
-            //
-            // services.AddValidatorsFromAssemblyContaining<CreateBookingValidator>();
-            //
-            //
-            // var serviceProvider = services.BuildServiceProvider();
-            //
-            //
-            // var mainForm = serviceProvider.GetRequiredService<Form1>();
-            //
-            //
-            // Application.EnableVisualStyles();
-            // Application.SetCompatibleTextRenderingDefault(false);
-            // Application.Run(mainForm);
+            
+            
+            //services.AddValidatorsFromAssemblyContaining<CreateBookingValidator>();
+            
+            
+            var serviceProvider = services.BuildServiceProvider();
+            
+            
+            var mainForm = serviceProvider.GetRequiredService<MainForm>();
+            
+            
         }
     }
 }

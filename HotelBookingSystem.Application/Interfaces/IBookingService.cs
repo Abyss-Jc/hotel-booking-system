@@ -11,7 +11,7 @@ namespace HotelBookingSystem.Application.Interfaces
         Task<Booking> CreateBookingAsync(int roomId, int userId, DateTimeOffset
             checkIn, int durationHours, int foodOptionId);
         
-        Task<List<Booking>> GetBookingByUserAsync(int userId);
+        Task<List<Booking>> GetBookingsByUserAsync(int userId);
         
         Task<string> GenerateBookingCodeAsync();
         

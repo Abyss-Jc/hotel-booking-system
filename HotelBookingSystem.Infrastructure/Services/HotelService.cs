@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using HotelBookingSystem.Application.Interfaces;
+using HotelBookingSystem.Application.Validators;
 using HotelBookingSystem.Domain.Entities;
 using HotelBookingSystem.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -35,10 +36,7 @@ public class HotelService : IHotelService
     
     public async Task AddHotelAsync(Hotel hotel)
     {
-        if (string.IsNullOrEmpty(hotel.Name))
-        {
-            throw new ArgumentException("Hotel name cannot be empty.");
-        }
+        HotelValidator.Validate(hotel);
 
         if (await _dbContext.Hotels.AnyAsync(h => h.Name == hotel.Name))
         {
@@ -47,6 +45,7 @@ public class HotelService : IHotelService
         
         hotel.IsActive = true;
         hotel.CreatedAt = DateTimeOffset.UtcNow;
+        
         _dbContext.Hotels.Add(hotel);
         await _dbContext.SaveChangesAsync();
     }
@@ -74,6 +73,19 @@ public class HotelService : IHotelService
         _dbContext.Hotels.Update(existingHotel);
         await _dbContext.SaveChangesAsync();
 
+    }
+
+    public async Task DeleteHotelAsync(int id)
+    {
+        var existingHotel = await _dbContext.Hotels.FindAsync(id);
+        if (existingHotel == null)
+        {
+            throw new KeyNotFoundException("Hotel not found.");
+        }
+        
+        existingHotel.IsActive = false;
+        _dbContext.Hotels.Update(existingHotel);
+        await _dbContext.SaveChangesAsync();
     }
 
 }
