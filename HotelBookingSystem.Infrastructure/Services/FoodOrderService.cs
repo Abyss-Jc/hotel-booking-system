@@ -9,8 +9,6 @@ using HotelBookingSystem.Domain.Entities;
 using HotelBookingSystem.Domain.Enums;
 using HotelBookingSystem.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
-using CreateFoodOrderDto = HotelBookingSystem.Application.CreateFoodOrderDto;
-
 namespace HotelBookingSystem.Infrastructure.Services
 {
     public class FoodOrderService : IFoodOrderService

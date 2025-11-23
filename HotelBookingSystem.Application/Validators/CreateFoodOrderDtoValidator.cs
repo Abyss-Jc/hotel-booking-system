@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using HotelBookingSystem.Application.DTOs;
 
 namespace HotelBookingSystem.Application.Validators
 {

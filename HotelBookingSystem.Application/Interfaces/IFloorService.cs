@@ -7,13 +7,15 @@ namespace HotelBookingSystem.Application.Interfaces
 {
     public interface IFloorService
     {
-        Task<List<FloorDto>> GetAllFloorsByHotelAsync(int hotelId);
+        Task<List<FloorDto>> GetFloorsByHotelAsync(int hotelId);
         Task<FloorDto> GetFloorByIdAsync(int floorId);
-        Task<FloorDto> AddFloorDtoAsync(int hoteId, int flooorNumber, string description);
-        Task UpdateFloorAsync(FloorDto floorDto);
-        
-        
-        
+        Task<FloorDto> AddFloorAsync(int hoteId, string description);
+        Task UpdateFloorAsync(int id, string description);
+
+        Task DeleteFloorAsync(int id);
+
+
+
     }
     
     
