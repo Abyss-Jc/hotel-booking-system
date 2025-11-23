@@ -8,8 +8,10 @@ namespace HotelBookingSystem.Application.Interfaces
     public interface IRoomAssetService
     {
         Task<List<RoomAssetDto>> GetAssetsByRoomAsync(int roomId);
-        Task<RoomAssetDto> UpdateAssetStatusAsync(int roomAssetId, Domain.Enums.AssetStatus newStatus);
+        Task<RoomAssetDto> UpdateAssetStatusAsync(int roomAssetId, AssetStatus newStatus);
         Task AssignAssetToRoomAsync(int roomId, int assetId);
-        Task<List<RoomAssetDto>> GetMaintenanceReportAsync(AssetStatus status);
+        Task<List<RoomAssetDto>> GetAssetsByStatus(AssetStatus status);
+        
+        Task RemoveAssetFromRoomAsync(int roomAssetId);
     }
 }

@@ -54,6 +54,115 @@ namespace HotelBookingSystem.Infrastructure.Services
 
             await _context.SaveChangesAsync();
 
+            return MapToDto(roomAsset);
+        }
+
+        public async Task AssignAssetToRoomAsync(int roomId, int assetId)
+        {
+            
+            var transaction = await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                var room = await _context.Rooms.FindAsync(roomId);
+                if (room == null) throw new KeyNotFoundException("Room not found");
+            
+                var asset = await _context.Assets.FindAsync(assetId);
+                if (asset == null) throw new KeyNotFoundException("Asset not found");
+            
+                var currentCount = await _context.RoomAssets
+                    .CountAsync(ra => ra.RoomId == roomId && ra.AssetId == assetId);
+
+                switch (asset.AssetName)
+                {
+                    case "Bed":
+                        if (currentCount >= 3)
+                            throw new InvalidOperationException("Maximum 3 beds allowed per room");
+                        break;
+                    case "TV":
+                    case "AC":
+                    case "Shower":
+                        if (currentCount >= 1)
+                            throw new InvalidOperationException($"Only 1 {asset.AssetName} allowed per room");
+                        break;
+                    case "Fan":
+                        if (currentCount >= 3)
+                            throw new InvalidOperationException("Maximum 3 fans allowed per room");
+                        break;
+                }
+            
+            
+                var roomAsset = new RoomAsset
+                {
+                    RoomId = roomId,
+                    AssetId = assetId,
+                    AssetStatus = AssetStatus.Working,
+                    LastMaintenanceDate = DateTimeOffset.UtcNow
+                };
+
+                _context.RoomAssets.Add(roomAsset);
+                await _context.SaveChangesAsync();
+            }
+            catch
+            {
+                await transaction.RollbackAsync();
+                throw;
+            }
+        }
+
+        public async Task<List<RoomAssetDto>> GetAssetsByStatus(AssetStatus status)
+        {
+            
+            
+            return await _context.RoomAssets
+                .AsNoTracking()
+                .Where(ra => ra.AssetStatus == status)
+                .Select(ra => MapToDto(ra))
+                .OrderBy(ra => ra.RoomNumber)
+                .ToListAsync();
+        }
+        
+        public async Task RemoveAssetFromRoomAsync(int roomAssetId)
+        {
+            var roomAsset = await _context.RoomAssets
+                .Include(ra => ra.Room)
+                .Include(ra => ra.Asset)
+                .FirstOrDefaultAsync(ra => ra.RoomAssetId == roomAssetId);
+
+            if (roomAsset == null) throw new KeyNotFoundException("Room asset not found");
+
+            
+            var assetId = roomAsset.AssetId;
+            var roomId = roomAsset.RoomId;
+            var asset = roomAsset.Asset;
+            
+            var currentCount = await _context.RoomAssets
+                .CountAsync(ra => ra.RoomId == roomId && ra.AssetId == assetId);
+            
+            switch (asset.AssetName)
+            {
+                case "Bed":
+                    if (currentCount <= 1)
+                        throw new InvalidOperationException("At least one bed must remain in the room");
+                    break;
+                case "TV":
+                case "AC":
+                case "Shower":
+                    throw new InvalidOperationException($"Cannot remove the only {roomAsset.Asset.AssetName} from the room");
+                case "Fan":
+                    if (currentCount <= 1)
+                        throw new InvalidOperationException("At least one fan must remain in the room");
+                    break;
+            }
+            
+            
+            
+            _context.RoomAssets.Remove(roomAsset);
+            await _context.SaveChangesAsync();
+        }
+
+        private RoomAssetDto MapToDto(RoomAsset roomAsset)
+        {
             return new RoomAssetDto
             {
                 RoomAssetId = roomAsset.RoomAssetId,
@@ -65,45 +174,7 @@ namespace HotelBookingSystem.Infrastructure.Services
                 LastMaintenanceDate = roomAsset.LastMaintenanceDate
             };
         }
-
-        public async Task AssignAssetToRoomAsync(int roomId, int assetId)
-        {
-            // Verificar que no exista ya
-            if (await _context.RoomAssets.AnyAsync(ra => ra.RoomId == roomId && ra.AssetId == assetId))
-                throw new InvalidOperationException("Asset already assigned to this room");
-
-            var roomAsset = new RoomAsset
-            {
-                RoomId = roomId,
-                AssetId = assetId,
-                AssetStatus = AssetStatus.Working,
-                LastMaintenanceDate = DateTimeOffset.UtcNow
-            };
-
-            _context.RoomAssets.Add(roomAsset);
-            await _context.SaveChangesAsync();
-        }
-
-        public async Task<List<RoomAssetDto>> GetMaintenanceReportAsync(AssetStatus status)
-        {
-            return await _context.RoomAssets
-                .Include(ra => ra.Asset)
-                .Include(ra => ra.Room)
-                    .ThenInclude(r => r.Floor)
-                    .ThenInclude(f => f.Hotel)
-                .Where(ra => ra.AssetStatus == status)
-                .Select(ra => new RoomAssetDto
-                {
-                    RoomAssetId = ra.RoomAssetId,
-                    RoomId = ra.RoomId,
-                    RoomNumber = ra.Room.RoomNumber,
-                    AssetId = ra.AssetId,
-                    AssetName = ra.Asset.AssetName,
-                    AssetStatus = ra.AssetStatus,
-                    LastMaintenanceDate = ra.LastMaintenanceDate
-                })
-                .OrderBy(ra => ra.RoomNumber)
-                .ToListAsync();
-        }
+        
+        
     }
 }

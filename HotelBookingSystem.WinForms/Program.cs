@@ -25,14 +25,17 @@ namespace HotelBookingSystem.WinForms
             services.AddScoped<IHotelService, HotelService>();
             services.AddScoped<IBookingService, BookingService>();
             services.AddScoped<IAssetService, AssetService>();
+            services.AddTransient<IRoomAssetService, RoomAssetService>();
+            // services.AddTransient<IRoomService, RoomService>();
+            services.AddScoped<IFloorService, FloorService>();
+            services.AddScoped<IFoodOrderService, FoodOrderService>();
             
             
             services.AddTransient<MainForm>();
-            // services.AddTransient<HotelManagementPresenter>();
-            // services.AddTransient<BookingPresenter>();
             
             
-            //services.AddValidatorsFromAssemblyContaining<CreateBookingValidator>();
+            
+            
             
             
             var serviceProvider = services.BuildServiceProvider();

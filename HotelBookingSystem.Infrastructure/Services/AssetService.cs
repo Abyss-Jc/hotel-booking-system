@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using HotelBookingSystem.Application.DTOs;
 using HotelBookingSystem.Application.Interfaces;
 using HotelBookingSystem.Domain.Entities;
 using HotelBookingSystem.Domain.Enums;
@@ -25,19 +26,76 @@ namespace HotelBookingSystem.Infrastructure.Services
                 .OrderBy(a => a.AssetName)
                 .ToListAsync();
         }
-
-        public async Task UpdateAssetStatusAsync(int roomAssetId, AssetStatus newStatus)
+        
+        
+        public async Task<AssetDto?> GetAssetByIdAsync(int id)
         {
-            var roomAsset = await _context.RoomAssets
-                .Include(ra => ra.Asset)
-                .FirstOrDefaultAsync(ra => ra.RoomAssetId == roomAssetId);
+            var asset = await _context.Assets.FindAsync(id);
+            if (asset == null) return null;
 
-            if (roomAsset == null)
-                throw new KeyNotFoundException("Room asset not found");
+            return new AssetDto
+            {
+                AssetId = asset.AssetId,
+                AssetName = asset.AssetName,
+                Description = asset.Description
+            };
+        }
 
-            roomAsset.AssetStatus = newStatus;
-            roomAsset.LastMaintenanceDate = DateTimeOffset.UtcNow;
+        public async Task<AssetDto> AddAssetAsync(CreateAssetDto dto)
+        {
+            if (string.IsNullOrEmpty(dto.AssetName))
+                throw new Exception("Asset name cannot be empty");
+            
+            if (await _context.Assets.AnyAsync(a => a.AssetName == dto.AssetName))
+                throw new Exception("Asset already exists");
+            
+            var asset = new Asset
+            {
+                AssetName = dto.AssetName,
+                Description = dto.Description,
+                CreatedAt = DateTimeOffset.UtcNow
+            };
+            _context.Assets.Add(asset);
+            await _context.SaveChangesAsync();
+            
+            return new AssetDto
+            {
+                AssetId = asset.AssetId,
+                AssetName = asset.AssetName,
+                Description = asset.Description
+            };
+        }
 
+
+        public async Task UpdateAssetAsync(int id, CreateAssetDto dto)
+        {
+            
+            var asset = await _context.Assets.FindAsync(id);
+            if (asset == null)
+                throw new KeyNotFoundException("Asset not found");
+            
+            if(await _context.Assets.AnyAsync(a => a.AssetName == dto.AssetName))
+                throw new Exception($"Asset '{dto.AssetName}' already exists");
+            
+            asset.AssetName = dto.AssetName;
+            asset.Description = dto.Description;
+            await _context.SaveChangesAsync();
+            
+            
+        }
+        
+        public async Task DeleteAssetAsync(int id)
+        {
+            var asset = await _context.Assets
+                .Include(a => a.RoomAssets)
+                .FirstOrDefaultAsync(a => a.AssetId == id);
+            if (asset == null)
+                throw new KeyNotFoundException("Asset not found");
+            
+            if (asset.RoomAssets.Any())
+                throw new Exception("Cannot delete asset assigned to rooms");
+            
+            _context.Assets.Remove(asset);
             await _context.SaveChangesAsync();
         }
     }

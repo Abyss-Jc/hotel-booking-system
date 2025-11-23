@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SeedTool")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+522080f96416ec84856205a2aa0268ce68664bc4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fbab8d2eebaa2bd1292cae954ec30cd02231bb76")]
 [assembly: System.Reflection.AssemblyProductAttribute("SeedTool")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SeedTool")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
