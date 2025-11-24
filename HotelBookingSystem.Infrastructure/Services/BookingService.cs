@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿
 using HotelBookingSystem.Application.Interfaces;
 using HotelBookingSystem.Domain.Entities;
 using HotelBookingSystem.Domain.Enums;
@@ -106,6 +103,69 @@ namespace HotelBookingSystem.Infrastructure.Services
             }
 
             return code;
+        }
+        
+        public async Task CancelBookingAsync(int bookingId)
+        {
+            var booking = await _context.Bookings.FindAsync(bookingId);
+            if (booking == null)
+                throw new KeyNotFoundException("Booking not found");
+
+            if (booking.BookingStatus == BookingStatus.Cancelled)
+                throw new InvalidOperationException("Booking is already cancelled");
+
+            booking.BookingStatus = BookingStatus.Cancelled;
+            
+
+            await _context.SaveChangesAsync();
+        }
+        
+        public async Task<Booking> GetBookingByCodeAsync(string bookingCode)
+        {
+            var booking = await _context.Bookings
+                .Include(b => b.Room)
+                .ThenInclude(r => r.Floor)
+                .ThenInclude(f => f.Hotel)
+                .Include(b => b.FoodOption)
+                .FirstOrDefaultAsync(b => b.BookingCode == bookingCode);
+
+            if (booking == null)
+                throw new KeyNotFoundException("Booking not found");
+
+            return booking;
+        }
+        
+        public async Task CompleteBookingAsync(int bookingId)
+        {
+            var booking = await _context.Bookings.FindAsync(bookingId);
+            if (booking == null)
+                throw new KeyNotFoundException("Booking not found");
+
+            if (booking.BookingStatus != BookingStatus.Active)
+                throw new InvalidOperationException("Only active bookings can be completed");
+
+            booking.BookingStatus = BookingStatus.Completed;
+
+            await _context.SaveChangesAsync();
+        }
+
+        public async Task<List<Booking>> GetActiveBookingsByHotel(int hotelId)
+        {
+            if(!await _context.Hotels.AnyAsync(h => h.HotelId == hotelId))
+                throw new KeyNotFoundException("Hotel not found");
+            
+            return await _context.Bookings
+                .Include(b => b.Room)
+                .ThenInclude(r => r.Floor)
+                .ThenInclude(f => f.Hotel)
+                .Include(b => b.FoodOption)
+                .Where(b => b.Room.Floor.HotelId == hotelId && b.BookingStatus == BookingStatus.Active)
+                .OrderBy(b => b.CheckInDate)
+                .ToListAsync();
+                
+                
+            
+            
         }
     }
 }

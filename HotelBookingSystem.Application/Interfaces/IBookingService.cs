@@ -15,7 +15,17 @@ namespace HotelBookingSystem.Application.Interfaces
         
         Task<string> GenerateBookingCodeAsync();
         
+        Task CancelBookingAsync(int bookingId);
         
+        Task<Booking> GetBookingByCodeAsync(string bookingCode);
         
+        Task CompleteBookingAsync(int bookingId);
+
+        Task<List<Booking>> GetActiveBookingsByHotel(int hotelId);
+
+
+
+
+
     }
 }

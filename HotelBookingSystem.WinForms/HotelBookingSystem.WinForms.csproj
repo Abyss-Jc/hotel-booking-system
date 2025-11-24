@@ -29,4 +29,9 @@
       </Compile>
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Forms\" />
+      <Folder Include="Presenters\" />
+    </ItemGroup>
+
 </Project>
