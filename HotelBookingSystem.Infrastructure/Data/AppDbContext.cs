@@ -27,15 +27,15 @@ namespace HotelBookingSystem.Infrastructure.Data
          {
          }
 
-        //Connection String if DI is not used
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                
-                optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=HotelBookingDB;Trusted_Connection=True;");
-            }
-        }
+        
+        // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        // {
+        //     if (!optionsBuilder.IsConfigured)
+        //     {
+        //         
+        //         optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=HotelBookingDB;Trusted_Connection=True;");
+        //     }
+        // }
 
         //Model Configuration
         protected override void OnModelCreating(ModelBuilder modelBuilder)
