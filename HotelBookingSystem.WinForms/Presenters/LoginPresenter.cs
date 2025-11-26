@@ -37,12 +37,16 @@ using HotelBookingSystem.WinForms.Views;
                 if (string.IsNullOrWhiteSpace(_view.Username))
                 {
                     _view.ErrorMessage = "Username is required";
+                    _view.Username = string.Empty;
+                    _view.Password = string.Empty;
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(_view.Password))
                 {
                     _view.ErrorMessage = "Password is required";
+                    _view.Username = string.Empty;
+                    _view.Password = string.Empty;
                     return;
                 }
 
@@ -52,6 +56,8 @@ using HotelBookingSystem.WinForms.Views;
                 if (user == null)
                 {
                     _view.ErrorMessage = "Invalid username or password";
+                    _view.Username = string.Empty;
+                    _view.Password = string.Empty;
                     return;
                 }
 
