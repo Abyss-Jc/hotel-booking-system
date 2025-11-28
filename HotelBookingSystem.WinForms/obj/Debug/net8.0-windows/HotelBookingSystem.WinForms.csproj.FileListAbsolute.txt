@@ -61,3 +61,5 @@ C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\o
 C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.Forms.FormLogin.resources
 C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.csproj.GenerateResource.cache
 C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.Properties.Resources.resources
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.Forms.FormAdminDashboard.resources
+C:\Users\User\MainRepoDirectory\HotelBookingSystem\HotelBookingSystem.WinForms\obj\Debug\net8.0-windows\HotelBookingSystem.WinForms.Forms.FormCustomerDashboard.resources
