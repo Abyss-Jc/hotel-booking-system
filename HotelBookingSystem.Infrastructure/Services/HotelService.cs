@@ -1,6 +1,7 @@
 ﻿
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using HotelBookingSystem.Application.DTOs;
 using HotelBookingSystem.Application.Interfaces;
 using HotelBookingSystem.Application.Validators;
 using HotelBookingSystem.Domain.Entities;
@@ -25,6 +26,15 @@ public class HotelService : IHotelService
             .Include(h => h.Floors)
             .Where(h => h.IsActive)
             .ToListAsync();
+    }
+    
+    public async Task<List<HotelDto>> GetAllHotelsDtoAsync()
+    {
+        var hotels = await _dbContext.Hotels
+            .Where(h => h.IsActive)
+            .ToListAsync();
+        
+        return hotels.Select(ToDto).ToList();
     }
     
     public async Task<Hotel?> GetHotelByIdAsync(int id)
@@ -87,5 +97,20 @@ public class HotelService : IHotelService
         _dbContext.Hotels.Update(existingHotel);
         await _dbContext.SaveChangesAsync();
     }
+    
+    private static HotelDto ToDto(Hotel entity)
+    {
+        return new HotelDto
+        {
+            HotelId = entity.HotelId,
+            Name = entity.Name,
+            Address = entity.Address,
+            ContactPhone = entity.ContactPhone,
+            Email = entity.Email,
+            DefaultBookingHours = entity.DefaultBookingHours,
+            IsActive = entity.IsActive
+        };
+    }
+
 
 }
