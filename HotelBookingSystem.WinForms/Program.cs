@@ -37,6 +37,10 @@ using Microsoft.Extensions.DependencyInjection;
             services.AddTransient<IFloorService, FloorService>();
             services.AddTransient<IRoomAssetService, RoomAssetService>();
             services.AddTransient<IRoomService, RoomService>();
+            // En Program.cs
+            services.AddTransient<IRoomTypeService, RoomTypeService>();
+            // services.AddTransient<IFoodOptionService, FoodOptionService>();
+            
 
             // Forms (Singleton para navegación)
             services.AddTransient<FormLogin>();

@@ -1,5 +1,5 @@
-﻿
-using HotelBookingSystem.Application.Interfaces;
+﻿using HotelBookingSystem.Application.Interfaces;
+using HotelBookingSystem.Application.DTOs;
 using HotelBookingSystem.Domain.Entities;
 using HotelBookingSystem.Domain.Enums;
 using HotelBookingSystem.Infrastructure.Data;
@@ -16,7 +16,24 @@ namespace HotelBookingSystem.Infrastructure.Services
             _context = context;
         }
 
-        public async Task<Booking> CreateBookingAsync(int roomId, int userId, DateTimeOffset checkIn, int durationHours,
+        private static BookingDto MapToDto(Booking b) => new BookingDto
+        {
+            BookingId = b.BookingId,
+            BookingCode = b.BookingCode,
+            UserId = b.UserId,
+            RoomId = b.RoomId,
+            RoomNumber = b.Room?.RoomNumber,
+            HotelId = b.Room?.Floor?.Hotel?.HotelId ?? 0,
+            HotelName = b.Room?.Floor?.Hotel?.Name,
+            FoodOptionId = b.FoodOptionId,
+            FoodOptionName = b.FoodOption?.OptionName,
+            CheckInDate = b.CheckInDate,
+            CheckOutDate = b.CheckOutDate,
+            DurationHours = b.DurationHours,
+            BookingStatus = b.BookingStatus.ToString()
+        };
+
+        public async Task<BookingDto> CreateBookingAsync(int roomId, int userId, DateTimeOffset checkIn, int durationHours,
             int foodOptionId)
         {
             if (durationHours <= 0)
@@ -32,6 +49,8 @@ namespace HotelBookingSystem.Infrastructure.Services
             {
                 var room = await _context.Rooms
                     .Include(r => r.Bookings)
+                    .Include(r => r.Floor)
+                        .ThenInclude(f => f.Hotel)
                     .FirstOrDefaultAsync(r => r.RoomId == roomId);
 
                 if (room == null)
@@ -73,7 +92,18 @@ namespace HotelBookingSystem.Infrastructure.Services
                 _context.Bookings.Add(booking);
                 await _context.SaveChangesAsync();
 
-                return booking;
+                // cargar relaciones mínimas para DTO
+                await _context.Entry(booking).Reference(b => b.FoodOption).LoadAsync();
+                await _context.Entry(booking).Reference(b => b.Room).LoadAsync();
+                if (booking.Room != null)
+                {
+                    await _context.Entry(booking.Room).Reference(r => r.Floor).LoadAsync();
+                    if (booking.Room.Floor != null)
+                        await _context.Entry(booking.Room.Floor).Reference(f => f.Hotel).LoadAsync();
+                }
+
+                await transaction.CommitAsync();
+                return MapToDto(booking);
             }
             catch
             {
@@ -82,15 +112,31 @@ namespace HotelBookingSystem.Infrastructure.Services
             }
         }
 
-        public async Task<List<Booking>> GetBookingsByUserAsync(int userId)
+        public async Task<List<BookingDto>> GetBookingsByUserAsync(int userId)
         {
             return await _context.Bookings
                 .Include(b => b.Room)
-                .ThenInclude(r => r.Floor)
-                .ThenInclude(f => f.Hotel)
+                    .ThenInclude(r => r.Floor)
+                        .ThenInclude(f => f.Hotel)
                 .Include(b => b.FoodOption)
                 .Where(b => b.UserId == userId && b.BookingStatus != BookingStatus.Cancelled)
                 .OrderByDescending(b => b.CreatedAt)
+                .Select(b => new BookingDto
+                {
+                    BookingId = b.BookingId,
+                    BookingCode = b.BookingCode,
+                    UserId = b.UserId,
+                    RoomId = b.RoomId,
+                    RoomNumber = b.Room.RoomNumber,
+                    HotelId = b.Room.Floor.Hotel.HotelId,
+                    HotelName = b.Room.Floor.Hotel.Name,
+                    FoodOptionId = b.FoodOptionId,
+                    FoodOptionName = b.FoodOption != null ? b.FoodOption.OptionName : null,
+                    CheckInDate = b.CheckInDate,
+                    CheckOutDate = b.CheckOutDate,
+                    DurationHours = b.DurationHours,
+                    BookingStatus = b.BookingStatus.ToString()
+                })
                 .ToListAsync();
         }
 
@@ -104,7 +150,7 @@ namespace HotelBookingSystem.Infrastructure.Services
 
             return code;
         }
-        
+
         public async Task CancelBookingAsync(int bookingId)
         {
             var booking = await _context.Bookings.FindAsync(bookingId);
@@ -115,26 +161,26 @@ namespace HotelBookingSystem.Infrastructure.Services
                 throw new InvalidOperationException("Booking is already cancelled");
 
             booking.BookingStatus = BookingStatus.Cancelled;
-            
+
 
             await _context.SaveChangesAsync();
         }
-        
-        public async Task<Booking> GetBookingByCodeAsync(string bookingCode)
+
+        public async Task<BookingDto> GetBookingByCodeAsync(string bookingCode)
         {
             var booking = await _context.Bookings
                 .Include(b => b.Room)
-                .ThenInclude(r => r.Floor)
-                .ThenInclude(f => f.Hotel)
+                    .ThenInclude(r => r.Floor)
+                        .ThenInclude(f => f.Hotel)
                 .Include(b => b.FoodOption)
                 .FirstOrDefaultAsync(b => b.BookingCode == bookingCode);
 
             if (booking == null)
                 throw new KeyNotFoundException("Booking not found");
 
-            return booking;
+            return MapToDto(booking);
         }
-        
+
         public async Task CompleteBookingAsync(int bookingId)
         {
             var booking = await _context.Bookings.FindAsync(bookingId);
@@ -149,23 +195,35 @@ namespace HotelBookingSystem.Infrastructure.Services
             await _context.SaveChangesAsync();
         }
 
-        public async Task<List<Booking>> GetActiveBookingsByHotel(int hotelId)
+        public async Task<List<BookingDto>> GetActiveBookingsByHotel(int hotelId)
         {
-            if(!await _context.Hotels.AnyAsync(h => h.HotelId == hotelId))
+            if (!await _context.Hotels.AnyAsync(h => h.HotelId == hotelId))
                 throw new KeyNotFoundException("Hotel not found");
-            
+
             return await _context.Bookings
                 .Include(b => b.Room)
-                .ThenInclude(r => r.Floor)
-                .ThenInclude(f => f.Hotel)
+                    .ThenInclude(r => r.Floor)
+                        .ThenInclude(f => f.Hotel)
                 .Include(b => b.FoodOption)
                 .Where(b => b.Room.Floor.HotelId == hotelId && b.BookingStatus == BookingStatus.Active)
                 .OrderBy(b => b.CheckInDate)
+                .Select(b => new BookingDto
+                {
+                    BookingId = b.BookingId,
+                    BookingCode = b.BookingCode,
+                    UserId = b.UserId,
+                    RoomId = b.RoomId,
+                    RoomNumber = b.Room.RoomNumber,
+                    HotelId = b.Room.Floor.Hotel.HotelId,
+                    HotelName = b.Room.Floor.Hotel.Name,
+                    FoodOptionId = b.FoodOptionId,
+                    FoodOptionName = b.FoodOption != null ? b.FoodOption.OptionName : null,
+                    CheckInDate = b.CheckInDate,
+                    CheckOutDate = b.CheckOutDate,
+                    DurationHours = b.DurationHours,
+                    BookingStatus = b.BookingStatus.ToString()
+                })
                 .ToListAsync();
-                
-                
-            
-            
         }
     }
 }

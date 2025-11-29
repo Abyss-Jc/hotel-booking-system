@@ -31,4 +31,34 @@ public partial class FormCustomerDashboard : Form
     {
 
     }
+
+    private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
+    {
+
+    }
+
+    private void label6_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblBooking_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void label8_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblCheckInDate_Click(object sender, EventArgs e)
+    {
+
+    }
 }

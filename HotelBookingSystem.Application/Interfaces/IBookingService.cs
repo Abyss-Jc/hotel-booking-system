@@ -1,31 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using HotelBookingSystem.Domain.Entities;
+using HotelBookingSystem.Application.DTOs;
 
 namespace HotelBookingSystem.Application.Interfaces
 {
     public interface IBookingService
     {
-        
-        Task<Booking> CreateBookingAsync(int roomId, int userId, DateTimeOffset
-            checkIn, int durationHours, int foodOptionId);
-        
-        Task<List<Booking>> GetBookingsByUserAsync(int userId);
-        
+        Task<BookingDto> CreateBookingAsync(int roomId, int userId, DateTimeOffset checkIn, int durationHours, int foodOptionId);
+        Task<List<BookingDto>> GetBookingsByUserAsync(int userId);
         Task<string> GenerateBookingCodeAsync();
-        
         Task CancelBookingAsync(int bookingId);
-        
-        Task<Booking> GetBookingByCodeAsync(string bookingCode);
-        
+        Task<BookingDto> GetBookingByCodeAsync(string bookingCode);
         Task CompleteBookingAsync(int bookingId);
-
-        Task<List<Booking>> GetActiveBookingsByHotel(int hotelId);
-
-
-
-
-
+        Task<List<BookingDto>> GetActiveBookingsByHotel(int hotelId);
     }
 }

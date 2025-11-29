@@ -1,5 +1,6 @@
-﻿
+﻿// csharp
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using HotelBookingSystem.Application.DTOs;
 using HotelBookingSystem.Application.Interfaces;
@@ -8,109 +9,118 @@ using HotelBookingSystem.Domain.Entities;
 using HotelBookingSystem.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
-
-
-namespace HotelBookingSystem.Infrastructure.Services;
-
-public class HotelService : IHotelService
+namespace HotelBookingSystem.Infrastructure.Services
 {
-    private readonly AppDbContext _dbContext;
-    public HotelService(AppDbContext dbContext)
+    public class HotelService : IHotelService
     {
-        _dbContext = dbContext;
-    }
-    
-    public async Task<List<Hotel>> GetAllHotelsAsync()
-    {
-        return await _dbContext.Hotels
-            .Include(h => h.Floors)
-            .Where(h => h.IsActive)
-            .ToListAsync();
-    }
-    
-    public async Task<List<HotelDto>> GetAllHotelsDtoAsync()
-    {
-        var hotels = await _dbContext.Hotels
-            .Where(h => h.IsActive)
-            .ToListAsync();
-        
-        return hotels.Select(ToDto).ToList();
-    }
-    
-    public async Task<Hotel?> GetHotelByIdAsync(int id)
-    {
-        return await _dbContext.Hotels
-            .Include(h => h.Floors)
-            .FirstOrDefaultAsync(h => h.HotelId == id);
-    }
-    
-    public async Task AddHotelAsync(Hotel hotel)
-    {
-        HotelValidator.Validate(hotel);
+        private readonly AppDbContext _dbContext;
 
-        if (await _dbContext.Hotels.AnyAsync(h => h.Name == hotel.Name))
+        public HotelService(AppDbContext dbContext)
         {
-            throw new InvalidOperationException("A hotel with the same name already exists.");
+            _dbContext = dbContext;
         }
-        
-        hotel.IsActive = true;
-        hotel.CreatedAt = DateTimeOffset.UtcNow;
-        
-        _dbContext.Hotels.Add(hotel);
-        await _dbContext.SaveChangesAsync();
-    }
 
-    public async Task UpdateHotelAsync(Hotel hotel)
-    {
-        if(hotel.HotelId <= 0)
-        {
-            throw new ArgumentException("Invalid hotel ID.");
-        }
         
-        var existingHotel = await _dbContext.Hotels.FindAsync(hotel.HotelId);
-        if (existingHotel == null)
+        public async Task<List<Hotel>> GetAllHotelsAsync()
         {
-            throw new KeyNotFoundException("Hotel not found.");
+            return await _dbContext.Hotels
+                .Where(h => h.IsActive)
+                .Include(h => h.Floors)
+                .AsNoTrackingWithIdentityResolution()
+                .ToListAsync();
         }
+
         
-        existingHotel.Name = hotel.Name;
-        existingHotel.Address = hotel.Address;
-        existingHotel.ContactPhone = hotel.ContactPhone;
-        existingHotel.Email = hotel.Email;
-        existingHotel.DefaultBookingHours = hotel.DefaultBookingHours;
+        public async Task<List<HotelDto>> GetAllHotelsDtoAsync()
+        {
+            return await _dbContext.Hotels
+                .Where(h => h.IsActive)
+                .AsNoTracking()
+                .Select(h => new HotelDto
+                {
+                    HotelId = h.HotelId,
+                    Name = h.Name,
+                    Address = h.Address,
+                    ContactPhone = h.ContactPhone,
+                    Email = h.Email,
+                    DefaultBookingHours = h.DefaultBookingHours,
+                    IsActive = h.IsActive
+                })
+                .ToListAsync();
+        }
+
+        
+        public async Task<Hotel?> GetHotelByIdAsync(int id)
+        {
+            return await _dbContext.Hotels
+                .Include(h => h.Floors)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(h => h.HotelId == id);
+        }
+
+        public async Task AddHotelAsync(Hotel hotel)
+        {
+            HotelValidator.Validate(hotel);
+
             
-            
-        _dbContext.Hotels.Update(existingHotel);
-        await _dbContext.SaveChangesAsync();
+            var name = hotel.Name.Trim();
+            var exists = await _dbContext.Hotels
+                .AnyAsync(h => h.Name.ToLower() == name.ToLower());
+            if (exists)
+                throw new InvalidOperationException("A hotel with the same name already exists.");
 
-    }
+            hotel.Name = name;
+            hotel.IsActive = true;
+            hotel.CreatedAt = DateTimeOffset.UtcNow;
 
-    public async Task DeleteHotelAsync(int id)
-    {
-        var existingHotel = await _dbContext.Hotels.FindAsync(id);
-        if (existingHotel == null)
-        {
-            throw new KeyNotFoundException("Hotel not found.");
+            _dbContext.Hotels.Add(hotel);
+            await _dbContext.SaveChangesAsync();
         }
-        
-        existingHotel.IsActive = false;
-        _dbContext.Hotels.Update(existingHotel);
-        await _dbContext.SaveChangesAsync();
-    }
-    
-    private static HotelDto ToDto(Hotel entity)
-    {
-        return new HotelDto
+
+        public async Task UpdateHotelAsync(Hotel hotel)
         {
-            HotelId = entity.HotelId,
-            Name = entity.Name,
-            Address = entity.Address,
-            ContactPhone = entity.ContactPhone,
-            Email = entity.Email,
-            DefaultBookingHours = entity.DefaultBookingHours,
-            IsActive = entity.IsActive
-        };
+            if (hotel.HotelId <= 0)
+                throw new ArgumentException("Invalid hotel ID.");
+
+            HotelValidator.Validate(hotel);
+
+            var existingHotel = await _dbContext.Hotels.FindAsync(hotel.HotelId);
+            if (existingHotel == null)
+                throw new KeyNotFoundException("Hotel not found.");
+
+            var newName = hotel.Name.Trim();
+            var duplicated = await _dbContext.Hotels
+                .AnyAsync(h => h.HotelId != hotel.HotelId && h.Name.ToLower() == newName.ToLower());
+            if (duplicated)
+                throw new InvalidOperationException("A hotel with the same name already exists.");
+
+            existingHotel.Name = newName;
+            existingHotel.Address = hotel.Address;
+            existingHotel.ContactPhone = hotel.ContactPhone;
+            existingHotel.Email = hotel.Email;
+            existingHotel.DefaultBookingHours = hotel.DefaultBookingHours;
+            
+
+            
+            await _dbContext.SaveChangesAsync();
+        }
+
+        public async Task DeleteHotelAsync(int id)
+        {
+            if (id <= 0)
+                throw new ArgumentException("Invalid hotel ID.");
+
+            var existingHotel = await _dbContext.Hotels.FindAsync(id);
+            if (existingHotel == null)
+                throw new KeyNotFoundException("Hotel not found.");
+
+            if (!existingHotel.IsActive)
+                return; // ya está inactivo
+
+            existingHotel.IsActive = false;
+            
+
+            await _dbContext.SaveChangesAsync();
+        }
     }
-
-
 }

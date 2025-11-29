@@ -164,7 +164,7 @@ namespace HotelBookingSystem.Infrastructure.Data
                 .HasIndex(b => b.BookingCode)
                 .IsUnique();
 
-            // Composite Keys
+
             
             modelBuilder.Entity<UserRole>()
                 .HasIndex(ur => new { ur.UserId, ur.RoleId })
