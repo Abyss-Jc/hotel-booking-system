@@ -21,12 +21,21 @@ namespace HotelBookingSystem.Infrastructure.Services
         }
 
         
-        public async Task<List<Hotel>> GetAllHotelsAsync()
+        public async Task<List<HotelDto>> GetAllHotelsAsync()
         {
             return await _dbContext.Hotels
                 .Where(h => h.IsActive)
-                .Include(h => h.Floors)
-                .AsNoTrackingWithIdentityResolution()
+                .AsNoTracking()
+                .Select(h => new HotelDto
+                {
+                    HotelId = h.HotelId,
+                    Name = h.Name,
+                    Address = h.Address,
+                    ContactPhone = h.ContactPhone,
+                    Email = h.Email,
+                    DefaultBookingHours = h.DefaultBookingHours,
+                    IsActive = h.IsActive
+                })
                 .ToListAsync();
         }
 

@@ -1,12 +1,11 @@
 ﻿// HotelBookingSystem.WinForms/Presenters/LoginPresenter.cs
 using System;
-namespace HotelBookingSystem.WinForms.Presenters;
-using System.Threading.Tasks;
-using HotelBookingSystem.Application.DTOs;
 using HotelBookingSystem.Application.Interfaces;
+using HotelBookingSystem.Application.DTOs;
 using HotelBookingSystem.WinForms.Views;
 
-
+namespace HotelBookingSystem.WinForms.Presenters
+{
     public class LoginPresenter
     {
         private readonly ILoginView _view;
@@ -16,12 +15,10 @@ using HotelBookingSystem.WinForms.Views;
         {
             _view = view;
             _userService = userService;
-            
-            // Suscribir eventos
+
             _view.LoginClick += OnLoginAsync;
             _view.CancelClick += OnCancel;
-            
-            // Limpiar mensaje de error cuando escriben
+
             _view.Username = string.Empty;
             _view.Password = string.Empty;
             _view.ErrorMessage = string.Empty;
@@ -33,48 +30,43 @@ using HotelBookingSystem.WinForms.Views;
             {
                 _view.ErrorMessage = string.Empty;
 
-                // Validar campos vacíos
                 if (string.IsNullOrWhiteSpace(_view.Username))
                 {
                     _view.ErrorMessage = "Username is required";
-                    _view.Username = string.Empty;
-                    _view.Password = string.Empty;
+                    ResetFields();
                     return;
                 }
 
                 if (string.IsNullOrWhiteSpace(_view.Password))
                 {
                     _view.ErrorMessage = "Password is required";
-                    _view.Username = string.Empty;
-                    _view.Password = string.Empty;
+                    ResetFields();
                     return;
                 }
 
-                // Llamar al servicio
                 var user = await _userService.AuthenticateAsync(_view.Username, _view.Password);
 
                 if (user == null)
                 {
                     _view.ErrorMessage = "Invalid username or password";
-                    _view.Username = string.Empty;
-                    _view.Password = string.Empty;
+                    ResetFields();
                     return;
                 }
 
-                // Determinar rol y navegar
+                // Navegación
+                _view.Hide();
                 if (user.Roles.Contains("Admin"))
                 {
-                    _view.Hide();
-                    _view.ShowAdminDashboard();
+                    _view.ShowAdminDashboard(user);
                 }
                 else if (user.Roles.Contains("Customer"))
                 {
-                    _view.Hide();
-                    _view.ShowCustomerDashboard();
+                    _view.ShowCustomerDashboard(user);
                 }
                 else
                 {
                     _view.ErrorMessage = "User has no assigned roles";
+                    _view.Show();
                 }
             }
             catch (Exception ex)
@@ -83,8 +75,15 @@ using HotelBookingSystem.WinForms.Views;
             }
         }
 
+        private void ResetFields()
+        {
+            _view.Username = string.Empty;
+            _view.Password = string.Empty;
+        }
+
         private void OnCancel(object? sender, EventArgs e)
         {
             _view.Close();
         }
     }
+}

@@ -20,8 +20,8 @@ namespace HotelBookingSystem.WinForms.Views
         BookingDto? SelectedBooking { get; }
         
         //Food order details
-        int NewOrderItemName { get; set; }
-        int NewOrderItemQuantity { get; set; }
+        string NewOrderItemName { get; }
+        int NewOrderItemQuantity { get; }
         
         // ComboBox data loading
         void LoadHotels(List<HotelDto> hotels);
@@ -30,7 +30,6 @@ namespace HotelBookingSystem.WinForms.Views
         
         // Results
         void LoadSearchResults(List<RoomDto> rooms);
-        void ClearSearchResults();
         void LoadMyBookings(List<BookingDto> bookings);
         void LoadFoodOrders(List<FoodOrderDto> orders);
         

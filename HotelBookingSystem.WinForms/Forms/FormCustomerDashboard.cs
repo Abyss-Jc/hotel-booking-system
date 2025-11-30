@@ -1,4 +1,10 @@
-﻿namespace HotelBookingSystem.WinForms.Forms;
+﻿using System.ComponentModel;
+using HotelBookingSystem.Application.DTOs;
+using HotelBookingSystem.Application.Interfaces;
+using HotelBookingSystem.WinForms.Presenters;
+using HotelBookingSystem.WinForms.Views;
+
+namespace HotelBookingSystem.WinForms.Forms;
 
 public partial class FormCustomerDashboard : Form
 {
@@ -7,6 +13,9 @@ public partial class FormCustomerDashboard : Form
         InitializeComponent();
     }
 
+  
+    
+    
     private void label1_Click(object sender, EventArgs e)
     {
 

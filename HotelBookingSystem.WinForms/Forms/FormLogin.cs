@@ -1,6 +1,8 @@
-﻿using HotelBookingSystem.Application.Interfaces;
+﻿using HotelBookingSystem.Application.DTOs;
+using HotelBookingSystem.Application.Interfaces;
 using HotelBookingSystem.WinForms.Presenters;
 using HotelBookingSystem.WinForms.Views;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace HotelBookingSystem.WinForms.Forms;
 
@@ -31,7 +33,17 @@ public partial class FormLogin : Form, ILoginView
     public event EventHandler? LoginClick;
     public event EventHandler? CancelClick;
     
-    
+    public void ShowAdminDashboard(UserDto user)
+    {
+        var adminDashboardForm = Program.ServiceProvider.GetRequiredService<FormAdminDashboard>();
+        adminDashboardForm.Show();
+    }
+
+    public void ShowCustomerDashboard(UserDto user)
+    {
+        var customerDashboardForm = Program.ServiceProvider.GetRequiredService<FormCustomerDashboard>();
+        customerDashboardForm.Show();
+    }
     
     
     

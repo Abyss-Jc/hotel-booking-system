@@ -1,5 +1,6 @@
 ﻿// HotelBookingSystem.WinForms/Views/ILoginView.cs
 using System;
+using HotelBookingSystem.Application.DTOs;
 
 namespace HotelBookingSystem.WinForms.Views
 {
@@ -10,11 +11,13 @@ namespace HotelBookingSystem.WinForms.Views
         string ErrorMessage { set; }
         event EventHandler LoginClick;
         event EventHandler CancelClick;
-        
+
         void Show();
         void Hide();
         void Close();
-        void ShowAdminDashboard();
-        void ShowCustomerDashboard();
+
+        
+        void ShowAdminDashboard(UserDto user);
+        void ShowCustomerDashboard(UserDto user);
     }
 }

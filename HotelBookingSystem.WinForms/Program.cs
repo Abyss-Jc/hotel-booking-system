@@ -39,7 +39,7 @@ using Microsoft.Extensions.DependencyInjection;
             services.AddTransient<IRoomService, RoomService>();
             // En Program.cs
             services.AddTransient<IRoomTypeService, RoomTypeService>();
-            // services.AddTransient<IFoodOptionService, FoodOptionService>();
+            services.AddTransient<IFoodOptionService, FoodOptionService>();
             
 
             // Forms (Singleton para navegación)
