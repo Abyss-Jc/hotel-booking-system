@@ -1,57 +1,53 @@
-﻿// HotelBookingSystem.WinForms/Views/ICustomerDashboardView.cs
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Windows.Forms;
 using HotelBookingSystem.Application.DTOs;
 
 namespace HotelBookingSystem.WinForms.Views
 {
     public interface ICustomerDashboardView
     {
-        // Search criteria
-        int? SelectedHotelId { get; set; }
-        int? SelectedRoomTypeId { get; set; }
-        int? SelectedFoodOptionId { get; set; }
-        DateTimeOffset CheckInDate { get; set; }
-        int DurationHours { get; set; }
+        // === Search Criteria ===
+        int? SelectedHotelId { get; }
+        int? SelectedRoomTypeId { get; }
+        int? SelectedFoodOptionId { get; }
+        DateTimeOffset CheckInDate { get; }
+        int DurationHours { get; }
         
-        //Grid selections
+        // === Grid Selections ===
         RoomDto? SelectedRoom { get; }
         BookingDto? SelectedBooking { get; }
         
-        //Food order details
+        // === Food Order ===
         string NewOrderItemName { get; }
         int NewOrderItemQuantity { get; }
         
-        // ComboBox data loading
+        // === Data Loading ===
         void LoadHotels(List<HotelDto> hotels);
         void LoadRoomTypes(List<RoomTypeDto> roomTypes);
         void LoadFoodOptions(List<FoodOptionDto> foodOptions);
-        
-        // Results
         void LoadSearchResults(List<RoomDto> rooms);
         void LoadMyBookings(List<BookingDto> bookings);
         void LoadFoodOrders(List<FoodOrderDto> orders);
         
-        // User info
+        // === User Info & Status ===
         void SetCurrentUser(UserDto user);
+        void SetFoodOptionInfo(string foodOptionName, int? mealLimit);
+        void SetRemainingMeals(int remaining);
+        void ShowBookingConfirmation(string message);
+        void ShowError(string message);
+        void ShowSuccess(string message);
         
-        // Events
+        // === Navigation ===
+        event EventHandler LogoutClick;
+        
+        // === Actions ===
         event EventHandler SearchClick;
         event EventHandler BookRoomClick;
         event EventHandler OrderFoodClick;
-        event EventHandler SelectedRoomChanged;
         event EventHandler SelectedBookingChanged;
         
-        //Feedback / navegación
-        void ShowBookingConfirmation(RoomDto room, decimal totalPrice);
-        void ShowMyBookings(List<BookingDto> bookings);
-        void ShowError(string message);
-
-        //Food panel
-        void SetFoodOptionInfo(string foodOption);
-        void SetRemainingMeals(int remaining);
-
-
+        // === UI State ===
+        void SetBookingPanelEnabled(bool enabled);
+        void SetFoodOrderPanelEnabled(bool enabled);
     }
 }

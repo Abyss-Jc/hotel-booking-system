@@ -41,8 +41,33 @@ public partial class FormLogin : Form, ILoginView
 
     public void ShowCustomerDashboard(UserDto user)
     {
+        // var customerDashboardForm = Program.ServiceProvider.GetRequiredService<FormCustomerDashboard>();
+        // customerDashboardForm.Show();
+        
         var customerDashboardForm = Program.ServiceProvider.GetRequiredService<FormCustomerDashboard>();
+        
+        var hotelService = Program.ServiceProvider.GetRequiredService<IHotelService>();
+        var roomTypeService = Program.ServiceProvider.GetRequiredService<IRoomTypeService>();
+        var foodOptionService = Program.ServiceProvider.GetRequiredService<IFoodOptionService>();
+        var roomService = Program.ServiceProvider.GetRequiredService<IRoomService>();
+        var bookingService = Program.ServiceProvider.GetRequiredService<IBookingService>();
+        var foodOrderService = Program.ServiceProvider.GetRequiredService<IFoodOrderService>();
+        var userService = Program.ServiceProvider.GetRequiredService<IUserService>();
+        
+        var presenter = new CustomerDashboardPresenter(
+            customerDashboardForm,
+            hotelService,
+            roomTypeService,
+            foodOptionService,
+            roomService,
+            bookingService,
+            foodOrderService,
+            userService,
+            user.UserId);
+        customerDashboardForm.SetPresenter(presenter);
+        
         customerDashboardForm.Show();
+        this.Hide();
     }
     
     

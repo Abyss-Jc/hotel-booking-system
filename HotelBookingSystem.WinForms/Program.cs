@@ -1,3 +1,5 @@
+using HotelBookingSystem.WinForms.Presenters;
+
 namespace HotelBookingSystem.WinForms;
 
 using System;
@@ -21,35 +23,36 @@ using Microsoft.Extensions.DependencyInjection;
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // Configurar DI
+           
             var services = new ServiceCollection();
             
-            // DbContext
+            
             services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=HotelBookingDB;Trusted_Connection=True;"));
 
-            // Servicios Application
-            services.AddTransient<IUserService, UserService>();
-            services.AddTransient<IHotelService, HotelService>();
-            services.AddTransient<IBookingService, BookingService>();
-            services.AddTransient<IAssetService, AssetService>();
-            services.AddTransient<IFoodOrderService, FoodOrderService>();
-            services.AddTransient<IFloorService, FloorService>();
-            services.AddTransient<IRoomAssetService, RoomAssetService>();
-            services.AddTransient<IRoomService, RoomService>();
-            // En Program.cs
-            services.AddTransient<IRoomTypeService, RoomTypeService>();
-            services.AddTransient<IFoodOptionService, FoodOptionService>();
+        
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IHotelService, HotelService>();
+            services.AddScoped<IBookingService, BookingService>();
+            services.AddScoped<IAssetService, AssetService>();
+            services.AddScoped<IFoodOrderService, FoodOrderService>();
+            services.AddScoped<IFloorService, FloorService>();
+            services.AddScoped<IRoomAssetService, RoomAssetService>();
+            services.AddScoped<IRoomService, RoomService>();
+            services.AddScoped<IRoomTypeService, RoomTypeService>();
+            services.AddScoped<IFoodOptionService, FoodOptionService>();
+            
+            services.AddScoped<CustomerDashboardPresenter>();
             
 
-            // Forms (Singleton para navegación)
+            
             services.AddTransient<FormLogin>();
             services.AddTransient<FormAdminDashboard>();
             services.AddTransient<FormCustomerDashboard>();
 
             ServiceProvider = services.BuildServiceProvider();
 
-            // Ejecutar login
+            
             using var scope = ServiceProvider.CreateScope();
             var loginForm = scope.ServiceProvider.GetRequiredService<FormLogin>();
             Application.Run(loginForm);
