@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using HotelBookingSystem.Application.DTOs;
 using HotelBookingSystem.Application.Interfaces;
+using HotelBookingSystem.Application.Validators;
 using HotelBookingSystem.Domain.Entities;
 using HotelBookingSystem.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -82,13 +83,18 @@ namespace HotelBookingSystem.Infrastructure.Services
             };
         }
 
-        public async Task UpdateFloorAsync(int id, string description)
+        public async Task UpdateFloorAsync(UpdateFloorDto updateDto)
         {
-            var floor = await _context.Floors.FindAsync(id);
+            if (updateDto.FloorId <= 0)
+                throw new ArgumentException("Invalid floor ID.");
+
+            FloorUpdateValidator.Validate(updateDto);
+
+            var floor = await _context.Floors.FindAsync(updateDto.FloorId);
             if (floor == null) throw new KeyNotFoundException("Floor not found");
 
 
-            floor.Description = description;
+            floor.Description = updateDto.Description;
             floor.CreatedAt = DateTimeOffset.UtcNow;
 
             await _context.SaveChangesAsync();

@@ -10,8 +10,10 @@ namespace HotelBookingSystem.Application.Interfaces
         Task<List<RoomDto>> SearchAvailableRoomsAsync(int? hotelId, int? roomTypeId, DateTimeOffset checkIn, int durationHours);
         Task<RoomDto> GetRoomByIdAsync(int roomId);
         Task<RoomDto> AddRoomAsync(CreateRoomDto dto);
-        Task UpdateRoomAsync(int roomId, UpdateRoomDto dto);
+        Task UpdateRoomAsync(UpdateRoomDto dto);
         Task DeleteRoomAsync(int roomId);
         Task<RoomAvailabilityDto> CheckAvailabilityAsync(int roomId, DateTimeOffset checkIn, int durationHours);
         Task<List<RoomDto>> GetRoomsByHotelAsync(int hotelId);
+        Task<List<RoomDto>> GetRoomsByFloorAsync(int floorId);
     }}
+

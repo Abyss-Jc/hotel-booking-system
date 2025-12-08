@@ -2,6 +2,7 @@
 using HotelBookingSystem.Application.DTOs;
 using HotelBookingSystem.Application.Interfaces;
 using HotelBookingSystem.WinForms.Views;
+using HotelBookingSystem.Domain.Enums;
 
 namespace HotelBookingSystem.WinForms.Presenters
 {
@@ -16,8 +17,9 @@ namespace HotelBookingSystem.WinForms.Presenters
         private readonly IFoodOrderService _foodOrderService;
         private readonly IUserService _userService;
         
+        private bool _isLoading = false;
+        
         private readonly int _currentUserId;
-        private UserDto? _currentUser;
         private List<BookingDto> _userBookings = new();
         private BookingDto? _activeBooking; 
 
@@ -58,7 +60,7 @@ namespace HotelBookingSystem.WinForms.Presenters
         {
             try
             {
-                await LoadUserData();
+               
                 await LoadComboBoxes();
                 await LoadUserBookings();
                 
@@ -70,15 +72,7 @@ namespace HotelBookingSystem.WinForms.Presenters
                 _view.ShowError($"Error loading dashboard: {ex.Message}");
             }
         }
-
-        private async Task LoadUserData()
-        {
-            _currentUser = await _userService.GetUserByIdAsync(_currentUserId);
-            if (_currentUser != null)
-            {
-                _view.SetCurrentUser(_currentUser);
-            }
-        }
+        
 
         private async Task LoadComboBoxes()
         {
@@ -99,10 +93,20 @@ namespace HotelBookingSystem.WinForms.Presenters
             try
             {
                 _userBookings = await _bookingService.GetBookingsByUserAsync(_currentUserId);
+
+                _isLoading = true;
+                
                 _view.LoadMyBookings(_userBookings);
+                
+                _isLoading = false;
 
                 // Auto-seleccionar el primer booking activo para el panel de comida
-                _activeBooking = _userBookings.FirstOrDefault(b => b.BookingStatus == "Active");
+                
+                _view.SetFoodOrderPanelEnabled(false);
+                _view.SetFoodOptionInfo("No active booking", 0);
+                _view.SetRemainingMeals(0);
+                
+                _activeBooking = _userBookings.FirstOrDefault(b => b.BookingStatus == BookingStatus.Active);
                 if (_activeBooking != null)
                 {
                     
@@ -123,6 +127,8 @@ namespace HotelBookingSystem.WinForms.Presenters
 
         private async Task LoadFoodOrdersForBooking(BookingDto? activeBooking)
         {
+            if (_isLoading) return;
+
             int bookingId = activeBooking?.BookingId ?? 0;
             
             try
@@ -233,7 +239,7 @@ namespace HotelBookingSystem.WinForms.Presenters
 
                 var itemName = _view.NewOrderItemName.Trim();
                 var quantity = _view.NewOrderItemQuantity;
-                var unitPrice = itemName.Length;// Ejemplo simple de cálculo de precio
+                var unitPrice = itemName.Length;
 
                 if (string.IsNullOrWhiteSpace(itemName))
                 {
@@ -279,8 +285,7 @@ namespace HotelBookingSystem.WinForms.Presenters
 
         private void OnLogout(object? sender, EventArgs e)
         {
-            // La navegación la maneja el form principal
-            // Puedes agregar limpieza de recursos si es necesario
+            
         }
     }
 }

@@ -1,4 +1,6 @@
 ﻿
+using System.Collections.Generic;
+
 namespace HotelBookingSystem.Application.DTOs
 {
     public class HotelDto
@@ -10,5 +12,7 @@ namespace HotelBookingSystem.Application.DTOs
         public string Email { get; set; } = string.Empty;
         public int DefaultBookingHours { get; set; }
         public bool IsActive { get; set; }
+        
+        public List<FloorDto> Floors { get; set; }= new List<FloorDto>();
     }
 }

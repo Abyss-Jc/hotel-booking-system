@@ -7,5 +7,6 @@ namespace HotelBookingSystem.Application.Interfaces
     public interface IRoomTypeService
     {
         Task<List<RoomTypeDto>> GetAllRoomTypesAsync();
+        Task<RoomTypeDto?> GetRoomTypeByNameAsync(string typeName);
     }
 }

@@ -50,7 +50,13 @@ namespace HotelBookingSystem.Infrastructure.Services
             if (roomAsset == null) throw new KeyNotFoundException("Room asset not found");
 
             roomAsset.AssetStatus = newStatus;
-            roomAsset.LastMaintenanceDate = DateTimeOffset.UtcNow;
+
+            if (newStatus == AssetStatus.UnderMaintenance)
+            {
+                roomAsset.LastMaintenanceDate = DateTimeOffset.UtcNow;
+            }
+
+            
 
             await _context.SaveChangesAsync();
 

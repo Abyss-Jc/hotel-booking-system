@@ -10,13 +10,7 @@ namespace HotelBookingSystem.Application.Interfaces
         Task<List<FloorDto>> GetFloorsByHotelAsync(int hotelId);
         Task<FloorDto> GetFloorByIdAsync(int floorId);
         Task<FloorDto> AddFloorAsync(int hoteId, string description);
-        Task UpdateFloorAsync(int id, string description);
-
+        Task UpdateFloorAsync(UpdateFloorDto updateDto);
         Task DeleteFloorAsync(int id);
-
-
-
     }
-    
-    
-    }
+}

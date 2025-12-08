@@ -1,6 +1,9 @@
 ﻿using System;
+using HotelBookingSystem.Domain.Enums;
 
 namespace HotelBookingSystem.Application.DTOs
+
+
 {
     public class BookingDto
     {
@@ -16,6 +19,6 @@ namespace HotelBookingSystem.Application.DTOs
         public DateTimeOffset CheckInDate { get; set; }
         public DateTimeOffset CheckOutDate { get; set; }
         public int DurationHours { get; set; }
-        public string BookingStatus { get; set; } = string.Empty;
+        public BookingStatus BookingStatus { get; set; }
     }
 }

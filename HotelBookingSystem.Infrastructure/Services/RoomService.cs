@@ -1,9 +1,4 @@
-﻿// HotelBookingSystem.Infrastructure/Services/RoomService.cs
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using FluentValidation;
+﻿using FluentValidation;
 using HotelBookingSystem.Application.DTOs;
 using HotelBookingSystem.Application.Interfaces;
 using HotelBookingSystem.Application.Validators;
@@ -33,6 +28,7 @@ namespace HotelBookingSystem.Infrastructure.Services
             var query = _context.Rooms
                 .Include(r => r.Floor).ThenInclude(f => f.Hotel)
                 .Include(r => r.RoomType)
+                .Include(r => r.RoomAssets).ThenInclude(ra => ra.Asset)
                 .Where(r => r.IsAvailable && r.IsActive && r.Floor.Hotel.IsActive);
 
             if (hotelId.HasValue) query = query.Where(r => r.Floor.HotelId == hotelId.Value);
@@ -106,15 +102,33 @@ namespace HotelBookingSystem.Infrastructure.Services
             return await GetRoomByIdAsync(room.RoomId);
         }
 
-        public async Task UpdateRoomAsync(int roomId, UpdateRoomDto dto)
+        public async Task UpdateRoomAsync(UpdateRoomDto dto)
         {
             var validator = new UpdateRoomDtoValidator();
             var result = await validator.ValidateAsync(dto);
             if (!result.IsValid) throw new ValidationException(result.Errors);
 
-            var room = await _context.Rooms.FindAsync(roomId);
-            if (room == null) throw new KeyNotFoundException($"Room with ID {roomId} not found");
+            var room = await _context.Rooms
+                .Include(r => r.Bookings)
+                .FirstOrDefaultAsync(r => r.RoomId == dto.RoomId);
+            if (room == null) throw new KeyNotFoundException($"Room with ID {dto.RoomId} not found");
 
+            var hasActiveBookings = room.Bookings.Any(b => b.BookingStatus == BookingStatus.Active);
+
+            if (hasActiveBookings)
+            {
+                if (!dto.IsActive  && room.IsActive)
+                {
+                    throw new InvalidOperationException("Cannot deactivate a room that has active bookings.");
+                }
+
+                if (dto.IsAvailable  && !room.IsAvailable )
+                {
+                    throw new InvalidOperationException("Cannot mark room as available while it has active bookings.");
+                }
+            }
+
+            room.RoomTypeId = dto.RoomTypeId;
             room.DurationHoursOverride = dto.DurationHoursOverride;
             room.IsAvailable = dto.IsAvailable;
             room.IsActive = dto.IsActive;
@@ -134,7 +148,8 @@ namespace HotelBookingSystem.Infrastructure.Services
             if (room.Bookings.Any(b => b.BookingStatus == BookingStatus.Active))
                 throw new InvalidOperationException("Cannot delete room with active bookings");
 
-            room.IsActive = false; 
+            
+            _context.Rooms.Remove(room);
             await _context.SaveChangesAsync();
         }
 
@@ -184,6 +199,18 @@ namespace HotelBookingSystem.Infrastructure.Services
             return rooms.Select(room => MapToDtoAsync(room).Result).ToList();
         }
 
+        public async Task<List<RoomDto>> GetRoomsByFloorAsync(int floorId)
+        {
+            var rooms = await _context.Rooms
+                .Include(r => r.Floor).ThenInclude(f => f.Hotel)
+                .Include(r => r.RoomType)
+                .Include(r => r.RoomAssets).ThenInclude(ra => ra.Asset)
+                .Where(r => r.FloorId == floorId)
+                .ToListAsync();
+
+            return rooms.Select(room => MapToDtoAsync(room).Result).ToList();
+        }
+
         
         private async Task<RoomDto> MapToDtoAsync(Room room)
         {
@@ -191,7 +218,7 @@ namespace HotelBookingSystem.Infrastructure.Services
             {
                 RoomId = room.RoomId,
                 FloorId = room.FloorId,
-                FloorDescription = room.Floor.Description,
+                FloorNumber = room.Floor.FloorNumber,
                 HotelId = room.Floor.HotelId,
                 HotelName = room.Floor.Hotel.Name,
                 RoomTypeId = room.RoomTypeId,
@@ -201,14 +228,14 @@ namespace HotelBookingSystem.Infrastructure.Services
                 DurationHoursOverride = room.DurationHoursOverride,
                 IsAvailable = room.IsAvailable,
                 IsActive = room.IsActive,
-                Assets = room.RoomAssets.Select(ra => new RoomAssetDto
+                Assets = room.RoomAssets?.Select(ra => new RoomAssetDto
                 {
                     RoomAssetId = ra.RoomAssetId,
                     AssetId = ra.AssetId,
                     AssetName = ra.Asset.AssetName,
                     AssetStatus = ra.AssetStatus,
                     LastMaintenanceDate = ra.LastMaintenanceDate
-                }).ToList()
+                }).ToList() ?? new List<RoomAssetDto>()
             };
         }
     }

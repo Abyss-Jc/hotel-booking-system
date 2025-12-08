@@ -23,6 +23,20 @@ namespace HotelBookingSystem.Infrastructure.Services
         
         public async Task<List<HotelDto>> GetAllHotelsAsync()
         {
+            
+            var cFloors = await _dbContext.Floors
+                .AsNoTracking()
+                .Select(f => new FloorDto
+                {
+                    FloorId = f.FloorId,
+                    HotelId = f.HotelId,
+                    FloorNumber = f.FloorNumber,
+                    Description = f.Description,
+                    HotelName = f.Hotel.Name,
+                    
+                })
+                .ToListAsync();
+            
             return await _dbContext.Hotels
                 .Where(h => h.IsActive)
                 .AsNoTracking()
@@ -34,7 +48,18 @@ namespace HotelBookingSystem.Infrastructure.Services
                     ContactPhone = h.ContactPhone,
                     Email = h.Email,
                     DefaultBookingHours = h.DefaultBookingHours,
-                    IsActive = h.IsActive
+                    IsActive = h.IsActive,
+                    Floors =  h.Floors
+                        .Select(f => new FloorDto
+                        {
+                            FloorId = f.FloorId,
+                            HotelId = f.HotelId,
+                            FloorNumber = f.FloorNumber,
+                            Description = f.Description,
+                            HotelName = h.Name,
+                        })
+                        .ToList()
+                    
                 })
                 .ToListAsync();
         }
@@ -86,31 +111,48 @@ namespace HotelBookingSystem.Infrastructure.Services
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task UpdateHotelAsync(Hotel hotel)
+        public async Task UpdateHotelAsync(UpdateHotelDto updateDto)
         {
-            if (hotel.HotelId <= 0)
+            if (updateDto.HotelId <= 0)
                 throw new ArgumentException("Invalid hotel ID.");
 
-            HotelValidator.Validate(hotel);
+            HotelUpdateValidator.Validate(updateDto);
 
-            var existingHotel = await _dbContext.Hotels.FindAsync(hotel.HotelId);
+            var existingHotel = await _dbContext.Hotels
+                .Include(h => h.Floors)
+                .ThenInclude(f => f.Rooms)
+                .ThenInclude(r => r.Bookings)
+                .FirstOrDefaultAsync(h => h.HotelId == updateDto.HotelId);
             if (existingHotel == null)
                 throw new KeyNotFoundException("Hotel not found.");
 
-            var newName = hotel.Name.Trim();
+            var newName = updateDto.Name.Trim();
             var duplicated = await _dbContext.Hotels
-                .AnyAsync(h => h.HotelId != hotel.HotelId && h.Name.ToLower() == newName.ToLower());
+                .AnyAsync(h => h.HotelId != updateDto.HotelId && h.Name.ToLower() == newName.ToLower());
             if (duplicated)
                 throw new InvalidOperationException("A hotel with the same name already exists.");
 
-            existingHotel.Name = newName;
-            existingHotel.Address = hotel.Address;
-            existingHotel.ContactPhone = hotel.ContactPhone;
-            existingHotel.Email = hotel.Email;
-            existingHotel.DefaultBookingHours = hotel.DefaultBookingHours;
             
+            if (updateDto.IsActive == false && existingHotel.IsActive)
+            {
+                var hasActiveBookings = existingHotel.Floors
+                    .SelectMany(f => f.Rooms)
+                    .SelectMany(r => r.Bookings)
+                    .Any(b => b.BookingStatus == HotelBookingSystem.Domain.Enums.BookingStatus.Active);
 
-            
+                if (hasActiveBookings)
+                {
+                    throw new InvalidOperationException("Cannot deactivate a hotel that has active bookings.");
+                }
+            }
+
+            existingHotel.Name = newName;
+            existingHotel.Address = updateDto.Address;
+            existingHotel.ContactPhone = updateDto.ContactPhone;
+            existingHotel.Email = updateDto.Email;
+            existingHotel.DefaultBookingHours = updateDto.DefaultBookingHours;
+            existingHotel.IsActive = updateDto.IsActive;
+
             await _dbContext.SaveChangesAsync();
         }
 

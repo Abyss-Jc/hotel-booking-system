@@ -6,7 +6,7 @@ namespace HotelBookingSystem.Application.DTOs
     {
         public int RoomId { get; set; }
         public int FloorId { get; set; }
-        public string FloorDescription { get; set; } = string.Empty;
+        public int FloorNumber { get; set; } 
         public int HotelId { get; set; }
         public string HotelName { get; set; } = string.Empty;
         public int RoomTypeId { get; set; }
@@ -17,5 +17,7 @@ namespace HotelBookingSystem.Application.DTOs
         public bool IsAvailable { get; set; }
         public bool IsActive { get; set; }
         public List<RoomAssetDto> Assets { get; set; } = new List<RoomAssetDto>();
+        
+        public string AssetSummary => Assets.Count == 0 ? "No assets" : string.Join(", ", Assets.ConvertAll(a => a.AssetName));
     }
 }

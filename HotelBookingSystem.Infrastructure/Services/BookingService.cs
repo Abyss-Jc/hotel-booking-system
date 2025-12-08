@@ -30,7 +30,7 @@ namespace HotelBookingSystem.Infrastructure.Services
             CheckInDate = b.CheckInDate,
             CheckOutDate = b.CheckOutDate,
             DurationHours = b.DurationHours,
-            BookingStatus = b.BookingStatus.ToString()
+            BookingStatus = b.BookingStatus
         };
 
         public async Task<BookingDto> CreateBookingAsync(int roomId, int userId, DateTimeOffset checkIn, int durationHours,
@@ -135,7 +135,7 @@ namespace HotelBookingSystem.Infrastructure.Services
                     CheckInDate = b.CheckInDate,
                     CheckOutDate = b.CheckOutDate,
                     DurationHours = b.DurationHours,
-                    BookingStatus = b.BookingStatus.ToString()
+                    BookingStatus = b.BookingStatus
                 })
                 .ToListAsync();
         }
@@ -221,7 +221,7 @@ namespace HotelBookingSystem.Infrastructure.Services
                     CheckInDate = b.CheckInDate,
                     CheckOutDate = b.CheckOutDate,
                     DurationHours = b.DurationHours,
-                    BookingStatus = b.BookingStatus.ToString()
+                    BookingStatus = b.BookingStatus
                 })
                 .ToListAsync();
         }

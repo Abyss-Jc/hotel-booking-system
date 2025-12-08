@@ -84,6 +84,7 @@ namespace HotelBookingSystem.WinForms.Presenters
         private void OnCancel(object? sender, EventArgs e)
         {
             _view.Close();
+            System.Windows.Forms.Application.Exit();
         }
     }
 }

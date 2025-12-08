@@ -12,10 +12,10 @@ namespace HotelBookingSystem.Infrastructure.Data
     {
         public static async Task InitializeAsync(AppDbContext context, bool isDevelopment = false)
         {
-            // Asegura que la BD exista y esté migrada
+            //Apply migrations if any
             await context.Database.MigrateAsync();
 
-            // Seed Roles (solo si no existen)
+            // Seed Roles (only if they don't exist)
             if (!await context.Roles.AnyAsync())
             {
                 await context.Roles.AddRangeAsync(
@@ -23,7 +23,7 @@ namespace HotelBookingSystem.Infrastructure.Data
                     new Role { RoleName = "Customer" }
                 );
                 await context.SaveChangesAsync();
-                Console.WriteLine("✅ Roles seeded");
+                Console.WriteLine("Roles seeded");
             }
 
             // Seed Assets (solo si no existen)
@@ -37,10 +37,10 @@ namespace HotelBookingSystem.Infrastructure.Data
                     new Asset { AssetName = "Fan", Description = "Ceiling fan" }
                 );
                 await context.SaveChangesAsync();
-                Console.WriteLine("✅ Assets seeded");
+                Console.WriteLine("Assets seeded");
             }
 
-            // Seed Food Options (solo si no existen)
+            // Seed Food Options (only if they don't exist)
             if (!await context.FoodOptions.AnyAsync())
             {
                 await context.FoodOptions.AddRangeAsync(
@@ -50,15 +50,15 @@ namespace HotelBookingSystem.Infrastructure.Data
                     new FoodOption { OptionName = "None", MealLimit = 0, Price = 0.00m }
                 );
                 await context.SaveChangesAsync();
-                Console.WriteLine("✅ Food options seeded");
+                Console.WriteLine("Food options seeded");
             }
 
-            // Seed Admin User (solo en desarrollo y si no existe)
+            // Seed Admin User (only in development and if no users exist)
             if (isDevelopment && !await context.Users.AnyAsync())
             {
                 var adminRole = await context.Roles.FirstAsync(r => r.RoleName == "Admin");
                 
-                // Verifica si ya existe el admin
+                // verify if admin user already exists
                 if (!await context.Users.AnyAsync(u => u.Username == "admin"))
                 {
                     var adminUser = new User
@@ -82,11 +82,11 @@ namespace HotelBookingSystem.Infrastructure.Data
                         RoleId = adminRole.RoleId 
                     });
                     await context.SaveChangesAsync();
-                    Console.WriteLine("✅ Admin user created (admin / Admin123!)");
+                    Console.WriteLine("Admin user created (admin / Admin123!)");
                 }
             }
 
-            // Seed Demo Hotel (opcional, solo en desarrollo)
+            // Seed Demo Hotel  (only in development and if no hotels exist)
             if (isDevelopment && !await context.Hotels.AnyAsync())
             {
                 await SeedDemoDataAsync(context);
@@ -108,7 +108,7 @@ namespace HotelBookingSystem.Infrastructure.Data
             };
             context.Hotels.Add(hotel);
             await context.SaveChangesAsync();
-            Console.WriteLine("✅ Demo hotel created");
+            Console.WriteLine("Demo hotel created");
 
             var floor = new Floor
                 {
@@ -176,10 +176,10 @@ namespace HotelBookingSystem.Infrastructure.Data
                 await context.SaveChangesAsync();
         }
 
-        // Método para reset completo (solo desarrollo)
+        // Resets the entire database (use with caution)
         public static async Task ResetDatabaseAsync(AppDbContext context)
         {
-            Console.Write("⚠️  This will DELETE all data. Confirm? (yes/no): ");
+            Console.Write("WARNING: This will DELETE all data. Confirm? (yes/no): ");
             var response = Console.ReadLine();
             
             if (response?.ToLower() != "yes") 
@@ -192,7 +192,7 @@ namespace HotelBookingSystem.Infrastructure.Data
             await context.Database.MigrateAsync();
             await InitializeAsync(context, isDevelopment: true);
             
-            Console.WriteLine("🔄 Database completely reset!");
+            Console.WriteLine("Database completely reset!");
         }
     }
 }
