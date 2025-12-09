@@ -20,6 +20,7 @@ public class AdminDashboardPresenter
     private readonly IBookingService _bookingService;
     private readonly IFoodOrderService _foodOrderService;
     private readonly IRoomTypeService _roomTypeService;
+    private readonly IFoodOptionService _foodOptionService;
     private readonly int _currentAdminId;
 
     private const string DUMMY_TEXT = "Loading...";
@@ -34,6 +35,7 @@ public class AdminDashboardPresenter
         IBookingService bookingService,
         IFoodOrderService foodOrderService,
         IRoomTypeService roomTypeService,
+        IFoodOptionService foodOptionService,
         int currentAdminId)
     {
         _view = view;
@@ -46,6 +48,7 @@ public class AdminDashboardPresenter
         _bookingService = bookingService;
         _foodOrderService = foodOrderService;
         _roomTypeService = roomTypeService;
+        _foodOptionService = foodOptionService;
 
         SubscribeToEvents();
     }
@@ -55,6 +58,7 @@ public class AdminDashboardPresenter
         _view.LoadDashboard += OnLoadDashboardAsync;
         _view.NodeExpanded += OnNodeExpanding;
         _view.NodeSelected += OnNodeSelected;
+        
     }
 
     private void OnNodeSelected(object? sender, TreeViewEventArgs e)
@@ -81,7 +85,7 @@ public class AdminDashboardPresenter
                     }));
                     actions.Add(new DashboardAction("Delete Hotel", (s, args) =>
                     {
-                        /* Delete Hotel Logic */
+                        OnDeleteHotelClicked(hotelDto, selectedNode);
                     }));
                     actions.Add(new DashboardAction("Save Changes",
                         (s, args) => { OnHotelSaveChangesClicked(hotelVm, hotelDto, selectedNode); }));
@@ -102,7 +106,7 @@ public class AdminDashboardPresenter
                     }));
                     actions.Add(new DashboardAction("Delete Floor", (s, args) =>
                     {
-                        /* Delete Floor Logic */
+                        OnDeleteFloorClicked(floorDto, selectedNode);
                     }));
                     actions.Add(new DashboardAction("Save Changes",
                         (s, args) => { OnFloorSaveChangesClicked(floorVm, floorDto, selectedNode); }));
@@ -123,7 +127,7 @@ public class AdminDashboardPresenter
                     }));
                     actions.Add(new DashboardAction("Delete Room", (s, args) =>
                     {
-                        /* Delete Room Logic */
+                        OnDeleteRoomClicked(roomDto, selectedNode);
                     }));
                     actions.Add(new DashboardAction("Save Changes",
                         (s, args) => { OnRoomSaveChangesClicked(roomVm, roomDto); }));
@@ -142,7 +146,7 @@ public class AdminDashboardPresenter
                         (s, args) => { OnAssetSaveChangesClicked(assetVm, roomAssetDto); }));
                     actions.Add(new DashboardAction("Remove Asset", (s, args) =>
                     {
-                        /* Delete Asset Logic */
+                        OnDeleteAssetClicked(roomAssetDto, selectedNode);
                     }));
                 }
 
@@ -153,19 +157,21 @@ public class AdminDashboardPresenter
                     title = $"Booking {bookingDto.BookingCode}";
                     var bookingVm = new BookingViewModel(bookingDto);
                     displayObject = bookingVm;
-                    actions.Add(new DashboardAction("Cancel Booking", (s, args) =>
+                    actions.Add(new DashboardAction("Save Changes", (s, args) =>
                     {
-                        OnBookingCancelClicked(bookingVm, bookingDto);
+                        OnBookingSaveChangesClicked(bookingVm, bookingDto);
+                        _view.UpdateActionPanel(title, displayObject, actions);
                     }));
-                    
                 }
                 break;
             case AdminNodeType.FoodOrder:
-                title = "Food Order Details";
-                actions.Add(new DashboardAction("Update Order Status", (s, args) =>
+                if (data.SourceObject is FoodOrderDto foodOrderDto)
                 {
-                    /* Update Order Status Logic */
-                }));
+                    title = $"Order N°{foodOrderDto.FoodOrderId}";
+                    var orderVm = new FoodOrderViewModel(foodOrderDto);
+                    displayObject = orderVm;
+                }
+                
                 break;
             default:
                 title = "No Actions Available";
@@ -177,20 +183,119 @@ public class AdminDashboardPresenter
         _view.UpdateActionPanel(title, displayObject, actions);
     }
     
-    private async void OnBookingCancelClicked(BookingViewModel bookingVm, BookingDto originalDto)
+    private async void OnDeleteAssetClicked(RoomAssetDto asset, TreeNode selectedNode)
+    {
+        bool confirm = _view.ConfirmAction("Confirm Deletion",
+            $"Are you sure you want to delete Asset {asset.AssetName} from Room {asset.RoomNumber}?\nThis action cannot be undone.");
+        if (!confirm) return;
+        try
+        {
+            await _roomAssetService.RemoveAssetFromRoomAsync(asset.AssetId);
+            selectedNode.Remove();
+            _view.UpdateActionPanel("No actions available", null, new List<DashboardAction>());
+            _view.ShowMessage("Asset deleted successfully.");
+        }
+        catch (Exception ex)
+        {
+            _view.ShowError($"Error deleting asset: {ex.Message}");
+        }
+    }
+    private async void OnDeleteRoomClicked(RoomDto room, TreeNode selectedNode)
+    {
+        bool confirm = _view.ConfirmAction("Confirm Deletion",
+            $"Are you sure you want to delete Room {room.RoomNumber}?\nThis action cannot be undone.");
+        if (!confirm) return;
+        try
+        {
+            await _roomService.DeleteRoomAsync(room.RoomId);
+            selectedNode.Remove();
+            _view.UpdateActionPanel("No actions available", null, new List<DashboardAction>());
+            _view.ShowMessage("Room deleted successfully.");
+        }
+        catch (Exception ex)
+        {
+            _view.ShowError($"Error deleting room: {ex.Message}");
+        }
+    }
+    private async void OnDeleteFloorClicked(FloorDto floor, TreeNode selectedNode)
+    {
+        bool confirm = _view.ConfirmAction("Confirm Deletion",
+            $"Are you sure you want to delete Floor {floor.FloorNumber}?\nThis action cannot be undone.");
+        if (!confirm) return;
+        try
+        {
+            await _floorService.DeleteFloorAsync(floor.FloorId);
+            selectedNode.Remove();
+            _view.UpdateActionPanel("No actions available", null, new List<DashboardAction>());
+            _view.ShowMessage("Floor deleted successfully.");
+        }
+        catch (Exception ex)
+        {
+            _view.ShowError($"Error deleting floor: {ex.Message}");
+        }
+    }
+
+    private async void OnDeleteHotelClicked(HotelDto hotel, TreeNode selectedNode)
+    {
+        bool confirm = _view.ConfirmAction("Confirm Deletion",$"Are you sure you want to delete {hotel.Name}?\nThis action cannot be undone.");
+        
+        if (!confirm) return;
+
+        try
+        {
+            await _hotelService.DeleteHotelAsync(hotel.HotelId);
+            selectedNode.Remove();
+            _view.UpdateActionPanel("No actions available", null, new List<DashboardAction>());
+            _view.ShowMessage("Hotel deleted successfully.");
+        }
+        catch (Exception ex)
+        {
+            _view.ShowError($"Error deleting hotel: {ex.Message}");
+        }
+    }
+
+    private async void OnBookingSaveChangesClicked(BookingViewModel bookingVm, BookingDto originalDto)
     {
         try
         {
             
-            await _bookingService.CancelBookingAsync(bookingVm.BookingId);
-            bookingVm.BookingStatus = BookingStatus.Cancelled;
-            bookingVm.UpdateDto(originalDto);
+            if (!string.IsNullOrWhiteSpace(bookingVm.FoodOptionName))
+            {
+                var match = FoodOptionConverter.FoodOptions
+                    .FirstOrDefault(fo => fo.OptionName == bookingVm.FoodOptionName);
+
+                if (match == null)
+                {
+                    _view.ShowError($"Selected food option '{bookingVm.FoodOptionName}' does not exist.");
+                    return;
+                }
+
+                bookingVm.FoodOptionId = match.FoodOptionId;
+            }
+            else
+            {
+                bookingVm.FoodOptionId = null;
+            }
+
+            var updateDto = bookingVm.ToUpdateDto();
+
+            var updated = await _bookingService.UpdateBookingAsync(updateDto);
+
             
-            _view.ShowMessage("Booking cancelled successfully.");
+            originalDto.BookingStatus = updated.BookingStatus;
+            originalDto.FoodOptionId = updated.FoodOptionId;
+            originalDto.FoodOptionName = updated.FoodOptionName;
+            originalDto.DurationHours = updated.DurationHours;
+            originalDto.CheckOutDate = originalDto.CheckInDate.AddHours(updated.DurationHours);
+            
+
+            //bookingVm.UpdateDto(originalDto);
+            
+            _view.ShowMessage("Booking changes saved successfully.");
         }
         catch (Exception ex)
         {
-            _view.ShowError($"Error cancelling booking: {ex.Message}");
+            _view.ShowError($"Error saving booking changes: {ex.Message}");
         }
     }
     private async void OnAssetSaveChangesClicked(RoomAssetViewModel assetVm, RoomAssetDto originalDto)
@@ -286,8 +391,10 @@ public class AdminDashboardPresenter
     {
         _view.ClearTreeView();
 
-        // Precargar tipos de habitación para el PropertyGrid
+        // Preload types for the PropertyGrid
         RoomTypeConverter.RoomTypes = await _roomTypeService.GetAllRoomTypesAsync();
+        // Preload food options for booking edits
+        FoodOptionConverter.FoodOptions = await _foodOptionService.GetAllAsync();
 
         var hotels = await _hotelService.GetAllHotelsAsync();
 
@@ -324,7 +431,16 @@ public class AdminDashboardPresenter
                     await LoadAssets(parentNode, data.Id);
                     break;
                 case AdminNodeType.BookingGroup:
-                    await LoadBookingChildren(parentNode, data.Id);
+                    await LoadBookingCategoryChildren(parentNode, data.Id);
+                    break;
+                case AdminNodeType.ActiveBookingGroup:
+                    await LoadActiveBookingChildren(parentNode, data.Id);
+                    break;
+                case AdminNodeType.CancelledBookingGroup:
+                    await LoadCancelledBookingChildren(parentNode, data.Id);
+                    break;
+                case AdminNodeType.CompletedBookingGroup:
+                    await LoadCompletedBookingChildren(parentNode, data.Id);
                     break;
                 case AdminNodeType.FloorGroup:
                     await LoadFloors(parentNode, data.Id);
@@ -346,8 +462,49 @@ public class AdminDashboardPresenter
             Cursor.Current = Cursors.Default;
         }
     }
-
-    private async Task LoadBookingChildren(TreeNode parentNode, int hotelId)
+    
+    
+    private async Task LoadBookingCategoryChildren(TreeNode parentNode, int hotelId)
+    {
+        var activeBookingsNode = CreateNode("Active Bookings", hotelId, AdminNodeType.ActiveBookingGroup, null);
+        AddDummyNode(activeBookingsNode);
+        _view.AddNodeTo(parentNode, activeBookingsNode);
+        
+        var canceledBookingsNode = CreateNode("Canceled Bookings", hotelId, AdminNodeType.CancelledBookingGroup, null);
+        AddDummyNode(canceledBookingsNode);
+        _view.AddNodeTo(parentNode, canceledBookingsNode);
+        
+        var completedBookingsNode = CreateNode("Completed Bookings", hotelId, AdminNodeType.CompletedBookingGroup, null);
+        AddDummyNode(completedBookingsNode);
+        _view.AddNodeTo(parentNode, completedBookingsNode);
+        
+        
+    }
+    
+    private async Task LoadCompletedBookingChildren(TreeNode parentNode, int hotelId)
+    {
+        var bookings = await _bookingService.GetBookingsByStatusAndHotelAsync(hotelId, BookingStatus.Completed);
+        foreach (var booking in bookings)
+        {
+            var bookingNode = CreateNode($"Booking {booking.BookingCode}", booking.BookingId, AdminNodeType.Booking,
+                booking);
+            AddDummyNode(bookingNode);
+            _view.AddNodeTo(parentNode, bookingNode);
+        }
+    }
+    
+    private async Task LoadCancelledBookingChildren(TreeNode parentNode, int hotelId)
+    {
+        var bookings = await _bookingService.GetBookingsByStatusAndHotelAsync(hotelId, BookingStatus.Cancelled);
+        foreach (var booking in bookings)
+        {
+            var bookingNode = CreateNode($"Booking {booking.BookingCode}", booking.BookingId, AdminNodeType.Booking,
+                booking);
+            AddDummyNode(bookingNode);
+            _view.AddNodeTo(parentNode, bookingNode);
+        }
+    }
+    private async Task LoadActiveBookingChildren(TreeNode parentNode, int hotelId)
     {
         var bookings = await _bookingService.GetActiveBookingsByHotel(hotelId);
         foreach (var booking in bookings)

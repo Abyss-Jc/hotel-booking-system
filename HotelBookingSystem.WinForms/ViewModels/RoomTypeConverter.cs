@@ -24,7 +24,7 @@ namespace HotelBookingSystem.WinForms.ViewModels
 
         public override object? ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
         {
-            // value será el string elegido en el combo; devolvemos tal cual
+            
             return base.ConvertFrom(context, culture, value);
         }
     }

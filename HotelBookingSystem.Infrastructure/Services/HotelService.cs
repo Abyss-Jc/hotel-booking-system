@@ -92,11 +92,25 @@ namespace HotelBookingSystem.Infrastructure.Services
                 .FirstOrDefaultAsync(h => h.HotelId == id);
         }
 
-        public async Task AddHotelAsync(Hotel hotel)
+        public async Task<HotelDto> AddHotelAsync(CreateHotelDto createDto)
         {
+            if (createDto == null)
+                throw new ArgumentNullException(nameof(createDto));
+
+            var hotel = new Hotel
+            {
+                Name = createDto.Name,
+                Address = createDto.Address,
+                ContactPhone = createDto.ContactPhone,
+                Email = createDto.Email,
+                DefaultBookingHours = createDto.DefaultBookingHours,
+                IsActive = true,
+                CreatedAt = DateTimeOffset.UtcNow,
+                CreatedBy = createDto.CreatedBy
+            };
+
             HotelValidator.Validate(hotel);
 
-            
             var name = hotel.Name.Trim();
             var exists = await _dbContext.Hotels
                 .AnyAsync(h => h.Name.ToLower() == name.ToLower());
@@ -104,11 +118,21 @@ namespace HotelBookingSystem.Infrastructure.Services
                 throw new InvalidOperationException("A hotel with the same name already exists.");
 
             hotel.Name = name;
-            hotel.IsActive = true;
-            hotel.CreatedAt = DateTimeOffset.UtcNow;
 
             _dbContext.Hotels.Add(hotel);
             await _dbContext.SaveChangesAsync();
+
+            return new HotelDto
+            {
+                HotelId = hotel.HotelId,
+                Name = hotel.Name,
+                Address = hotel.Address,
+                ContactPhone = hotel.ContactPhone,
+                Email = hotel.Email,
+                DefaultBookingHours = hotel.DefaultBookingHours,
+                IsActive = hotel.IsActive,
+                Floors = new List<FloorDto>()
+            };
         }
 
         public async Task UpdateHotelAsync(UpdateHotelDto updateDto)
@@ -161,15 +185,27 @@ namespace HotelBookingSystem.Infrastructure.Services
             if (id <= 0)
                 throw new ArgumentException("Invalid hotel ID.");
 
-            var existingHotel = await _dbContext.Hotels.FindAsync(id);
+            
+            var existingHotel = await _dbContext.Hotels
+                .Include(h => h.Floors)
+                    .ThenInclude(f => f.Rooms)
+                        .ThenInclude(r => r.Bookings)
+                .FirstOrDefaultAsync(h => h.HotelId == id);
+
             if (existingHotel == null)
                 throw new KeyNotFoundException("Hotel not found.");
 
-            if (!existingHotel.IsActive)
-                return; // ya está inactivo
-
-            existingHotel.IsActive = false;
             
+            var hasActiveBookings = existingHotel.Floors
+                .SelectMany(f => f.Rooms)
+                .SelectMany(r => r.Bookings)
+                .Any(b => b.BookingStatus == HotelBookingSystem.Domain.Enums.BookingStatus.Active);
+
+            if (hasActiveBookings)
+                throw new InvalidOperationException("Cannot delete a hotel that has active bookings.");
+
+            
+            _dbContext.Hotels.Remove(existingHotel);
 
             await _dbContext.SaveChangesAsync();
         }

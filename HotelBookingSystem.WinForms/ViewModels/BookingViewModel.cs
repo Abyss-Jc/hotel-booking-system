@@ -32,8 +32,9 @@ public class BookingViewModel
 
     [Category("Room")]
     [DisplayName("Room Number")]
-    [Description("Number of the booked room.")]
+    [Description("Unique identifier of the booked room.")]
     [ReadOnly(true)]
+    
     public string? RoomNumber { get; set; }
 
     [Category("Hotel")]
@@ -48,22 +49,19 @@ public class BookingViewModel
     [ReadOnly(true)]
     public string? HotelName { get; set; }
 
-    [Category("Food")]
-    [DisplayName("Food Option ID")]
-    [Description("Identifier of the selected food option (if any).")]
-    [ReadOnly(true)]
+    [Browsable(false)]
     public int? FoodOptionId { get; set; }
 
     [Category("Food")]
-    [DisplayName("Food Option Name")]
+    [DisplayName("Food Option")]
     [Description("Name of the selected food option (if any).")]
-    [ReadOnly(true)]
+    [TypeConverter(typeof(FoodOptionConverter))]
     public string? FoodOptionName { get; set; }
 
     [Category("Timing")]
     [DisplayName("Check-In Date")]
     [Description("Check-in date and time.")]
-    [ReadOnly(true)]
+    
     public DateTimeOffset CheckInDate { get; set; }
 
     [Category("Timing")]
@@ -75,7 +73,7 @@ public class BookingViewModel
     [Category("Timing")]
     [DisplayName("Duration (Hours)")]
     [Description("Total duration of the booking in hours.")]
-    [ReadOnly(true)]
+    
     public int DurationHours { get; set; }
 
     [Category("Status")]
@@ -102,8 +100,23 @@ public class BookingViewModel
         BookingStatus = dto.BookingStatus;
     }
 
+    public UpdateBookingDto ToUpdateDto()
+    {
+        return new UpdateBookingDto
+        {
+            BookingId = BookingId,
+            DurationHours = DurationHours,
+            Status = BookingStatus,
+            FoodOptionId = FoodOptionId
+        };
+    }
+
     public void UpdateDto(BookingDto dto)
     {
         dto.BookingStatus = BookingStatus;
+        dto.FoodOptionId = FoodOptionId;
+        dto.FoodOptionName = FoodOptionName;
+        dto.DurationHours = DurationHours;
+        dto.CheckOutDate = dto.CheckOutDate.AddHours(DurationHours);
     }
 }

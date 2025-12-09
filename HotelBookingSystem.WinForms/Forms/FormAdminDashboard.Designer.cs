@@ -38,6 +38,8 @@ partial class FormAdminDashboard
         lblHotelDisplay = new System.Windows.Forms.Label();
         tvHotels = new System.Windows.Forms.TreeView();
         panelContextActions = new System.Windows.Forms.Panel();
+        lblCreatorTitle = new System.Windows.Forms.Label();
+        pgCreator = new System.Windows.Forms.PropertyGrid();
         flpActions = new System.Windows.Forms.FlowLayoutPanel();
         pgMain = new System.Windows.Forms.PropertyGrid();
         lblActionTitle = new System.Windows.Forms.Label();
@@ -113,13 +115,33 @@ partial class FormAdminDashboard
         // panelContextActions
         // 
         panelContextActions.BackColor = System.Drawing.Color.FromArgb(((int)((byte)53)), ((int)((byte)53)), ((int)((byte)53)));
+        panelContextActions.Controls.Add(lblCreatorTitle);
+        panelContextActions.Controls.Add(pgCreator);
         panelContextActions.Controls.Add(flpActions);
         panelContextActions.Controls.Add(pgMain);
         panelContextActions.Controls.Add(lblActionTitle);
         panelContextActions.Location = new System.Drawing.Point(303, 103);
         panelContextActions.Name = "panelContextActions";
-        panelContextActions.Size = new System.Drawing.Size(660, 737);
+        panelContextActions.Size = new System.Drawing.Size(527, 737);
         panelContextActions.TabIndex = 2;
+        // 
+        // lblCreatorTitle
+        // 
+        lblCreatorTitle.ForeColor = System.Drawing.Color.White;
+        lblCreatorTitle.Location = new System.Drawing.Point(16, 348);
+        lblCreatorTitle.Name = "lblCreatorTitle";
+        lblCreatorTitle.Size = new System.Drawing.Size(343, 23);
+        lblCreatorTitle.TabIndex = 4;
+        lblCreatorTitle.Text = "Nothing to create";
+        lblCreatorTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+        // 
+        // pgCreator
+        // 
+        pgCreator.Location = new System.Drawing.Point(16, 385);
+        pgCreator.Name = "pgCreator";
+        pgCreator.Size = new System.Drawing.Size(343, 284);
+        pgCreator.TabIndex = 3;
+        pgCreator.ViewBackColor = System.Drawing.Color.FromArgb(((int)((byte)217)), ((int)((byte)217)), ((int)((byte)217)));
         // 
         // flpActions
         // 
@@ -135,13 +157,14 @@ partial class FormAdminDashboard
         pgMain.Name = "pgMain";
         pgMain.Size = new System.Drawing.Size(343, 254);
         pgMain.TabIndex = 1;
+        pgMain.ViewBackColor = System.Drawing.Color.FromArgb(((int)((byte)217)), ((int)((byte)217)), ((int)((byte)217)));
         // 
         // lblActionTitle
         // 
         lblActionTitle.ForeColor = System.Drawing.Color.White;
-        lblActionTitle.Location = new System.Drawing.Point(271, 24);
+        lblActionTitle.Location = new System.Drawing.Point(16, 24);
         lblActionTitle.Name = "lblActionTitle";
-        lblActionTitle.Size = new System.Drawing.Size(123, 26);
+        lblActionTitle.Size = new System.Drawing.Size(343, 26);
         lblActionTitle.TabIndex = 0;
         lblActionTitle.Text = "No actions available";
         lblActionTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -163,6 +186,10 @@ partial class FormAdminDashboard
         panelContextActions.ResumeLayout(false);
         ResumeLayout(false);
     }
+
+    private System.Windows.Forms.Label lblCreatorTitle;
+
+    private System.Windows.Forms.PropertyGrid pgCreator;
 
     private System.Windows.Forms.FlowLayoutPanel flpActions;
 

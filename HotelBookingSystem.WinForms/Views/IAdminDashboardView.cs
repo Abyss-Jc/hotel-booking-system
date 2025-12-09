@@ -20,5 +20,7 @@ public interface IAdminDashboardView
     void ShowError(string message);
     string PromptForInput(string title, string message);
     
+    bool ConfirmAction(string title, string message);
+    
     void ShowMessage(string message);
 }

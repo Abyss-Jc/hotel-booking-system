@@ -16,6 +16,9 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
     public event TreeViewCancelEventHandler? NodeExpanded;
     public event TreeViewEventHandler? NodeSelected;
 
+    public event EventHandler? AddHotelPressed;
+
+
     public event EventHandler? LoadDashboard;
 
 
@@ -41,6 +44,7 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
             Program.ServiceProvider.GetRequiredService<IBookingService>(),
             Program.ServiceProvider.GetRequiredService<IFoodOrderService>(),
             Program.ServiceProvider.GetRequiredService<IRoomTypeService>(),
+            Program.ServiceProvider.GetRequiredService<IFoodOptionService>(),
             _currentUser.UserId
         );
     }
@@ -75,6 +79,12 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
             btn.Click += action.OnClick;
             flpActions.Controls.Add(btn);
         }
+    }
+
+    public bool ConfirmAction(string title, string message)
+    {
+        var result = MessageBox.Show(message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+        return result == DialogResult.Yes;
     }
 
     public string PromptForInput(string title, string message)
@@ -118,6 +128,7 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
     {
         tvHotels.BeforeExpand += (s, e) => NodeExpanded?.Invoke(s, e);
         tvHotels.AfterSelect += (s, e) => NodeSelected?.Invoke(s, e);
+        btnAddHotel.Click += (s, e) => AddHotelPressed?.Invoke(s, e);
         this.Load += (s, e) => LoadDashboard?.Invoke(s, e);
     }
 

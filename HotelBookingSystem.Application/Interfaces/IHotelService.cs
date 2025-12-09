@@ -9,7 +9,7 @@ namespace HotelBookingSystem.Application.Interfaces
     {
         Task<List<HotelDto>> GetAllHotelsAsync();
         Task<Hotel?> GetHotelByIdAsync(int id);
-        Task AddHotelAsync(Hotel hotel);
+        Task<HotelDto> AddHotelAsync(CreateHotelDto createDto);
         Task UpdateHotelAsync(UpdateHotelDto updateDto);
         Task DeleteHotelAsync(int id);
     }

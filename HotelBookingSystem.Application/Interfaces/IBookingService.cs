@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using HotelBookingSystem.Application.DTOs;
+using HotelBookingSystem.Domain.Enums;
 
 namespace HotelBookingSystem.Application.Interfaces
 {
@@ -14,5 +15,7 @@ namespace HotelBookingSystem.Application.Interfaces
         Task<BookingDto> GetBookingByCodeAsync(string bookingCode);
         Task CompleteBookingAsync(int bookingId);
         Task<List<BookingDto>> GetActiveBookingsByHotel(int hotelId);
+        Task<BookingDto> UpdateBookingAsync(UpdateBookingDto updateDto);
+        Task<List<BookingDto>> GetBookingsByStatusAndHotelAsync(int hotelId, BookingStatus status);
     }
 }

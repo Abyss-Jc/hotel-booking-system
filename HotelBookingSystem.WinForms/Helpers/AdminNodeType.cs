@@ -5,6 +5,9 @@ public enum AdminNodeType
 {
     Hotel,
     BookingGroup,
+    ActiveBookingGroup,
+    CompletedBookingGroup,
+    CancelledBookingGroup,
     FloorGroup,
     Floor,
     Room,
