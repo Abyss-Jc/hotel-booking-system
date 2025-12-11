@@ -31,161 +31,215 @@ partial class FormAdminDashboard
     /// </summary>
     private void InitializeComponent()
     {
-        panelHeader = new System.Windows.Forms.Panel();
-        label5 = new System.Windows.Forms.Label();
-        panelHotelDisplay = new System.Windows.Forms.Panel();
-        btnAddHotel = new System.Windows.Forms.Button();
-        lblHotelDisplay = new System.Windows.Forms.Label();
-        tvHotels = new System.Windows.Forms.TreeView();
-        panelContextActions = new System.Windows.Forms.Panel();
-        lblCreatorTitle = new System.Windows.Forms.Label();
-        pgCreator = new System.Windows.Forms.PropertyGrid();
-        flpActions = new System.Windows.Forms.FlowLayoutPanel();
-        pgMain = new System.Windows.Forms.PropertyGrid();
-        lblActionTitle = new System.Windows.Forms.Label();
+        panelHeader = new Panel();
+        pictureBox1 = new PictureBox();
+        btnLogOut = new Button();
+        label5 = new Label();
+        panelHotelDisplay = new Panel();
+        lblHotelDisplay = new Label();
+        tvHotels = new TreeView();
+        panelContextActions = new Panel();
+        lblCreatorTitle = new Label();
+        pgCreator = new PropertyGrid();
+        flpActions = new FlowLayoutPanel();
+        pgMain = new PropertyGrid();
+        lblActionTitle = new Label();
+        panel1 = new Panel();
+        lblWelcomeMsg = new Label();
         panelHeader.SuspendLayout();
+        ((ISupportInitialize)pictureBox1).BeginInit();
         panelHotelDisplay.SuspendLayout();
         panelContextActions.SuspendLayout();
         SuspendLayout();
         // 
         // panelHeader
         // 
+        panelHeader.Controls.Add(lblWelcomeMsg);
+        panelHeader.Controls.Add(pictureBox1);
+        panelHeader.Controls.Add(btnLogOut);
         panelHeader.Controls.Add(label5);
-        panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
-        panelHeader.Font = new System.Drawing.Font("Yu Gothic UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)0));
-        panelHeader.Location = new System.Drawing.Point(0, 0);
+        panelHeader.Dock = DockStyle.Top;
+        panelHeader.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        panelHeader.Location = new Point(0, 0);
         panelHeader.Name = "panelHeader";
-        panelHeader.Size = new System.Drawing.Size(1587, 102);
+        panelHeader.Size = new Size(1587, 100);
         panelHeader.TabIndex = 0;
+        // 
+        // pictureBox1
+        // 
+        pictureBox1.Image = Properties.Resources.admin_alt;
+        pictureBox1.Location = new Point(20, 20);
+        pictureBox1.Name = "pictureBox1";
+        pictureBox1.Size = new Size(60, 60);
+        pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+        pictureBox1.TabIndex = 2;
+        pictureBox1.TabStop = false;
+        // 
+        // btnLogOut
+        // 
+        btnLogOut.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        btnLogOut.BackgroundImage = Properties.Resources.exit;
+        btnLogOut.BackgroundImageLayout = ImageLayout.Zoom;
+        btnLogOut.FlatStyle = FlatStyle.Flat;
+        btnLogOut.ForeColor = Color.FromArgb(40, 75, 99);
+        btnLogOut.Location = new Point(1527, 30);
+        btnLogOut.Name = "btnLogOut";
+        btnLogOut.Size = new Size(40, 40);
+        btnLogOut.TabIndex = 1;
+        btnLogOut.UseVisualStyleBackColor = true;
         // 
         // label5
         // 
-        label5.ForeColor = System.Drawing.Color.White;
-        label5.Location = new System.Drawing.Point(786, 31);
+        label5.Anchor = AnchorStyles.None;
+        label5.Font = new Font("Yu Gothic UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        label5.ForeColor = Color.White;
+        label5.Location = new Point(694, 20);
         label5.Name = "label5";
-        label5.Size = new System.Drawing.Size(113, 35);
+        label5.Size = new Size(199, 35);
         label5.TabIndex = 0;
         label5.Text = "Admin Dashboard";
+        label5.TextAlign = ContentAlignment.MiddleCenter;
         // 
         // panelHotelDisplay
         // 
-        panelHotelDisplay.BackColor = System.Drawing.Color.FromArgb(((int)((byte)53)), ((int)((byte)53)), ((int)((byte)53)));
-        panelHotelDisplay.Controls.Add(btnAddHotel);
+        panelHotelDisplay.BackColor = Color.FromArgb(53, 53, 53);
         panelHotelDisplay.Controls.Add(lblHotelDisplay);
         panelHotelDisplay.Controls.Add(tvHotels);
-        panelHotelDisplay.Dock = System.Windows.Forms.DockStyle.Left;
-        panelHotelDisplay.Location = new System.Drawing.Point(0, 102);
+        panelHotelDisplay.Dock = DockStyle.Left;
+        panelHotelDisplay.Location = new Point(0, 100);
         panelHotelDisplay.Name = "panelHotelDisplay";
-        panelHotelDisplay.Size = new System.Drawing.Size(297, 738);
+        panelHotelDisplay.Size = new Size(297, 740);
         panelHotelDisplay.TabIndex = 1;
-        // 
-        // btnAddHotel
-        // 
-        btnAddHotel.BackColor = System.Drawing.Color.FromArgb(((int)((byte)60)), ((int)((byte)110)), ((int)((byte)113)));
-        btnAddHotel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        btnAddHotel.ForeColor = System.Drawing.Color.White;
-        btnAddHotel.Location = new System.Drawing.Point(22, 698);
-        btnAddHotel.Name = "btnAddHotel";
-        btnAddHotel.Size = new System.Drawing.Size(101, 28);
-        btnAddHotel.TabIndex = 5;
-        btnAddHotel.Text = "Add New Hotel";
-        btnAddHotel.UseVisualStyleBackColor = false;
         // 
         // lblHotelDisplay
         // 
-        lblHotelDisplay.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-        lblHotelDisplay.Location = new System.Drawing.Point(100, 25);
+        lblHotelDisplay.Font = new Font("Cambria", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblHotelDisplay.ForeColor = SystemColors.ButtonHighlight;
+        lblHotelDisplay.Location = new Point(22, 25);
         lblHotelDisplay.Name = "lblHotelDisplay";
-        lblHotelDisplay.Size = new System.Drawing.Size(105, 23);
+        lblHotelDisplay.Size = new Size(251, 23);
         lblHotelDisplay.TabIndex = 1;
         lblHotelDisplay.Text = "Manage Hotels";
-        lblHotelDisplay.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+        lblHotelDisplay.TextAlign = ContentAlignment.MiddleCenter;
         // 
         // tvHotels
         // 
-        tvHotels.BackColor = System.Drawing.Color.FromArgb(((int)((byte)217)), ((int)((byte)217)), ((int)((byte)217)));
-        tvHotels.BorderStyle = System.Windows.Forms.BorderStyle.None;
-        tvHotels.Font = new System.Drawing.Font("Yu Gothic UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
-        tvHotels.ForeColor = System.Drawing.Color.Black;
-        tvHotels.Location = new System.Drawing.Point(22, 63);
+        tvHotels.BackColor = SystemColors.ControlDarkDark;
+        tvHotels.BorderStyle = BorderStyle.None;
+        tvHotels.Font = new Font("Yu Gothic UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        tvHotels.ForeColor = Color.White;
+        tvHotels.Location = new Point(22, 63);
         tvHotels.Name = "tvHotels";
-        tvHotels.Size = new System.Drawing.Size(251, 607);
+        tvHotels.Size = new Size(251, 607);
         tvHotels.TabIndex = 0;
+        tvHotels.AfterSelect += tvHotels_AfterSelect;
         // 
         // panelContextActions
         // 
-        panelContextActions.BackColor = System.Drawing.Color.FromArgb(((int)((byte)53)), ((int)((byte)53)), ((int)((byte)53)));
+        panelContextActions.BackColor = Color.FromArgb(53, 53, 53);
         panelContextActions.Controls.Add(lblCreatorTitle);
         panelContextActions.Controls.Add(pgCreator);
         panelContextActions.Controls.Add(flpActions);
         panelContextActions.Controls.Add(pgMain);
         panelContextActions.Controls.Add(lblActionTitle);
-        panelContextActions.Location = new System.Drawing.Point(303, 103);
+        panelContextActions.Location = new Point(303, 100);
         panelContextActions.Name = "panelContextActions";
-        panelContextActions.Size = new System.Drawing.Size(527, 737);
+        panelContextActions.Size = new Size(592, 740);
         panelContextActions.TabIndex = 2;
         // 
         // lblCreatorTitle
         // 
-        lblCreatorTitle.ForeColor = System.Drawing.Color.White;
-        lblCreatorTitle.Location = new System.Drawing.Point(16, 348);
+        lblCreatorTitle.Font = new Font("Cambria", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblCreatorTitle.ForeColor = Color.White;
+        lblCreatorTitle.Location = new Point(124, 348);
         lblCreatorTitle.Name = "lblCreatorTitle";
-        lblCreatorTitle.Size = new System.Drawing.Size(343, 23);
+        lblCreatorTitle.Size = new Size(343, 23);
         lblCreatorTitle.TabIndex = 4;
         lblCreatorTitle.Text = "Nothing to create";
-        lblCreatorTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+        lblCreatorTitle.TextAlign = ContentAlignment.MiddleCenter;
         // 
         // pgCreator
         // 
-        pgCreator.Location = new System.Drawing.Point(16, 385);
+        pgCreator.Location = new Point(124, 385);
         pgCreator.Name = "pgCreator";
-        pgCreator.Size = new System.Drawing.Size(343, 284);
+        pgCreator.Size = new Size(343, 284);
         pgCreator.TabIndex = 3;
-        pgCreator.ViewBackColor = System.Drawing.Color.FromArgb(((int)((byte)217)), ((int)((byte)217)), ((int)((byte)217)));
+        pgCreator.ViewBackColor = Color.FromArgb(217, 217, 217);
         // 
         // flpActions
         // 
-        flpActions.BackColor = System.Drawing.Color.FromArgb(((int)((byte)217)), ((int)((byte)217)), ((int)((byte)217)));
-        flpActions.Location = new System.Drawing.Point(365, 62);
+        flpActions.BackColor = SystemColors.ControlDarkDark;
+        flpActions.Location = new Point(400, 62);
         flpActions.Name = "flpActions";
-        flpActions.Size = new System.Drawing.Size(145, 254);
+        flpActions.Size = new Size(145, 254);
         flpActions.TabIndex = 2;
         // 
         // pgMain
         // 
-        pgMain.Location = new System.Drawing.Point(16, 62);
+        pgMain.CommandsBackColor = Color.FromArgb(53, 53, 53);
+        pgMain.HelpBackColor = Color.White;
+        pgMain.HelpForeColor = Color.Black;
+        pgMain.Location = new Point(47, 62);
         pgMain.Name = "pgMain";
-        pgMain.Size = new System.Drawing.Size(343, 254);
+        pgMain.Size = new Size(343, 254);
         pgMain.TabIndex = 1;
-        pgMain.ViewBackColor = System.Drawing.Color.FromArgb(((int)((byte)217)), ((int)((byte)217)), ((int)((byte)217)));
+        pgMain.ViewBackColor = Color.FromArgb(217, 217, 217);
         // 
         // lblActionTitle
         // 
-        lblActionTitle.ForeColor = System.Drawing.Color.White;
-        lblActionTitle.Location = new System.Drawing.Point(16, 24);
+        lblActionTitle.Font = new Font("Cambria", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblActionTitle.ForeColor = Color.White;
+        lblActionTitle.Location = new Point(47, 24);
         lblActionTitle.Name = "lblActionTitle";
-        lblActionTitle.Size = new System.Drawing.Size(343, 26);
+        lblActionTitle.Size = new Size(498, 26);
         lblActionTitle.TabIndex = 0;
         lblActionTitle.Text = "No actions available";
-        lblActionTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+        lblActionTitle.TextAlign = ContentAlignment.MiddleCenter;
+        // 
+        // panel1
+        // 
+        panel1.BackColor = Color.FromArgb(53, 53, 53);
+        panel1.Dock = DockStyle.Right;
+        panel1.Location = new Point(901, 100);
+        panel1.Name = "panel1";
+        panel1.Size = new Size(686, 740);
+        panel1.TabIndex = 3;
+        // 
+        // lblWelcomeMsg
+        // 
+        lblWelcomeMsg.Font = new Font("Cambria", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblWelcomeMsg.ForeColor = Color.White;
+        lblWelcomeMsg.Location = new Point(598, 55);
+        lblWelcomeMsg.Name = "lblWelcomeMsg";
+        lblWelcomeMsg.Size = new Size(391, 26);
+        lblWelcomeMsg.TabIndex = 5;
+        lblWelcomeMsg.Text = "Welcome";
+        lblWelcomeMsg.TextAlign = ContentAlignment.MiddleCenter;
         // 
         // FormAdminDashboard
         // 
-        AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-        AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        BackColor = System.Drawing.Color.FromArgb(((int)((byte)40)), ((int)((byte)75)), ((int)((byte)99)));
-        ClientSize = new System.Drawing.Size(1587, 840);
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(40, 75, 99);
+        ClientSize = new Size(1587, 840);
+        Controls.Add(panel1);
         Controls.Add(panelContextActions);
         Controls.Add(panelHotelDisplay);
         Controls.Add(panelHeader);
-        FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-        StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+        FormBorderStyle = FormBorderStyle.None;
+        Name = "FormAdminDashboard";
+        StartPosition = FormStartPosition.CenterScreen;
         Text = "FormAdminDashboard";
         panelHeader.ResumeLayout(false);
+        ((ISupportInitialize)pictureBox1).EndInit();
         panelHotelDisplay.ResumeLayout(false);
         panelContextActions.ResumeLayout(false);
         ResumeLayout(false);
     }
+
+    private System.Windows.Forms.PictureBox pictureBox1;
+
+    private System.Windows.Forms.Button btnLogOut;
 
     private System.Windows.Forms.Label lblCreatorTitle;
 
@@ -198,8 +252,6 @@ partial class FormAdminDashboard
     private System.Windows.Forms.Label lblActionTitle;
 
     private System.Windows.Forms.Panel panelContextActions;
-
-    private System.Windows.Forms.Button btnAddHotel;
 
     private System.Windows.Forms.Label label5;
 
@@ -215,4 +267,7 @@ partial class FormAdminDashboard
     private System.Windows.Forms.Panel panelHeader;
 
     #endregion
+
+    private Panel panel1;
+    private Label lblWelcomeMsg;
 }

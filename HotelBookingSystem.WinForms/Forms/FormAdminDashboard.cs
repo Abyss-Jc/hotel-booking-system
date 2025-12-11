@@ -21,14 +21,17 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
 
     public event EventHandler? LoadDashboard;
 
+    private readonly FormLogin _loginForm;
 
-    public FormAdminDashboard()
+
+    public FormAdminDashboard(FormLogin loginForm)
     {
         InitializeComponent();
 
         SetupEventHandlers();
 
         _presenter = GetPresenter();
+        _loginForm = loginForm;
     }
 
 
@@ -50,11 +53,22 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
     }
 
 
+    private void BtnLogOut_Click(object? sender, EventArgs e)
+    {
+
+        _loginForm.Show();
+        Close();
+    }
     public void HideActionPanel()
     {
         panelContextActions.Visible = false;
     }
 
+    public void UpdateCreatorPanel(string title, object? data)
+    {
+        lblCreatorTitle.Text = title;
+        pgCreator.SelectedObject = data;
+    }
     public void UpdateActionPanel(string title, object? data, List<DashboardAction> actions)
     {
         panelContextActions.Visible = true;
@@ -99,7 +113,7 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
             var txtInput = new TextBox() { Left = 20, Top = 60, Width = 340 };
             var btnOk = new Button() { Text = "OK", Left = 200, Width = 80, Top = 100, DialogResult = DialogResult.OK };
             var btnCancel = new Button()
-                { Text = "Cancel", Left = 280, Width = 80, Top = 100, DialogResult = DialogResult.Cancel };
+            { Text = "Cancel", Left = 280, Width = 80, Top = 100, DialogResult = DialogResult.Cancel };
 
             prompt.Controls.Add(lblMessage);
             prompt.Controls.Add(txtInput);
@@ -128,7 +142,7 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
     {
         tvHotels.BeforeExpand += (s, e) => NodeExpanded?.Invoke(s, e);
         tvHotels.AfterSelect += (s, e) => NodeSelected?.Invoke(s, e);
-        btnAddHotel.Click += (s, e) => AddHotelPressed?.Invoke(s, e);
+        btnLogOut.Click += BtnLogOut_Click;
         this.Load += (s, e) => LoadDashboard?.Invoke(s, e);
     }
 
@@ -168,5 +182,10 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
     public void ShowError(string message)
     {
         MessageBox.Show(message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+
+    private void tvHotels_AfterSelect(object sender, TreeViewEventArgs e)
+    {
+
     }
 }

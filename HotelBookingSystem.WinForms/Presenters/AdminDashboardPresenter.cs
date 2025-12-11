@@ -67,21 +67,46 @@ public class AdminDashboardPresenter
         if (selectedNode?.Tag is not NodeData data) return;
 
         var actions = new List<DashboardAction>();
-        string title = "";
+        string editorTitle = "";
+        string creatorTitle = "";
+        
         object? displayObject = null;
+        object? editObject = null;
         switch (data.Type)
-        {
+        {   
+            case AdminNodeType.AllHotels:
+                editorTitle = "Nothing to modify";
+                creatorTitle ="Register New Hotel";
+                
+                displayObject = null;
+                editObject = new CreateHotelViewModel(_currentAdminId);
+                
+                actions.Add(new DashboardAction("Register Hotel", (s, args) =>
+                {
+                    if (editObject is CreateHotelViewModel hotelVm)
+                    {
+                        OnQuickAddHotel(hotelVm, selectedNode);
+                    }
+                }));
+                
+                
+                break;
             case AdminNodeType.Hotel:
                 if (data.SourceObject is HotelDto hotelDto)
                 {
-                    title = $"Editing Hotel {hotelDto.Name}";
+                    editorTitle = $"Editing Hotel {hotelDto.Name}";
+                    creatorTitle = "Add New Floor";
 
                     var hotelVm = new HotelViewModel(hotelDto);
                     displayObject = hotelVm;
+                    editObject = new CreateFloorViewModel();
 
                     actions.Add(new DashboardAction("Add Floor", (s, args) =>
                     {
-                        /* Add Floor Logic */
+                        if (editObject is CreateFloorViewModel floorVm)
+                        {
+                            OnQuickAddFloor(floorVm, selectedNode, hotelDto.HotelId);
+                        }
                     }));
                     actions.Add(new DashboardAction("Delete Hotel", (s, args) =>
                     {
@@ -95,14 +120,19 @@ public class AdminDashboardPresenter
             case AdminNodeType.Floor:
                 if (data.SourceObject is FloorDto floorDto)
                 {
-                    title = $"Editing Floor N°{floorDto.FloorNumber}";
+                    editorTitle = $"Editing Floor N°{floorDto.FloorNumber}";
+                    creatorTitle = "Add New Room";
 
                     var floorVm = new FloorViewModel(floorDto);
+                    editObject = new CreateRoomViewModel(floorDto.FloorId, _currentAdminId);
                     displayObject = floorVm;
 
                     actions.Add(new DashboardAction("Add Room", (s, args) =>
                     {
-                        /* Add Room Logic */
+                        if (editObject is CreateRoomViewModel roomVm)
+                        {
+                            OnQuickAddRoom(roomVm, selectedNode);
+                        }
                     }));
                     actions.Add(new DashboardAction("Delete Floor", (s, args) =>
                     {
@@ -116,14 +146,19 @@ public class AdminDashboardPresenter
             case AdminNodeType.Room:
                 if (data.SourceObject is RoomDto roomDto)
                 {
-                    title = $"Editing Room {roomDto.RoomNumber}";
+                    editorTitle = $"Editing Room {roomDto.RoomNumber}";
+                    creatorTitle = "Assign Asset to Room";
 
                     var roomVm = new RoomViewModel(roomDto);
                     displayObject = roomVm;
+                    editObject = new SelectAssetViewModel();
 
                     actions.Add(new DashboardAction("Add Asset", (s, args) =>
                     {
-                        /* Add Asset Logic */
+                        if (editObject is SelectAssetViewModel selectAssetViewModel)
+                        {
+                            OnQuickAddAsset(selectAssetViewModel, selectedNode);
+                        }
                     }));
                     actions.Add(new DashboardAction("Delete Room", (s, args) =>
                     {
@@ -137,7 +172,7 @@ public class AdminDashboardPresenter
             case AdminNodeType.Asset:
                 if (data.SourceObject is RoomAssetDto roomAssetDto)
                 {
-                    title = $"Modifying Asset {roomAssetDto.AssetName}";
+                    editorTitle = $"Modifying Asset {roomAssetDto.AssetName}";
 
                     var assetVm = new RoomAssetViewModel(roomAssetDto);
                     displayObject = assetVm;
@@ -154,35 +189,135 @@ public class AdminDashboardPresenter
             case AdminNodeType.Booking:
                 if (data.SourceObject is BookingDto bookingDto)
                 {   
-                    title = $"Booking {bookingDto.BookingCode}";
+                    editorTitle = $"Booking {bookingDto.BookingCode}";
                     var bookingVm = new BookingViewModel(bookingDto);
                     displayObject = bookingVm;
                     actions.Add(new DashboardAction("Save Changes", (s, args) =>
                     {
                         OnBookingSaveChangesClicked(bookingVm, bookingDto);
-                        _view.UpdateActionPanel(title, displayObject, actions);
+                        _view.UpdateActionPanel(editorTitle, displayObject, actions);
                     }));
                 }
                 break;
             case AdminNodeType.FoodOrder:
                 if (data.SourceObject is FoodOrderDto foodOrderDto)
                 {
-                    title = $"Order N°{foodOrderDto.FoodOrderId}";
+                    editorTitle = $"Order N°{foodOrderDto.FoodOrderId}";
                     var orderVm = new FoodOrderViewModel(foodOrderDto);
                     displayObject = orderVm;
                 }
                 
                 break;
             default:
-                title = "No Actions Available";
+                editorTitle = "No Actions Available";
+                creatorTitle= "Nothing to create";
+                editObject = null;
                 displayObject = null;
                 break;
         }
+        
+        _view.UpdateCreatorPanel(creatorTitle, editObject);
 
-
-        _view.UpdateActionPanel(title, displayObject, actions);
+        _view.UpdateActionPanel(editorTitle, displayObject, actions);
     }
-    
+
+    private async void OnQuickAddAsset(SelectAssetViewModel selectAssetViewModel, TreeNode node)
+    {
+        try
+        {
+            var selectedAsset = selectAssetViewModel.GetSelectedAsset();
+            if (selectedAsset == null)
+            {
+                _view.ShowError("No asset selected or asset does not exist.");
+                return;
+            }
+
+            if (node.Tag is NodeData data && data.Type == AdminNodeType.Room)
+            {
+                var roomId = data.Id;
+                var roomAsset = await _roomAssetService.AssignAssetToRoomAsync(roomId, selectedAsset.AssetId);
+
+                var assetNode = CreateNode(selectedAsset.AssetName, roomAsset.AssetId, AdminNodeType.Asset, roomAsset);
+                _view.AddNodeTo(node, assetNode);
+            }
+            _view.ShowMessage("Asset added to room successfully.");
+        }
+        catch (Exception e)
+        {
+            _view.ShowError($"Error adding asset to room: {e.Message}");
+        }
+    }
+    private async void OnQuickAddRoom(CreateRoomViewModel createRoomViewModel, TreeNode node)
+    {
+        try
+        {
+            var selectedType = await _roomTypeService.GetRoomTypeByNameAsync(createRoomViewModel.RoomTypeName);
+            if (selectedType == null)
+            {
+                _view.ShowError(
+                    $"Selected room type '{createRoomViewModel.RoomTypeName}' does not exist or is inactive.");
+                return;
+            }
+            createRoomViewModel.RoomTypeId = selectedType.RoomTypeId;
+            var newRoom = await _roomService.AddRoomAsync(createRoomViewModel.ToDto());
+            
+            if (node.Tag is NodeData data && !data.HasDummy)
+            {
+                var roomNode = CreateNode($"Room {newRoom.RoomNumber}", newRoom.RoomId, AdminNodeType.Room, newRoom);
+                AddDummyNode(roomNode);
+                _view.AddNodeTo(node, roomNode);
+            }
+            _view.ShowMessage("Room added successfully.");
+        }
+        catch (Exception e)
+        {
+            _view.ShowError($"Error adding room: {e.Message}");
+        }
+    }
+
+    private async void OnQuickAddFloor(CreateFloorViewModel floorVm, TreeNode hotelNode, int hotelId)
+    {
+        try
+        {
+            var newFloor = await _floorService.AddFloorAsync(hotelId, floorVm.Description);
+
+            if (hotelNode.Tag is NodeData data && !data.HasDummy)
+            {
+                var floorNode = CreateNode($"Floor {newFloor.FloorNumber}", newFloor.FloorId, AdminNodeType.Floor, newFloor);
+                AddDummyNode(floorNode);
+                _view.AddNodeTo(hotelNode, floorNode);
+            }
+
+            _view.ShowMessage("Floor added successfully.");
+        }
+        catch (Exception ex)
+        {
+            _view.ShowError($"Error adding floor: {ex.Message}");
+        }
+    }
+    private async void OnQuickAddHotel(CreateHotelViewModel hotelVm, TreeNode rootNode)
+    {
+        try
+        {
+
+            var newHotel = await _hotelService.AddHotelAsync(hotelVm.ToDto());
+
+            if (rootNode.Tag is NodeData data && !data.HasDummy)
+            {
+                var hotelNode = CreateNode(newHotel.Name, newHotel.HotelId, AdminNodeType.Hotel, newHotel);
+                AddDummyNode(hotelNode);
+                _view.AddNodeTo(rootNode, hotelNode);
+            }
+
+            
+            _view.ShowMessage("Hotel added successfully.");
+        }
+        catch (Exception ex)
+        {
+            _view.ShowError($"Error adding hotel: {ex.Message}");
+        }
+    }
+
     private async void OnDeleteAssetClicked(RoomAssetDto asset, TreeNode selectedNode)
     {
         bool confirm = _view.ConfirmAction("Confirm Deletion",
@@ -190,7 +325,7 @@ public class AdminDashboardPresenter
         if (!confirm) return;
         try
         {
-            await _roomAssetService.RemoveAssetFromRoomAsync(asset.AssetId);
+            await _roomAssetService.RemoveAssetFromRoomAsync(asset.RoomAssetId);
             selectedNode.Remove();
             _view.UpdateActionPanel("No actions available", null, new List<DashboardAction>());
             _view.ShowMessage("Asset deleted successfully.");
@@ -395,14 +530,19 @@ public class AdminDashboardPresenter
         RoomTypeConverter.RoomTypes = await _roomTypeService.GetAllRoomTypesAsync();
         // Preload food options for booking edits
         FoodOptionConverter.FoodOptions = await _foodOptionService.GetAllAsync();
+        // Preload assets for asset assignments
+        AssetConverter.Assets = await _assetService.GetAllAssetsAsync();
+        
+        var rootNode = CreateNode("All Hotels", 0, AdminNodeType.AllHotels, null);
+        _view.AddNodeTo(null, rootNode);
 
         var hotels = await _hotelService.GetAllHotelsAsync();
-
+        
         foreach (var hotel in hotels)
         {
             var hotelNode = CreateNode(hotel.Name, hotel.HotelId, AdminNodeType.Hotel, hotel);
             AddDummyNode(hotelNode);
-            _view.AddNodeTo(null, hotelNode);
+            _view.AddNodeTo(rootNode, hotelNode);
         }
     }
 
