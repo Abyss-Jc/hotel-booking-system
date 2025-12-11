@@ -35,7 +35,8 @@ partial class FormLogin
         
         txtUsername = new TextBox();
         panel1 = new Panel();
-        lblErrorMessage = new Label();
+        lblRegisterPrompt = new Label();
+        btnRegister = new Button();
         pictureBox1 = new PictureBox();
         label2 = new Label();
         label1 = new Label();
@@ -43,6 +44,7 @@ partial class FormLogin
         btnCancel = new Button();
         lblWelcome = new Label();
         lblTitleDesc = new Label();
+        lblErrorMessage = new Label();
         txtPassword = new TextBox();
         panel1.SuspendLayout();
         ((ISupportInitialize)pictureBox1).BeginInit();
@@ -76,6 +78,8 @@ partial class FormLogin
         // 
         panel1.BackColor = Color.FromArgb(40, 75, 99);
         panel1.Controls.Add(lblErrorMessage);
+        panel1.Controls.Add(lblRegisterPrompt);
+        panel1.Controls.Add(btnRegister);
         panel1.Controls.Add(pictureBox1);
         panel1.Controls.Add(label2);
         panel1.Controls.Add(label1);
@@ -90,16 +94,25 @@ partial class FormLogin
         panel1.TabIndex = 3;
         panel1.Paint += panel1_Paint;
         // 
-        // lblErrorMessage
+        // lblRegisterPrompt
         // 
-        lblErrorMessage.Anchor = AnchorStyles.Top;
-        lblErrorMessage.Font = new Font("Times New Roman", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        lblErrorMessage.ForeColor = Color.FromArgb(35, 35, 35);
-        lblErrorMessage.Location = new Point(7, 374);
-        lblErrorMessage.Name = "lblErrorMessage";
-        lblErrorMessage.Size = new Size(300, 18);
-        lblErrorMessage.TabIndex = 8;
-        lblErrorMessage.TextAlign = ContentAlignment.MiddleCenter;
+        lblRegisterPrompt.AutoSize = true;
+        lblRegisterPrompt.Location = new Point(40, 475);
+        lblRegisterPrompt.Name = "lblRegisterPrompt";
+        lblRegisterPrompt.Size = new Size(135, 15);
+        lblRegisterPrompt.TabIndex = 10;
+        lblRegisterPrompt.Text = "Dont't have an account?";
+        // 
+        // btnRegister
+        // 
+        btnRegister.Cursor = Cursors.Hand;
+        btnRegister.FlatStyle = FlatStyle.Flat;
+        btnRegister.Location = new Point(185, 466);
+        btnRegister.Name = "btnRegister";
+        btnRegister.Size = new Size(90, 33);
+        btnRegister.TabIndex = 9;
+        btnRegister.Text = "Register now";
+        btnRegister.UseVisualStyleBackColor = true;
         // 
         // pictureBox1
         // 
@@ -142,6 +155,7 @@ partial class FormLogin
         btnLogin.Anchor = AnchorStyles.Top;
         btnLogin.BackColor = Color.FromArgb(60, 110, 113);
         btnLogin.BackgroundImageLayout = ImageLayout.None;
+        btnLogin.Cursor = Cursors.Hand;
         btnLogin.FlatAppearance.BorderSize = 0;
         btnLogin.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 227, 219);
         btnLogin.FlatStyle = FlatStyle.Flat;
@@ -159,6 +173,7 @@ partial class FormLogin
         btnCancel.Anchor = AnchorStyles.Top;
         btnCancel.BackColor = Color.FromArgb(60, 110, 113);
         btnCancel.BackgroundImageLayout = ImageLayout.None;
+        btnCancel.Cursor = Cursors.Hand;
         btnCancel.FlatAppearance.BorderSize = 0;
         btnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 227, 219);
         btnCancel.FlatStyle = FlatStyle.Flat;
@@ -194,6 +209,16 @@ partial class FormLogin
         lblTitleDesc.TabIndex = 5;
         lblTitleDesc.Text = "Hotel Booking System";
         // 
+        // lblErrorMessage
+        // 
+        lblErrorMessage.Font = new Font("Cambria", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblErrorMessage.ForeColor = Color.IndianRed;
+        lblErrorMessage.Location = new Point(0, 381);
+        lblErrorMessage.Name = "lblErrorMessage";
+        lblErrorMessage.Size = new Size(314, 26);
+        lblErrorMessage.TabIndex = 11;
+        lblErrorMessage.TextAlign = ContentAlignment.MiddleCenter;
+        // 
         // FormLogin
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -214,8 +239,6 @@ partial class FormLogin
         ResumeLayout(false);
         PerformLayout();
     }
-
-    private System.Windows.Forms.Label lblErrorMessage;
 
     private System.Windows.Forms.TextBox txtUsername;
     private System.Windows.Forms.TextBox txtPassword;
@@ -242,4 +265,7 @@ partial class FormLogin
     private System.Windows.Forms.Label label1;
     private System.Windows.Forms.Label label2;
     private System.Windows.Forms.PictureBox pictureBox1;
+    private Label lblRegisterPrompt;
+    private Button btnRegister;
+    private Label lblErrorMessage;
 }
