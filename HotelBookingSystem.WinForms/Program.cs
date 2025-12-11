@@ -49,6 +49,7 @@ using Microsoft.Extensions.DependencyInjection;
             services.AddTransient<FormLogin>();
             services.AddTransient<FormAdminDashboard>();
             services.AddTransient<FormCustomerDashboard>();
+            services .AddTransient<FormRegister>();
 
             ServiceProvider = services.BuildServiceProvider();
 

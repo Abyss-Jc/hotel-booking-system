@@ -50,6 +50,13 @@ public partial class FormLogin : Form, ILoginView
         Hide();
     }
     
+    public void ShowRegisterForm()
+    {
+        var registerForm = Program.ServiceProvider.GetRequiredService<FormRegister>();
+        registerForm.Show();
+        Hide();
+    }
+    
     
     
     public FormLogin(IUserService userService)
@@ -58,6 +65,7 @@ public partial class FormLogin : Form, ILoginView
         _presenter = new LoginPresenter(this, userService);
         btnCancel.Click += (s, e) => CancelClick?.Invoke(this, EventArgs.Empty);
         btnLogin.Click += (s, e) => LoginClick?.Invoke(this, EventArgs.Empty);
+        btnRegister.Click += (s, e) => ShowRegisterForm();
     }
 
     private void FormLogin_Load(object sender, EventArgs e)

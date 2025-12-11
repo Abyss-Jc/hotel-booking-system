@@ -11,6 +11,8 @@ namespace HotelBookingSystem.WinForms.Views
         string ErrorMessage { set; }
         event EventHandler LoginClick;
         event EventHandler CancelClick;
+        
+        
 
         void Show();
         void Hide();

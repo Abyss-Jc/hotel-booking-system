@@ -12,5 +12,6 @@ namespace HotelBookingSystem.Application.Interfaces
         Task<List<UserDto>> GetAllUsersAsync();
         Task UpdateUserAsync(int userId, CreateUserDto dto);
         Task DeleteUserAsync(int userId);
+        Task PromoteToAdminAsync(int userId);
     }
 }

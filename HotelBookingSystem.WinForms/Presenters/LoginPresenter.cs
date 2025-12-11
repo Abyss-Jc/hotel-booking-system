@@ -18,12 +18,14 @@ namespace HotelBookingSystem.WinForms.Presenters
 
             _view.LoginClick += OnLoginAsync;
             _view.CancelClick += OnCancel;
+            
 
             _view.Username = string.Empty;
             _view.Password = string.Empty;
             _view.ErrorMessage = string.Empty;
         }
-
+        
+        
         private async void OnLoginAsync(object? sender, EventArgs e)
         {
             try

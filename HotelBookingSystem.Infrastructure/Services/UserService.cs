@@ -15,7 +15,6 @@ namespace HotelBookingSystem.Infrastructure.Services;
 
 public class UserService : IUserService
 {
-    
     private readonly AppDbContext _context;
     
     public UserService(AppDbContext context)
@@ -29,7 +28,6 @@ public class UserService : IUserService
             .Include(u => u.UserRoles)
             .ThenInclude(ur => ur.Role)
             .FirstOrDefaultAsync(u => u.Username == username);
-
 
         if (user == null || !BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
         {
@@ -46,7 +44,6 @@ public class UserService : IUserService
             Email = user.Email,
             Roles = user.UserRoles.Select(ur => ur.Role.RoleName).ToList()
         };
-
     }
 
     public async Task<UserDto> RegisterCustomerAsync(CreateUserDto dto)
@@ -55,7 +52,7 @@ public class UserService : IUserService
         var result = validator.Validate(dto);
         if (!result.IsValid)
         {
-            throw new ArgumentException(string.Join(", ", result.Errors.Select(e => e.ErrorMessage)));
+            throw new ArgumentException(result.Errors.First().ErrorMessage);
         }
 
         if (await _context.Users.AnyAsync(u => u.Username == dto.Username))
@@ -94,7 +91,6 @@ public class UserService : IUserService
             Phone = user.Phone,
             Email = user.Email,
             Roles = user.UserRoles.Select(ur => ur.Role.RoleName).ToList()
-
         };
     }
 
@@ -145,7 +141,6 @@ public class UserService : IUserService
         var user = await _context.Users.FindAsync(id);
         if (user == null) throw new KeyNotFoundException("User not found");
 
-        
         user.FirstName = dto.FirstName;
         user.LastName = dto.LastName;
         user.Email = dto.Email;
@@ -163,17 +158,44 @@ public class UserService : IUserService
 
         if (user == null) throw new KeyNotFoundException("User not found");
 
-        
         if (user.Bookings.Any(b => b.BookingStatus == BookingStatus.Active))
             throw new InvalidOperationException("Cannot delete user with active bookings");
 
-        
         _context.Users.Remove(user);
         await _context.SaveChangesAsync();
     }
+
+    public async Task PromoteToAdminAsync(int userId)
+    {
+        var user = await _context.Users
+            .Include(u => u.UserRoles)
+            .ThenInclude(ur => ur.Role)
+            .FirstOrDefaultAsync(u => u.UserId == userId);
+
+        if (user == null)
+        {
+            throw new KeyNotFoundException("User not found");
+        }
+
+        var adminRole = await _context.Roles.FirstOrDefaultAsync(r => r.RoleName == "Admin");
+        if (adminRole == null)
+        {
+            throw new InvalidOperationException("Admin role does not exist in the system");
+        }
+
+        var alreadyAdmin = user.UserRoles.Any(ur => ur.RoleId == adminRole.RoleId);
+        if (alreadyAdmin)
+        {
+            return;
+        }
+
+        user.UserRoles.Add(new UserRole
+        {
+            UserId = user.UserId,
+            RoleId = adminRole.RoleId,
+            Role = adminRole
+        });
+
+        await _context.SaveChangesAsync();
+    }
 }
-    
-
-
-
-

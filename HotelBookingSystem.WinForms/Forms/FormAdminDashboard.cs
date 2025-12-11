@@ -15,9 +15,7 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
     private UserDto _currentUser = new();
     public event TreeViewCancelEventHandler? NodeExpanded;
     public event TreeViewEventHandler? NodeSelected;
-
-    public event EventHandler? AddHotelPressed;
-
+    
 
     public event EventHandler? LoadDashboard;
 
