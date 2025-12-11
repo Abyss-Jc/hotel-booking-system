@@ -278,7 +278,7 @@ namespace HotelBookingSystem.Infrastructure.Migrations
 
                     b.Property<string>("RoomNumber")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("RoomTypeId")
                         .HasColumnType("int");
@@ -286,9 +286,6 @@ namespace HotelBookingSystem.Infrastructure.Migrations
                     b.HasKey("RoomId");
 
                     b.HasIndex("FloorId");
-
-                    b.HasIndex("RoomNumber")
-                        .IsUnique();
 
                     b.HasIndex("RoomTypeId");
 

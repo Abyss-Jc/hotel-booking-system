@@ -28,14 +28,14 @@ namespace HotelBookingSystem.Infrastructure.Data
          }
 
         
-        // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        // {
-        //     if (!optionsBuilder.IsConfigured)
-        //     {
-        //         
-        //         optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=HotelBookingDB;Trusted_Connection=True;");
-        //     }
-        // }
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+                
+                optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=HotelBookingDB;Trusted_Connection=True;");
+            }
+        }
 
         //Model Configuration
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -155,10 +155,7 @@ namespace HotelBookingSystem.Infrastructure.Data
             modelBuilder.Entity<Role>()
                 .HasIndex(r => r.RoleName)
                 .IsUnique();
-
-            modelBuilder.Entity<Room>()
-                .HasIndex(r => r.RoomNumber)
-                .IsUnique();
+            
 
             modelBuilder.Entity<Booking>()
                 .HasIndex(b => b.BookingCode)
