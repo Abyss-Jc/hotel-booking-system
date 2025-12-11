@@ -54,7 +54,10 @@ namespace HotelBookingSystem.WinForms.Presenters
             _view.OrderFoodClick += OnOrderFoodAsync;
             _view.SelectedBookingChanged += OnSelectedBookingChanged;
             _view.LogoutClick += OnLogout;
+            _view.CancelBookingClick += OnCancelBookingAsync;
         }
+
+
 
         public async Task InitializeAsync()
         {
@@ -74,6 +77,26 @@ namespace HotelBookingSystem.WinForms.Presenters
         }
         
 
+        private async void OnCancelBookingAsync(object? sender, EventArgs e)
+        {
+            try
+            {
+                var selectedBooking = _view.SelectedBooking;
+                if (selectedBooking == null)
+                {
+                    _view.ShowError("Please select a booking to cancel");
+                    return;
+                }
+                await _bookingService.CancelBookingAsync(selectedBooking.BookingId);
+                _view.ShowSuccess("Booking cancelled successfully!");
+                
+                await LoadUserBookings();
+            }
+            catch (Exception ex)
+            {
+                _view.ShowError($"Error cancelling booking: {ex.Message}");
+            }
+        }
         private async Task LoadComboBoxes()
         {
             var hotels = await _hotelService.GetAllHotelsAsync();

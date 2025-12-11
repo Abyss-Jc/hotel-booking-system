@@ -12,7 +12,7 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
 
     private CustomerDashboardPresenter? _presenter;
 
-   
+
 
 
     private readonly BindingSource _bsHotels = new();
@@ -23,7 +23,7 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
     private readonly BindingSource _bsFoodOrders = new();
 
     private readonly FormLogin _loginForm;
-    
+
     private UserDto _currentUser = new();
 
 
@@ -33,23 +33,23 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
         _loginForm = loginForm;
 
         InitializeComponent();
-        
+
         // Disable automatic column generation
         dgvRooms.AutoGenerateColumns = false;
         dgvBookings.AutoGenerateColumns = false;
         dtgFoodOrders.AutoGenerateColumns = false;
-        
+
         //Manually configure DataGridView columns in order to display only relevant info
         ConfigureRoomsGrid();
         ConfigureFoodOrdersGrid();
         ConfigureBookingsGrid();
-        
+
         // Setup data bindings and event handlers
         SetupDataBindings();
         SetupEventHandlers();
-        
+
         this.Load += FormCustomerDashboard_Load;
-        
+
 
     }
 
@@ -64,13 +64,13 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
         {
             MessageBox.Show($"An error occurred while loading the dashboard: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
-        
+
     }
 
     private CustomerDashboardPresenter GetPresenter()
     {
         return new CustomerDashboardPresenter(
-            
+
             this,
             Program.ServiceProvider.GetRequiredService<IHotelService>(),
             Program.ServiceProvider.GetRequiredService<IRoomTypeService>(),
@@ -82,10 +82,10 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
             _currentUser.UserId
         );
     }
-    
-   
-    
-    
+
+
+
+
     private void ConfigureBookingsGrid()
     {
         dgvBookings.Columns.Clear();
@@ -103,14 +103,15 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
             HeaderText = "Room",
             DataPropertyName = "RoomNumber"
         });
-        
+
         dgvBookings.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "HotelNameColumn",
             HeaderText = "Hotel",
-            DataPropertyName = "HotelName"
+            DataPropertyName = "HotelName",
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
         });
-        
+
         dgvBookings.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "FoodOptionNameColumn",
@@ -132,7 +133,7 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
             HeaderText = "Check-Out",
             DataPropertyName = "CheckOutDate",
             DefaultCellStyle = { Format = "g" }
-            
+
         });
     }
     private void ConfigureFoodOrdersGrid()
@@ -151,7 +152,9 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
         {
             Name = "ItemNameColumn",
             HeaderText = "Item",
-            DataPropertyName = "ItemName"
+            DataPropertyName = "ItemName",
+
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
         });
 
         dtgFoodOrders.Columns.Add(new DataGridViewTextBoxColumn
@@ -170,28 +173,28 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
         });
     }
 
-    
-    
-private void ConfigureRoomsGrid()
+
+
+    private void ConfigureRoomsGrid()
     {
         dgvRooms.Columns.Clear();
-    
+
         dgvRooms.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "RoomNumberColumn",
             HeaderText = "Room",
-            DataPropertyName = "RoomNumber", 
+            DataPropertyName = "RoomNumber",
             AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
         });
-    
+
         dgvRooms.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "FloorColumn",
             HeaderText = "Floor",
-            DataPropertyName = "FloorNumber", 
+            DataPropertyName = "FloorNumber",
             AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
         });
-    
+
         dgvRooms.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "RoomTypeNameColumn",
@@ -199,7 +202,7 @@ private void ConfigureRoomsGrid()
             DataPropertyName = "RoomTypeName",
             AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
         });
-    
+
         dgvRooms.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "BasePriceColumn",
@@ -208,17 +211,19 @@ private void ConfigureRoomsGrid()
             DefaultCellStyle = { Format = "C2" }, // opcional, formato moneda
             AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
         });
-        
+
         dgvRooms.Columns.Add(new DataGridViewTextBoxColumn
         {
             Name = "AssetsColumn",
             HeaderText = "Assets",
             DataPropertyName = "AssetSummary",
             AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-            
+
         });
+
+        dgvRooms.DefaultCellStyle.ForeColor = Color.Black;
     }
-    
+
 
     private async Task InitializePresenter(CustomerDashboardPresenter presenter)
     {
@@ -231,7 +236,7 @@ private void ConfigureRoomsGrid()
 
     private void SetupDataBindings()
     {
-       
+
         _bsHotels.DataSource = new List<HotelDto>();
         _bsRoomTypes.DataSource = new List<RoomTypeDto>();
         _bsFoodOptions.DataSource = new List<FoodOptionDto>();
@@ -239,7 +244,7 @@ private void ConfigureRoomsGrid()
         _bsBookings.DataSource = new List<BookingDto>();
         _bsFoodOrders.DataSource = new List<FoodOrderDto>();
 
-        
+
         cmbHotels.DataSource = _bsHotels;
         cmbHotels.DisplayMember = nameof(HotelDto.Name);
         cmbHotels.ValueMember = nameof(HotelDto.HotelId);
@@ -252,7 +257,7 @@ private void ConfigureRoomsGrid()
         cmbFoodOption.DisplayMember = nameof(FoodOptionDto.OptionName);
         cmbFoodOption.ValueMember = nameof(FoodOptionDto.FoodOptionId);
 
-       
+
         dgvRooms.DataSource = _bsRooms;
         dgvBookings.DataSource = _bsBookings;
         dtgFoodOrders.DataSource = _bsFoodOrders;
@@ -265,6 +270,7 @@ private void ConfigureRoomsGrid()
         btnBook.Click += (s, e) => BookRoomClick?.Invoke(this, EventArgs.Empty);
         btnOrderFood.Click += (s, e) => OrderFoodClick?.Invoke(this, EventArgs.Empty);
         btnLogOut.Click += BtnLogOut_Click;
+        btnCancelBooking.Click += (s, e) => CancelBookingClick?.Invoke(this, EventArgs.Empty);
 
         // Selection changes
         dgvBookings.SelectionChanged += (s, e) => SelectedBookingChanged?.Invoke(this, EventArgs.Empty);
@@ -276,7 +282,7 @@ private void ConfigureRoomsGrid()
 
     private void BtnLogOut_Click(object? sender, EventArgs e)
     {
-        
+
         _loginForm.Show();
         Close();
     }
@@ -401,7 +407,9 @@ private void ConfigureRoomsGrid()
     public event EventHandler? SelectedBookingChanged;
 
     public event EventHandler? LogoutClick;
-    
+
+    public event EventHandler? CancelBookingClick;
+
 
     //Event cleanup
 
@@ -443,7 +451,7 @@ private void ConfigureRoomsGrid()
 
     private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
-        
+
     }
 
     private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
@@ -478,6 +486,26 @@ private void ConfigureRoomsGrid()
 
     private void FormCustomerDashboard_Load_1(object sender, EventArgs e)
     {
-        
+
+    }
+
+    private void lblOrdersRemainingShow_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblFoodOptionShow_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void nudDuration_ValueChanged(object sender, EventArgs e)
+    {
+
+    }
+
+    private void label2_Click_1(object sender, EventArgs e)
+    {
+
     }
 }
