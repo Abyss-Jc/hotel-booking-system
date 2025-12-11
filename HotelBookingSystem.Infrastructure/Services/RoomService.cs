@@ -80,20 +80,19 @@ namespace HotelBookingSystem.Infrastructure.Services
             if (floor == null) throw new KeyNotFoundException("Floor not found");
 
            
-            if (await _context.Rooms.AnyAsync(r => r.RoomNumber == dto.RoomNumber && r.Floor.HotelId == floor.HotelId))
-                throw new InvalidOperationException($"Room number {dto.RoomNumber} already exists in hotel {floor.Hotel.Name}");
-
-           
+           string roomNumber = await GenerateNextRoomNumberAsync(dto.FloorId, floor.FloorNumber);
+            
+            
             var room = new Room
             {
                 FloorId = dto.FloorId,
                 RoomTypeId = dto.RoomTypeId,
-                RoomNumber = dto.RoomNumber,
+                RoomNumber = roomNumber,
                 DurationHoursOverride = dto.DurationHoursOverride,
                 IsAvailable = true,
                 IsActive = true,
                 CreatedAt = DateTimeOffset.UtcNow,
-                CreatedBy = 1 // TODO: Obtener del usuario actual
+                CreatedBy = dto.CreatedByUserId
             };
 
             _context.Rooms.Add(room);
@@ -211,6 +210,39 @@ namespace HotelBookingSystem.Infrastructure.Services
             return rooms.Select(room => MapToDtoAsync(room).Result).ToList();
         }
 
+        // Helper method to generate the next room number based on floor number
+        
+        private async Task<string> GenerateNextRoomNumberAsync(int floorId, int floorNumber)
+        {
+            // Room numbers are in the format: [FloorNumber][SequentialNumber]
+            // e.g., Floor 2 -> 201, 202, 203, etc
+            var prefix = floorNumber.ToString();
+            
+            // Get existing room numbers for the floor
+            var existingNumbers = await _context.Rooms
+                .Where(r => r.FloorId == floorId && r.RoomNumber.StartsWith(prefix))
+                .Select(r => r.RoomNumber)
+                .ToListAsync();
+            
+            // Determine the highest existing sequential number (e.g. for 202, 203, 205 the seq is 5)
+            int maxSeq = 0;
+            
+            foreach (var rn in existingNumbers)
+            {
+                if (!int.TryParse(rn, out var numeric)) continue;
+
+                
+                var seq = numeric - floorNumber * 100;
+                if (seq > maxSeq) maxSeq = seq;
+            }
+            // Next sequential number
+            var nextSeq = maxSeq + 1;
+            var nextNumber = floorNumber * 100 + nextSeq;
+
+            return nextNumber.ToString();
+        }
+        
+        
         
         private async Task<RoomDto> MapToDtoAsync(Room room)
         {

@@ -63,10 +63,11 @@ namespace HotelBookingSystem.Infrastructure.Services
             return MapToDto(roomAsset);
         }
 
-        public async Task AssignAssetToRoomAsync(int roomId, int assetId)
+        public async Task<RoomAssetDto> AssignAssetToRoomAsync(int roomId, int assetId)
         {
             
             var transaction = await _context.Database.BeginTransactionAsync();
+            RoomAsset roomAsset = null;
 
             try
             {
@@ -98,7 +99,7 @@ namespace HotelBookingSystem.Infrastructure.Services
                 }
             
             
-                var roomAsset = new RoomAsset
+                roomAsset = new RoomAsset
                 {
                     RoomId = roomId,
                     AssetId = assetId,
@@ -108,12 +109,16 @@ namespace HotelBookingSystem.Infrastructure.Services
 
                 _context.RoomAssets.Add(roomAsset);
                 await _context.SaveChangesAsync();
+                await transaction.CommitAsync();
             }
             catch
             {
                 await transaction.RollbackAsync();
                 throw;
             }
+
+            return MapToDto(roomAsset);
+            
         }
 
         public async Task<List<RoomAssetDto>> GetAssetsByStatus(AssetStatus status)

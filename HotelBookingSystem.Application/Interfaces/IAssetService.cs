@@ -8,7 +8,7 @@ namespace HotelBookingSystem.Application.Interfaces
 {
     public interface IAssetService
     {
-        Task<List<Asset>> GetAllAssetsAsync();
+        Task<List<AssetDto>> GetAllAssetsAsync();
         Task<AssetDto?> GetAssetByIdAsync(int id);
         Task<AssetDto> AddAssetAsync(CreateAssetDto dto);
         Task UpdateAssetAsync(int id, CreateAssetDto dto);

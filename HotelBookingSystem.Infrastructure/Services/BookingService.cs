@@ -162,6 +162,20 @@ namespace HotelBookingSystem.Infrastructure.Services
 
             booking.BookingStatus = BookingStatus.Cancelled;
 
+            if (booking.Room != null)
+            {
+                booking.Room.IsAvailable = true;
+            }
+            else
+            {
+                
+                var room = await _context.Rooms.FirstOrDefaultAsync(r => r.RoomId == booking.RoomId);
+                if (room != null)
+                {
+                    room.IsAvailable = true;
+                }
+            }
+
 
             await _context.SaveChangesAsync();
         }

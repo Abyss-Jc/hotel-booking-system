@@ -9,7 +9,7 @@ namespace HotelBookingSystem.Application.Interfaces
     {
         Task<List<RoomAssetDto>> GetAssetsByRoomAsync(int roomId);
         Task<RoomAssetDto> UpdateAssetStatusAsync(int roomAssetId, AssetStatus newStatus);
-        Task AssignAssetToRoomAsync(int roomId, int assetId);
+        Task<RoomAssetDto> AssignAssetToRoomAsync(int roomId, int assetId);
         Task<List<RoomAssetDto>> GetAssetsByStatus(AssetStatus status);
         
         Task RemoveAssetFromRoomAsync(int roomAssetId);

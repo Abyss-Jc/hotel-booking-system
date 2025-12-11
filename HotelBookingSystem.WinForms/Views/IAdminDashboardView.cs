@@ -16,6 +16,7 @@ public interface IAdminDashboardView
     void UpdateNodeTag(TreeNode node, NodeData newData);
     
     void UpdateActionPanel(string title, object? data, List<DashboardAction> actions);
+    void UpdateCreatorPanel(string title, object? data);
     void HideActionPanel();
     void ShowError(string message);
     string PromptForInput(string title, string message);

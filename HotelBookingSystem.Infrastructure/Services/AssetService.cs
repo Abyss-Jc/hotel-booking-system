@@ -19,12 +19,19 @@ namespace HotelBookingSystem.Infrastructure.Services
             _context = context;
         }
 
-        public async Task<List<Asset>> GetAllAssetsAsync()
+        public async Task<List<AssetDto>> GetAllAssetsAsync()
         {
-            return await _context.Assets
+            var assets = await _context.Assets
                 .Where(a => a.AssetName != null)
                 .OrderBy(a => a.AssetName)
                 .ToListAsync();
+
+            return assets.Select(a => new AssetDto
+            {
+                AssetId = a.AssetId,
+                AssetName = a.AssetName,
+                Description = a.Description
+            }).ToList();
         }
         
         

@@ -31,318 +31,335 @@ partial class FormCustomerDashboard
     /// </summary>
     private void InitializeComponent()
     {
-        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
-        panel1 = new System.Windows.Forms.Panel();
-        pictureBox1 = new System.Windows.Forms.PictureBox();
-        btnLogOut = new System.Windows.Forms.Button();
-        label10 = new System.Windows.Forms.Label();
-        panel2 = new System.Windows.Forms.Panel();
-        btnBook = new System.Windows.Forms.Button();
-        btnSearch = new System.Windows.Forms.Button();
-        label6 = new System.Windows.Forms.Label();
-        lblDays = new System.Windows.Forms.Label();
-        nudDuration = new System.Windows.Forms.NumericUpDown();
-        lblCheckInDate = new System.Windows.Forms.Label();
-        dtpCheckIn = new System.Windows.Forms.DateTimePicker();
-        lblFoodOption = new System.Windows.Forms.Label();
-        cmbFoodOption = new System.Windows.Forms.ComboBox();
-        lblRoomType = new System.Windows.Forms.Label();
-        cmbRoomTypes = new System.Windows.Forms.ComboBox();
-        cmbHotels = new System.Windows.Forms.ComboBox();
-        lblHotel = new System.Windows.Forms.Label();
-        lblPickRoom = new System.Windows.Forms.Label();
-        dgvRooms = new System.Windows.Forms.DataGridView();
-        lblBooking = new System.Windows.Forms.Label();
-        dgvBookings = new System.Windows.Forms.DataGridView();
-        lblBookings = new System.Windows.Forms.Label();
-        panel3 = new System.Windows.Forms.Panel();
-        panel4 = new System.Windows.Forms.Panel();
-        lblQuantity = new System.Windows.Forms.Label();
-        nudOrderQuantity = new System.Windows.Forms.NumericUpDown();
-        label7 = new System.Windows.Forms.Label();
-        txtNewOrder = new System.Windows.Forms.TextBox();
-        btnOrderFood = new System.Windows.Forms.Button();
-        lblFoodOrders = new System.Windows.Forms.Label();
-        dtgFoodOrders = new System.Windows.Forms.DataGridView();
-        lblOrdersRemainingShow = new System.Windows.Forms.Label();
-        label3 = new System.Windows.Forms.Label();
-        lblFoodOptionShow = new System.Windows.Forms.Label();
-        label1 = new System.Windows.Forms.Label();
-        lblOrderFood = new System.Windows.Forms.Label();
+        DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+        panel1 = new Panel();
+        pictureBox1 = new PictureBox();
+        btnLogOut = new Button();
+        label10 = new Label();
+        panel2 = new Panel();
+        panel6 = new Panel();
+        dtpCheckIn = new DateTimePicker();
+        lblHotel = new Label();
+        cmbHotels = new ComboBox();
+        btnSearch = new Button();
+        lblRoomType = new Label();
+        lblDays = new Label();
+        label6 = new Label();
+        nudDuration = new NumericUpDown();
+        cmbRoomTypes = new ComboBox();
+        lblCheckInDate = new Label();
+        btnBook = new Button();
+        lblFoodOption = new Label();
+        cmbFoodOption = new ComboBox();
+        dgvRooms = new DataGridView();
+        lblBooking = new Label();
+        dgvBookings = new DataGridView();
+        lblBookings = new Label();
+        panel3 = new Panel();
+        panel4 = new Panel();
+        panel5 = new Panel();
+        label1 = new Label();
+        label3 = new Label();
+        lblFoodOptionShow = new Label();
+        lblOrdersRemainingShow = new Label();
+        lblQuantity = new Label();
+        nudOrderQuantity = new NumericUpDown();
+        label7 = new Label();
+        txtNewOrder = new TextBox();
+        btnOrderFood = new Button();
+        lblFoodOrders = new Label();
+        dtgFoodOrders = new DataGridView();
+        lblOrderFood = new Label();
+        btnCancelBooking = new Button();
+        lblWelcomeMsg = new Label();
         panel1.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+        ((ISupportInitialize)pictureBox1).BeginInit();
         panel2.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)nudDuration).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)dgvRooms).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)dgvBookings).BeginInit();
+        panel6.SuspendLayout();
+        ((ISupportInitialize)nudDuration).BeginInit();
+        ((ISupportInitialize)dgvRooms).BeginInit();
+        ((ISupportInitialize)dgvBookings).BeginInit();
         panel3.SuspendLayout();
         panel4.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)nudOrderQuantity).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)dtgFoodOrders).BeginInit();
+        panel5.SuspendLayout();
+        ((ISupportInitialize)nudOrderQuantity).BeginInit();
+        ((ISupportInitialize)dtgFoodOrders).BeginInit();
         SuspendLayout();
         // 
         // panel1
         // 
-        panel1.BackColor = System.Drawing.Color.FromArgb(((int)((byte)40)), ((int)((byte)75)), ((int)((byte)99)));
+        panel1.BackColor = Color.FromArgb(40, 75, 99);
+        panel1.Controls.Add(lblWelcomeMsg);
         panel1.Controls.Add(pictureBox1);
         panel1.Controls.Add(btnLogOut);
         panel1.Controls.Add(label10);
-        panel1.Dock = System.Windows.Forms.DockStyle.Top;
-        panel1.Location = new System.Drawing.Point(0, 0);
+        panel1.Dock = DockStyle.Top;
+        panel1.Location = new Point(0, 0);
         panel1.Name = "panel1";
-        panel1.Size = new System.Drawing.Size(1587, 102);
+        panel1.Size = new Size(1587, 100);
         panel1.TabIndex = 0;
         // 
         // pictureBox1
         // 
-        pictureBox1.Image = global::HotelBookingSystem.WinForms.Properties.Resources.userPlaceholder1;
-        pictureBox1.Location = new System.Drawing.Point(12, 21);
+        pictureBox1.Image = Properties.Resources.userPlaceholder1;
+        pictureBox1.Location = new Point(12, 12);
         pictureBox1.Name = "pictureBox1";
-        pictureBox1.Size = new System.Drawing.Size(80, 64);
-        pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+        pictureBox1.Size = new Size(70, 70);
+        pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
         pictureBox1.TabIndex = 2;
         pictureBox1.TabStop = false;
         // 
         // btnLogOut
         // 
-        btnLogOut.BackgroundImage = global::HotelBookingSystem.WinForms.Properties.Resources.exit;
-        btnLogOut.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-        btnLogOut.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        btnLogOut.ForeColor = System.Drawing.Color.FromArgb(((int)((byte)40)), ((int)((byte)75)), ((int)((byte)99)));
-        btnLogOut.Location = new System.Drawing.Point(1533, 33);
+        btnLogOut.BackgroundImage = Properties.Resources.exit;
+        btnLogOut.BackgroundImageLayout = ImageLayout.Zoom;
+        btnLogOut.FlatStyle = FlatStyle.Flat;
+        btnLogOut.ForeColor = Color.FromArgb(40, 75, 99);
+        btnLogOut.Location = new Point(1527, 28);
         btnLogOut.Name = "btnLogOut";
-        btnLogOut.Size = new System.Drawing.Size(30, 35);
+        btnLogOut.Size = new Size(40, 40);
         btnLogOut.TabIndex = 1;
         btnLogOut.UseVisualStyleBackColor = true;
         // 
         // label10
         // 
         label10.AutoSize = true;
-        label10.Font = new System.Drawing.Font("Yu Gothic UI", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
-        label10.ForeColor = System.Drawing.Color.White;
-        label10.Location = new System.Drawing.Point(689, 38);
+        label10.Font = new Font("Yu Gothic UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        label10.ForeColor = Color.White;
+        label10.Location = new Point(689, 20);
         label10.Name = "label10";
-        label10.Size = new System.Drawing.Size(209, 30);
+        label10.Size = new Size(209, 30);
         label10.TabIndex = 0;
         label10.Text = "Customer Dashboard";
         // 
         // panel2
         // 
-        panel2.BackColor = System.Drawing.Color.FromArgb(((int)((byte)53)), ((int)((byte)53)), ((int)((byte)53)));
-        panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        panel2.BackColor = Color.FromArgb(53, 53, 53);
+        panel2.Controls.Add(panel6);
         panel2.Controls.Add(btnBook);
-        panel2.Controls.Add(btnSearch);
-        panel2.Controls.Add(label6);
-        panel2.Controls.Add(lblDays);
-        panel2.Controls.Add(nudDuration);
-        panel2.Controls.Add(lblCheckInDate);
-        panel2.Controls.Add(dtpCheckIn);
         panel2.Controls.Add(lblFoodOption);
         panel2.Controls.Add(cmbFoodOption);
-        panel2.Controls.Add(lblRoomType);
-        panel2.Controls.Add(cmbRoomTypes);
-        panel2.Controls.Add(cmbHotels);
-        panel2.Controls.Add(lblHotel);
-        panel2.Controls.Add(lblPickRoom);
         panel2.Controls.Add(dgvRooms);
         panel2.Controls.Add(lblBooking);
-        panel2.Dock = System.Windows.Forms.DockStyle.Left;
-        panel2.ForeColor = System.Drawing.SystemColors.Control;
-        panel2.Location = new System.Drawing.Point(0, 102);
+        panel2.Dock = DockStyle.Left;
+        panel2.ForeColor = SystemColors.Control;
+        panel2.Location = new Point(0, 100);
         panel2.Name = "panel2";
-        panel2.Size = new System.Drawing.Size(686, 738);
+        panel2.Size = new Size(686, 740);
         panel2.TabIndex = 1;
         panel2.Paint += panel2_Paint;
         // 
-        // btnBook
+        // panel6
         // 
-        btnBook.BackColor = System.Drawing.Color.FromArgb(((int)((byte)60)), ((int)((byte)110)), ((int)((byte)113)));
-        btnBook.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-        btnBook.Location = new System.Drawing.Point(462, 617);
-        btnBook.Name = "btnBook";
-        btnBook.Size = new System.Drawing.Size(112, 28);
-        btnBook.TabIndex = 20;
-        btnBook.Text = "Book now";
-        btnBook.UseVisualStyleBackColor = false;
+        panel6.BackColor = Color.FromArgb(53, 53, 53);
+        panel6.Controls.Add(dtpCheckIn);
+        panel6.Controls.Add(lblHotel);
+        panel6.Controls.Add(cmbHotels);
+        panel6.Controls.Add(btnSearch);
+        panel6.Controls.Add(lblRoomType);
+        panel6.Controls.Add(lblDays);
+        panel6.Controls.Add(label6);
+        panel6.Controls.Add(nudDuration);
+        panel6.Controls.Add(cmbRoomTypes);
+        panel6.Controls.Add(lblCheckInDate);
+        panel6.Location = new Point(10, 159);
+        panel6.Name = "panel6";
+        panel6.Size = new Size(200, 390);
+        panel6.TabIndex = 21;
+        // 
+        // dtpCheckIn
+        // 
+        dtpCheckIn.AccessibleRole = AccessibleRole.None;
+        dtpCheckIn.CalendarMonthBackground = SystemColors.ControlDarkDark;
+        dtpCheckIn.CalendarTitleBackColor = SystemColors.ControlDarkDark;
+        dtpCheckIn.Format = DateTimePickerFormat.Short;
+        dtpCheckIn.Location = new Point(30, 156);
+        dtpCheckIn.Name = "dtpCheckIn";
+        dtpCheckIn.Size = new Size(140, 23);
+        dtpCheckIn.TabIndex = 17;
+        dtpCheckIn.Value = new DateTime(2025, 11, 27, 23, 57, 50, 0);
+        // 
+        // lblHotel
+        // 
+        lblHotel.AutoSize = true;
+        lblHotel.Location = new Point(60, 19);
+        lblHotel.Name = "lblHotel";
+        lblHotel.Size = new Size(79, 15);
+        lblHotel.TabIndex = 15;
+        lblHotel.Text = "Select a Hotel";
+        lblHotel.TextAlign = ContentAlignment.MiddleCenter;
+        // 
+        // cmbHotels
+        // 
+        cmbHotels.BackColor = SystemColors.WindowFrame;
+        cmbHotels.FlatStyle = FlatStyle.Flat;
+        cmbHotels.ForeColor = Color.White;
+        cmbHotels.FormattingEnabled = true;
+        cmbHotels.Location = new Point(30, 37);
+        cmbHotels.Name = "cmbHotels";
+        cmbHotels.Size = new Size(140, 23);
+        cmbHotels.TabIndex = 2;
+        cmbHotels.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
         // 
         // btnSearch
         // 
-        btnSearch.BackColor = System.Drawing.Color.FromArgb(((int)((byte)60)), ((int)((byte)110)), ((int)((byte)113)));
-        btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-        btnSearch.ForeColor = System.Drawing.Color.White;
-        btnSearch.Location = new System.Drawing.Point(11, 513);
+        btnSearch.BackColor = Color.FromArgb(60, 110, 113);
+        btnSearch.FlatStyle = FlatStyle.Popup;
+        btnSearch.ForeColor = Color.White;
+        btnSearch.Location = new Point(30, 333);
         btnSearch.Name = "btnSearch";
-        btnSearch.Size = new System.Drawing.Size(190, 36);
+        btnSearch.Size = new Size(140, 36);
         btnSearch.TabIndex = 8;
         btnSearch.Text = "Find available rooms";
         btnSearch.UseVisualStyleBackColor = false;
         // 
-        // label6
+        // lblRoomType
         // 
-        label6.AutoSize = true;
-        label6.Location = new System.Drawing.Point(66, 437);
-        label6.Name = "label6";
-        label6.Size = new System.Drawing.Size(53, 15);
-        label6.TabIndex = 18;
-        label6.Text = "Duration";
-        label6.Click += label6_Click;
+        lblRoomType.AutoSize = true;
+        lblRoomType.Location = new Point(52, 80);
+        lblRoomType.Name = "lblRoomType";
+        lblRoomType.Size = new Size(96, 15);
+        lblRoomType.TabIndex = 16;
+        lblRoomType.Text = "Pick a room type";
+        lblRoomType.TextAlign = ContentAlignment.MiddleCenter;
         // 
         // lblDays
         // 
         lblDays.AutoSize = true;
-        lblDays.Location = new System.Drawing.Point(96, 473);
+        lblDays.Location = new Point(110, 210);
         lblDays.Name = "lblDays";
-        lblDays.Size = new System.Drawing.Size(32, 15);
+        lblDays.Size = new Size(32, 15);
         lblDays.TabIndex = 19;
         lblDays.Text = "Days";
         // 
+        // label6
+        // 
+        label6.AutoSize = true;
+        label6.Location = new Point(73, 189);
+        label6.Name = "label6";
+        label6.Size = new Size(53, 15);
+        label6.TabIndex = 18;
+        label6.Text = "Duration";
+        label6.Click += label6_Click;
+        // 
         // nudDuration
         // 
-        nudDuration.BorderStyle = System.Windows.Forms.BorderStyle.None;
-        nudDuration.Location = new System.Drawing.Point(29, 469);
+        nudDuration.BackColor = SystemColors.ControlDarkDark;
+        nudDuration.BorderStyle = BorderStyle.None;
+        nudDuration.ForeColor = Color.White;
+        nudDuration.Location = new Point(47, 208);
         nudDuration.Maximum = new decimal(new int[] { 365, 0, 0, 0 });
-        nudDuration.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
         nudDuration.Name = "nudDuration";
-        nudDuration.Size = new System.Drawing.Size(53, 19);
+        nudDuration.Size = new Size(53, 19);
         nudDuration.TabIndex = 11;
-        nudDuration.Value = new decimal(new int[] { 1, 0, 0, 0 });
+        nudDuration.ValueChanged += nudDuration_ValueChanged;
+        // 
+        // cmbRoomTypes
+        // 
+        cmbRoomTypes.BackColor = SystemColors.ControlDarkDark;
+        cmbRoomTypes.FlatStyle = FlatStyle.Flat;
+        cmbRoomTypes.ForeColor = Color.White;
+        cmbRoomTypes.FormattingEnabled = true;
+        cmbRoomTypes.Location = new Point(30, 98);
+        cmbRoomTypes.Name = "cmbRoomTypes";
+        cmbRoomTypes.Size = new Size(140, 23);
+        cmbRoomTypes.TabIndex = 6;
         // 
         // lblCheckInDate
         // 
         lblCheckInDate.AutoSize = true;
-        lblCheckInDate.Location = new System.Drawing.Point(38, 373);
+        lblCheckInDate.Location = new Point(60, 140);
         lblCheckInDate.Name = "lblCheckInDate";
-        lblCheckInDate.Size = new System.Drawing.Size(81, 15);
+        lblCheckInDate.Size = new Size(81, 15);
         lblCheckInDate.TabIndex = 12;
         lblCheckInDate.Text = "Check-in date";
+        lblCheckInDate.TextAlign = ContentAlignment.MiddleCenter;
         lblCheckInDate.Click += lblCheckInDate_Click;
         // 
-        // dtpCheckIn
+        // btnBook
         // 
-        dtpCheckIn.AccessibleRole = System.Windows.Forms.AccessibleRole.None;
-        dtpCheckIn.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-        dtpCheckIn.Location = new System.Drawing.Point(12, 400);
-        dtpCheckIn.Name = "dtpCheckIn";
-        dtpCheckIn.Size = new System.Drawing.Size(135, 23);
-        dtpCheckIn.TabIndex = 5;
-        dtpCheckIn.Value = new System.DateTime(2025, 11, 27, 23, 57, 50, 0);
-        dtpCheckIn.ValueChanged += dateTimePicker1_ValueChanged;
+        btnBook.BackColor = Color.FromArgb(60, 110, 113);
+        btnBook.FlatStyle = FlatStyle.Popup;
+        btnBook.Location = new Point(367, 621);
+        btnBook.Name = "btnBook";
+        btnBook.Size = new Size(112, 23);
+        btnBook.TabIndex = 20;
+        btnBook.Text = "Book now";
+        btnBook.UseVisualStyleBackColor = false;
         // 
         // lblFoodOption
         // 
         lblFoodOption.AutoSize = true;
-        lblFoodOption.Location = new System.Drawing.Point(271, 595);
+        lblFoodOption.Location = new Point(233, 600);
         lblFoodOption.Name = "lblFoodOption";
-        lblFoodOption.Size = new System.Drawing.Size(104, 15);
+        lblFoodOption.Size = new Size(104, 15);
         lblFoodOption.TabIndex = 17;
         lblFoodOption.Text = "Pick a food option";
         // 
         // cmbFoodOption
         // 
+        cmbFoodOption.BackColor = SystemColors.ControlDarkDark;
         cmbFoodOption.FormattingEnabled = true;
-        cmbFoodOption.Location = new System.Drawing.Point(228, 622);
+        cmbFoodOption.Location = new Point(207, 621);
         cmbFoodOption.Name = "cmbFoodOption";
-        cmbFoodOption.Size = new System.Drawing.Size(189, 23);
+        cmbFoodOption.Size = new Size(150, 23);
         cmbFoodOption.TabIndex = 2;
-        // 
-        // lblRoomType
-        // 
-        lblRoomType.AutoSize = true;
-        lblRoomType.Location = new System.Drawing.Point(29, 265);
-        lblRoomType.Name = "lblRoomType";
-        lblRoomType.Size = new System.Drawing.Size(96, 15);
-        lblRoomType.TabIndex = 16;
-        lblRoomType.Text = "Pick a room type";
-        // 
-        // cmbRoomTypes
-        // 
-        cmbRoomTypes.FormattingEnabled = true;
-        cmbRoomTypes.Location = new System.Drawing.Point(12, 292);
-        cmbRoomTypes.Name = "cmbRoomTypes";
-        cmbRoomTypes.Size = new System.Drawing.Size(135, 23);
-        cmbRoomTypes.TabIndex = 6;
-        // 
-        // cmbHotels
-        // 
-        cmbHotels.FormattingEnabled = true;
-        cmbHotels.Location = new System.Drawing.Point(12, 189);
-        cmbHotels.Name = "cmbHotels";
-        cmbHotels.Size = new System.Drawing.Size(135, 23);
-        cmbHotels.TabIndex = 2;
-        cmbHotels.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
-        // 
-        // lblHotel
-        // 
-        lblHotel.AutoSize = true;
-        lblHotel.Location = new System.Drawing.Point(29, 159);
-        lblHotel.Name = "lblHotel";
-        lblHotel.Size = new System.Drawing.Size(79, 15);
-        lblHotel.TabIndex = 15;
-        lblHotel.Text = "Select a Hotel";
-        // 
-        // lblPickRoom
-        // 
-        lblPickRoom.AutoSize = true;
-        lblPickRoom.Location = new System.Drawing.Point(429, 129);
-        lblPickRoom.Name = "lblPickRoom";
-        lblPickRoom.Size = new System.Drawing.Size(70, 15);
-        lblPickRoom.TabIndex = 14;
-        lblPickRoom.Text = "Pick a room";
         // 
         // dgvRooms
         // 
         dgvRooms.AllowUserToAddRows = false;
         dgvRooms.AllowUserToDeleteRows = false;
-        dgvRooms.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-        dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-        dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F);
-        dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
-        dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-        dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-        dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+        dgvRooms.BackgroundColor = SystemColors.ControlDarkDark;
+        dgvRooms.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle1.BackColor = SystemColors.Control;
+        dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle1.ForeColor = Color.Black;
+        dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
         dgvRooms.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-        dgvRooms.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle2.BackColor = System.Drawing.Color.Black;
-        dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F);
-        dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.Control;
-        dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-        dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-        dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+        dgvRooms.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle2.BackColor = Color.FromArgb(217, 217, 217);
+        dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle2.ForeColor = SystemColors.Control;
+        dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle2.SelectionForeColor = Color.Black;
+        dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
         dgvRooms.DefaultCellStyle = dataGridViewCellStyle2;
-        dgvRooms.GridColor = System.Drawing.Color.White;
-        dgvRooms.Location = new System.Drawing.Point(228, 159);
+        dgvRooms.GridColor = Color.Black;
+        dgvRooms.Location = new Point(216, 159);
         dgvRooms.MultiSelect = false;
         dgvRooms.Name = "dgvRooms";
         dgvRooms.ReadOnly = true;
-        dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
-        dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F);
-        dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-        dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-        dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-        dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+        dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle3.BackColor = SystemColors.Control;
+        dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+        dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
         dgvRooms.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
-        dgvRooms.Size = new System.Drawing.Size(444, 390);
+        dgvRooms.Size = new Size(444, 390);
         dgvRooms.TabIndex = 9;
         dgvRooms.CellContentClick += dataGridView1_CellContentClick;
         // 
         // lblBooking
         // 
         lblBooking.AutoSize = true;
-        lblBooking.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)0));
-        lblBooking.Location = new System.Drawing.Point(296, 49);
+        lblBooking.Font = new Font("Cambria", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblBooking.Location = new Point(319, 70);
         lblBooking.Name = "lblBooking";
-        lblBooking.Size = new System.Drawing.Size(79, 21);
+        lblBooking.Size = new Size(92, 22);
         lblBooking.TabIndex = 13;
         lblBooking.Text = "Book now";
         lblBooking.Click += lblBooking_Click;
@@ -351,65 +368,68 @@ partial class FormCustomerDashboard
         // 
         dgvBookings.AllowUserToAddRows = false;
         dgvBookings.AllowUserToDeleteRows = false;
-        dgvBookings.BackgroundColor = System.Drawing.Color.Gray;
-        dgvBookings.BorderStyle = System.Windows.Forms.BorderStyle.None;
-        dgvBookings.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-        dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
-        dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F);
-        dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
-        dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-        dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-        dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+        dgvBookings.BackgroundColor = SystemColors.ControlDarkDark;
+        dgvBookings.BorderStyle = BorderStyle.None;
+        dgvBookings.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle4.BackColor = SystemColors.Control;
+        dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+        dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
         dgvBookings.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
-        dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
-        dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 9F);
-        dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
-        dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-        dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-        dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+        dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle5.BackColor = SystemColors.Window;
+        dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
+        dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
         dgvBookings.DefaultCellStyle = dataGridViewCellStyle5;
-        dgvBookings.GridColor = System.Drawing.SystemColors.Menu;
-        dgvBookings.Location = new System.Drawing.Point(18, 73);
+        dgvBookings.GridColor = SystemColors.Menu;
+        dgvBookings.Location = new Point(91, 48);
         dgvBookings.MultiSelect = false;
         dgvBookings.Name = "dgvBookings";
         dgvBookings.ReadOnly = true;
-        dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
-        dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 9F);
-        dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
-        dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-        dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-        dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+        dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle6.BackColor = SystemColors.Control;
+        dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
+        dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
         dgvBookings.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
-        dgvBookings.Size = new System.Drawing.Size(865, 171);
+        dgvBookings.Size = new Size(716, 171);
         dgvBookings.TabIndex = 2;
         // 
         // lblBookings
         // 
         lblBookings.AutoSize = true;
-        lblBookings.ForeColor = System.Drawing.Color.White;
-        lblBookings.Location = new System.Drawing.Point(474, 33);
+        lblBookings.Font = new Font("Cambria", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblBookings.ForeColor = Color.White;
+        lblBookings.Location = new Point(428, 12);
         lblBookings.Name = "lblBookings";
-        lblBookings.Size = new System.Drawing.Size(73, 15);
+        lblBookings.Size = new Size(86, 17);
         lblBookings.TabIndex = 3;
         lblBookings.Text = "MyBookings";
         // 
         // panel3
         // 
-        panel3.BackColor = System.Drawing.Color.FromArgb(((int)((byte)53)), ((int)((byte)53)), ((int)((byte)53)));
+        panel3.BackColor = Color.FromArgb(53, 53, 53);
+        panel3.Controls.Add(btnCancelBooking);
         panel3.Controls.Add(lblBookings);
         panel3.Controls.Add(dgvBookings);
-        panel3.Location = new System.Drawing.Point(692, 102);
+        panel3.Location = new Point(692, 102);
         panel3.Name = "panel3";
-        panel3.Size = new System.Drawing.Size(895, 269);
+        panel3.Size = new Size(895, 324);
         panel3.TabIndex = 4;
         panel3.Paint += panel3_Paint;
         // 
         // panel4
         // 
-        panel4.BackColor = System.Drawing.Color.FromArgb(((int)((byte)53)), ((int)((byte)53)), ((int)((byte)53)));
+        panel4.BackColor = Color.FromArgb(53, 53, 53);
+        panel4.Controls.Add(panel5);
         panel4.Controls.Add(lblQuantity);
         panel4.Controls.Add(nudOrderQuantity);
         panel4.Controls.Add(label7);
@@ -417,63 +437,117 @@ partial class FormCustomerDashboard
         panel4.Controls.Add(btnOrderFood);
         panel4.Controls.Add(lblFoodOrders);
         panel4.Controls.Add(dtgFoodOrders);
-        panel4.Controls.Add(lblOrdersRemainingShow);
-        panel4.Controls.Add(label3);
-        panel4.Controls.Add(lblFoodOptionShow);
-        panel4.Controls.Add(label1);
         panel4.Controls.Add(lblOrderFood);
-        panel4.Location = new System.Drawing.Point(692, 377);
+        panel4.Location = new Point(692, 432);
         panel4.Name = "panel4";
-        panel4.Size = new System.Drawing.Size(895, 463);
+        panel4.Size = new Size(895, 408);
         panel4.TabIndex = 5;
+        // 
+        // panel5
+        // 
+        panel5.BackColor = SystemColors.ControlDarkDark;
+        panel5.Controls.Add(label1);
+        panel5.Controls.Add(label3);
+        panel5.Controls.Add(lblFoodOptionShow);
+        panel5.Controls.Add(lblOrdersRemainingShow);
+        panel5.Location = new Point(28, 110);
+        panel5.Name = "panel5";
+        panel5.Size = new Size(255, 126);
+        panel5.TabIndex = 12;
+        // 
+        // label1
+        // 
+        label1.AutoSize = true;
+        label1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        label1.ForeColor = Color.White;
+        label1.Location = new Point(26, 36);
+        label1.Name = "label1";
+        label1.Size = new Size(112, 17);
+        label1.TabIndex = 1;
+        label1.Text = "Your food option";
+        // 
+        // label3
+        // 
+        label3.AutoSize = true;
+        label3.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+        label3.ForeColor = Color.White;
+        label3.Location = new Point(24, 73);
+        label3.Name = "label3";
+        label3.Size = new Size(114, 17);
+        label3.TabIndex = 3;
+        label3.Text = "Orders remaining";
+        // 
+        // lblFoodOptionShow
+        // 
+        lblFoodOptionShow.AutoSize = true;
+        lblFoodOptionShow.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblFoodOptionShow.ForeColor = Color.White;
+        lblFoodOptionShow.Location = new Point(141, 36);
+        lblFoodOptionShow.Name = "lblFoodOptionShow";
+        lblFoodOptionShow.Size = new Size(31, 17);
+        lblFoodOptionShow.TabIndex = 2;
+        lblFoodOptionShow.Text = "Test";
+        lblFoodOptionShow.Click += lblFoodOptionShow_Click;
+        // 
+        // lblOrdersRemainingShow
+        // 
+        lblOrdersRemainingShow.AutoSize = true;
+        lblOrdersRemainingShow.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblOrdersRemainingShow.ForeColor = Color.White;
+        lblOrdersRemainingShow.Location = new Point(141, 70);
+        lblOrdersRemainingShow.Name = "lblOrdersRemainingShow";
+        lblOrdersRemainingShow.Size = new Size(31, 17);
+        lblOrdersRemainingShow.TabIndex = 4;
+        lblOrdersRemainingShow.Text = "Test";
+        lblOrdersRemainingShow.Click += lblOrdersRemainingShow_Click;
         // 
         // lblQuantity
         // 
         lblQuantity.AutoSize = true;
-        lblQuantity.ForeColor = System.Drawing.Color.White;
-        lblQuantity.Location = new System.Drawing.Point(230, 367);
+        lblQuantity.ForeColor = Color.White;
+        lblQuantity.Location = new Point(230, 340);
         lblQuantity.Name = "lblQuantity";
-        lblQuantity.Size = new System.Drawing.Size(53, 15);
+        lblQuantity.Size = new Size(53, 15);
         lblQuantity.TabIndex = 11;
         lblQuantity.Text = "Quantity";
         lblQuantity.Click += label8_Click;
         // 
         // nudOrderQuantity
         // 
-        nudOrderQuantity.Location = new System.Drawing.Point(302, 365);
+        nudOrderQuantity.Location = new Point(302, 340);
         nudOrderQuantity.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
         nudOrderQuantity.Name = "nudOrderQuantity";
-        nudOrderQuantity.Size = new System.Drawing.Size(66, 23);
+        nudOrderQuantity.Size = new Size(66, 23);
         nudOrderQuantity.TabIndex = 10;
         nudOrderQuantity.Value = new decimal(new int[] { 1, 0, 0, 0 });
         // 
         // label7
         // 
         label7.AutoSize = true;
-        label7.ForeColor = System.Drawing.Color.White;
-        label7.Location = new System.Drawing.Point(169, 324);
+        label7.ForeColor = Color.White;
+        label7.Location = new Point(169, 290);
         label7.Name = "label7";
-        label7.Size = new System.Drawing.Size(114, 15);
+        label7.Size = new Size(114, 15);
         label7.TabIndex = 9;
         label7.Text = "Write you new order";
         // 
         // txtNewOrder
         // 
-        txtNewOrder.Location = new System.Drawing.Point(302, 321);
+        txtNewOrder.Location = new Point(302, 290);
         txtNewOrder.MaxLength = 150;
         txtNewOrder.Multiline = true;
         txtNewOrder.Name = "txtNewOrder";
-        txtNewOrder.Size = new System.Drawing.Size(220, 26);
+        txtNewOrder.Size = new Size(220, 26);
         txtNewOrder.TabIndex = 8;
         // 
         // btnOrderFood
         // 
-        btnOrderFood.BackColor = System.Drawing.Color.FromArgb(((int)((byte)60)), ((int)((byte)110)), ((int)((byte)113)));
-        btnOrderFood.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-        btnOrderFood.ForeColor = System.Drawing.Color.White;
-        btnOrderFood.Location = new System.Drawing.Point(356, 420);
+        btnOrderFood.BackColor = Color.FromArgb(60, 110, 113);
+        btnOrderFood.FlatStyle = FlatStyle.Popup;
+        btnOrderFood.ForeColor = Color.White;
+        btnOrderFood.Location = new Point(425, 340);
         btnOrderFood.Name = "btnOrderFood";
-        btnOrderFood.Size = new System.Drawing.Size(97, 31);
+        btnOrderFood.Size = new Size(97, 31);
         btnOrderFood.TabIndex = 7;
         btnOrderFood.Text = "Order now";
         btnOrderFood.UseVisualStyleBackColor = false;
@@ -481,10 +555,10 @@ partial class FormCustomerDashboard
         // lblFoodOrders
         // 
         lblFoodOrders.AutoSize = true;
-        lblFoodOrders.ForeColor = System.Drawing.Color.White;
-        lblFoodOrders.Location = new System.Drawing.Point(465, 60);
+        lblFoodOrders.ForeColor = Color.White;
+        lblFoodOrders.Location = new Point(552, 58);
         lblFoodOrders.Name = "lblFoodOrders";
-        lblFoodOrders.Size = new System.Drawing.Size(69, 15);
+        lblFoodOrders.Size = new Size(69, 15);
         lblFoodOrders.TabIndex = 6;
         lblFoodOrders.Text = "Your Orders";
         // 
@@ -492,117 +566,107 @@ partial class FormCustomerDashboard
         // 
         dtgFoodOrders.AllowUserToAddRows = false;
         dtgFoodOrders.AllowUserToDeleteRows = false;
-        dtgFoodOrders.BorderStyle = System.Windows.Forms.BorderStyle.None;
-        dtgFoodOrders.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-        dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.Control;
-        dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 9F);
-        dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
-        dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-        dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-        dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+        dtgFoodOrders.BackgroundColor = SystemColors.ControlDarkDark;
+        dtgFoodOrders.BorderStyle = BorderStyle.None;
+        dtgFoodOrders.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+        dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle7.BackColor = SystemColors.Control;
+        dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle7.ForeColor = SystemColors.WindowText;
+        dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle7.WrapMode = DataGridViewTriState.True;
         dtgFoodOrders.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
-        dtgFoodOrders.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
-        dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI", 9F);
-        dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText;
-        dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-        dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-        dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+        dtgFoodOrders.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle8.BackColor = SystemColors.Window;
+        dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle8.ForeColor = SystemColors.ControlText;
+        dataGridViewCellStyle8.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
         dtgFoodOrders.DefaultCellStyle = dataGridViewCellStyle8;
-        dtgFoodOrders.Location = new System.Drawing.Point(302, 88);
+        dtgFoodOrders.Location = new Point(302, 110);
         dtgFoodOrders.Name = "dtgFoodOrders";
         dtgFoodOrders.ReadOnly = true;
-        dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Control;
-        dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI", 9F);
-        dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.WindowText;
-        dataGridViewCellStyle9.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-        dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-        dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+        dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle9.BackColor = SystemColors.Control;
+        dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle9.ForeColor = SystemColors.WindowText;
+        dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle9.WrapMode = DataGridViewTriState.True;
         dtgFoodOrders.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
-        dtgFoodOrders.Size = new System.Drawing.Size(569, 126);
+        dtgFoodOrders.Size = new Size(569, 126);
         dtgFoodOrders.TabIndex = 5;
-        // 
-        // lblOrdersRemainingShow
-        // 
-        lblOrdersRemainingShow.AutoSize = true;
-        lblOrdersRemainingShow.ForeColor = System.Drawing.Color.White;
-        lblOrdersRemainingShow.Location = new System.Drawing.Point(155, 131);
-        lblOrdersRemainingShow.Name = "lblOrdersRemainingShow";
-        lblOrdersRemainingShow.Size = new System.Drawing.Size(28, 15);
-        lblOrdersRemainingShow.TabIndex = 4;
-        lblOrdersRemainingShow.Text = "Test";
-        // 
-        // label3
-        // 
-        label3.AutoSize = true;
-        label3.ForeColor = System.Drawing.Color.White;
-        label3.Location = new System.Drawing.Point(52, 131);
-        label3.Name = "label3";
-        label3.Size = new System.Drawing.Size(99, 15);
-        label3.TabIndex = 3;
-        label3.Text = "Orders remaining";
-        // 
-        // lblFoodOptionShow
-        // 
-        lblFoodOptionShow.AutoSize = true;
-        lblFoodOptionShow.ForeColor = System.Drawing.Color.White;
-        lblFoodOptionShow.Location = new System.Drawing.Point(155, 88);
-        lblFoodOptionShow.Name = "lblFoodOptionShow";
-        lblFoodOptionShow.Size = new System.Drawing.Size(28, 15);
-        lblFoodOptionShow.TabIndex = 2;
-        lblFoodOptionShow.Text = "Test";
-        // 
-        // label1
-        // 
-        label1.AutoSize = true;
-        label1.ForeColor = System.Drawing.Color.White;
-        label1.Location = new System.Drawing.Point(52, 88);
-        label1.Name = "label1";
-        label1.Size = new System.Drawing.Size(97, 15);
-        label1.TabIndex = 1;
-        label1.Text = "Your food option";
         // 
         // lblOrderFood
         // 
         lblOrderFood.AutoSize = true;
-        lblOrderFood.ForeColor = System.Drawing.Color.White;
-        lblOrderFood.Location = new System.Drawing.Point(333, 26);
+        lblOrderFood.Font = new Font("Cambria", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblOrderFood.ForeColor = Color.White;
+        lblOrderFood.Location = new Point(437, 14);
         lblOrderFood.Name = "lblOrderFood";
-        lblOrderFood.Size = new System.Drawing.Size(65, 15);
+        lblOrderFood.Size = new Size(77, 17);
         lblOrderFood.TabIndex = 0;
         lblOrderFood.Text = "Order food";
         // 
+        // btnCancelBooking
+        // 
+        btnCancelBooking.BackColor = Color.FromArgb(60, 110, 113);
+        btnCancelBooking.FlatStyle = FlatStyle.Popup;
+        btnCancelBooking.ForeColor = Color.White;
+        btnCancelBooking.Location = new Point(91, 237);
+        btnCancelBooking.Name = "btnCancelBooking";
+        btnCancelBooking.Size = new Size(115, 31);
+        btnCancelBooking.TabIndex = 8;
+        btnCancelBooking.Text = "Cancel booking";
+        btnCancelBooking.UseVisualStyleBackColor = false;
+        // 
+        // lblWelcomeMsg
+        // 
+        lblWelcomeMsg.Font = new Font("Cambria", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        lblWelcomeMsg.ForeColor = Color.White;
+        lblWelcomeMsg.Location = new Point(598, 50);
+        lblWelcomeMsg.Name = "lblWelcomeMsg";
+        lblWelcomeMsg.Size = new Size(391, 26);
+        lblWelcomeMsg.TabIndex = 4;
+        lblWelcomeMsg.Text = "Welcome";
+        lblWelcomeMsg.TextAlign = ContentAlignment.MiddleCenter;
+        // 
         // FormCustomerDashboard
         // 
-        AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-        AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        BackColor = System.Drawing.Color.FromArgb(((int)((byte)40)), ((int)((byte)75)), ((int)((byte)99)));
-        ClientSize = new System.Drawing.Size(1587, 840);
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(40, 75, 99);
+        ClientSize = new Size(1587, 840);
         Controls.Add(panel4);
         Controls.Add(panel2);
         Controls.Add(panel1);
         Controls.Add(panel3);
-        FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-        Location = new System.Drawing.Point(15, 15);
-        StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+        FormBorderStyle = FormBorderStyle.None;
+        Location = new Point(15, 15);
+        Name = "FormCustomerDashboard";
+        StartPosition = FormStartPosition.CenterScreen;
         Load += FormCustomerDashboard_Load_1;
         panel1.ResumeLayout(false);
         panel1.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+        ((ISupportInitialize)pictureBox1).EndInit();
         panel2.ResumeLayout(false);
         panel2.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)nudDuration).EndInit();
-        ((System.ComponentModel.ISupportInitialize)dgvRooms).EndInit();
-        ((System.ComponentModel.ISupportInitialize)dgvBookings).EndInit();
+        panel6.ResumeLayout(false);
+        panel6.PerformLayout();
+        ((ISupportInitialize)nudDuration).EndInit();
+        ((ISupportInitialize)dgvRooms).EndInit();
+        ((ISupportInitialize)dgvBookings).EndInit();
         panel3.ResumeLayout(false);
         panel3.PerformLayout();
         panel4.ResumeLayout(false);
         panel4.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)nudOrderQuantity).EndInit();
-        ((System.ComponentModel.ISupportInitialize)dtgFoodOrders).EndInit();
+        panel5.ResumeLayout(false);
+        panel5.PerformLayout();
+        ((ISupportInitialize)nudOrderQuantity).EndInit();
+        ((ISupportInitialize)dtgFoodOrders).EndInit();
         ResumeLayout(false);
     }
 
@@ -615,8 +679,6 @@ partial class FormCustomerDashboard
 
     private System.Windows.Forms.ComboBox cmbFoodOption;
     private System.Windows.Forms.ComboBox cmbHotels;
-  
-    private System.Windows.Forms.DateTimePicker dtpCheckIn;
  
     private System.Windows.Forms.ComboBox cmbRoomTypes;
     private System.Windows.Forms.Button btnSearch;
@@ -626,7 +688,6 @@ partial class FormCustomerDashboard
     private Label lblFoodOption;
     private System.Windows.Forms.Label lblRoomType;
     private System.Windows.Forms.Label lblHotel;
-    private System.Windows.Forms.Label lblPickRoom;
     private System.Windows.Forms.Label lblBooking;
     private Label label6;
     private Label lblDays;
@@ -634,19 +695,24 @@ partial class FormCustomerDashboard
     private System.Windows.Forms.Label lblBookings;
     private System.Windows.Forms.Panel panel3;
     private System.Windows.Forms.Panel panel4;
-    private Label lblOrderFood;
+    private System.Windows.Forms.Label lblOrderFood;
     private Label label1;
     private Label lblFoodOptionShow;
     private Label label3;
     private Label lblOrdersRemainingShow;
     private System.Windows.Forms.DataGridView dtgFoodOrders;
-    private Label lblFoodOrders;
-    private TextBox txtNewOrder;
-    private Button btnOrderFood;
+    private System.Windows.Forms.Label lblFoodOrders;
+    private System.Windows.Forms.TextBox txtNewOrder;
+    private System.Windows.Forms.Button btnOrderFood;
     private System.Windows.Forms.Button btnLogOut;
-    private Label label7;
-    private NumericUpDown nudOrderQuantity;
-    private Label lblQuantity;
+    private System.Windows.Forms.Label label7;
+    private System.Windows.Forms.NumericUpDown nudOrderQuantity;
+    private System.Windows.Forms.Label lblQuantity;
     private Button btnBook;
     private System.Windows.Forms.PictureBox pictureBox1;
+    private System.Windows.Forms.Panel panel5;
+    private Panel panel6;
+    private DateTimePicker dtpCheckIn;
+    private Button btnCancelBooking;
+    private Label lblWelcomeMsg;
 }

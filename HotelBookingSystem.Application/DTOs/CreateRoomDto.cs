@@ -6,8 +6,11 @@ namespace HotelBookingSystem.Application.DTOs
     {
         public int FloorId { get; set; }
         public int RoomTypeId { get; set; }
-        public string RoomNumber { get; set; } = string.Empty;
         public int? DurationHoursOverride { get; set; }
+        
+        public int CreatedByUserId { get; set; }
+        
+        
         
     }
 }

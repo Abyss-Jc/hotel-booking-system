@@ -45,7 +45,8 @@ namespace HotelBookingSystem.WinForms.Views
         event EventHandler BookRoomClick;
         event EventHandler OrderFoodClick;
         event EventHandler SelectedBookingChanged;
-        
+        event EventHandler CancelBookingClick;
+
         // === UI State ===
         void SetBookingPanelEnabled(bool enabled);
         void SetFoodOrderPanelEnabled(bool enabled);
