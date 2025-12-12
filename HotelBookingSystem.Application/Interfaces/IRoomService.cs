@@ -15,5 +15,5 @@ namespace HotelBookingSystem.Application.Interfaces
         Task<RoomAvailabilityDto> CheckAvailabilityAsync(int roomId, DateTimeOffset checkIn, int durationHours);
         Task<List<RoomDto>> GetRoomsByHotelAsync(int hotelId);
         Task<List<RoomDto>> GetRoomsByFloorAsync(int floorId);
+        Task<int> GetDefaultHoursAsync(int roomId);
     }}
-

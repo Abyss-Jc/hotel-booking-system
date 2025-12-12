@@ -209,5 +209,23 @@ namespace HotelBookingSystem.Infrastructure.Services
 
             await _dbContext.SaveChangesAsync();
         }
+
+        public async Task<int> GetDefaultBookingHoursAsync(int ?hotelId)
+        {
+            if(hotelId == null)
+                throw new ArgumentNullException(nameof(hotelId), "Hotel ID cannot be null.");
+            
+            if (hotelId <= 0)
+                throw new ArgumentException("Invalid hotel ID.", nameof(hotelId));
+
+            var hotel = await _dbContext.Hotels
+                .AsNoTracking()
+                .FirstOrDefaultAsync(h => h.HotelId == hotelId);
+
+            if (hotel == null)
+                throw new KeyNotFoundException($"Hotel with ID {hotelId} not found.");
+
+            return hotel.DefaultBookingHours;
+        }
     }
 }

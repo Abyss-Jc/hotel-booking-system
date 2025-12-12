@@ -12,5 +12,7 @@ namespace HotelBookingSystem.Application.Interfaces
         Task<HotelDto> AddHotelAsync(CreateHotelDto createDto);
         Task UpdateHotelAsync(UpdateHotelDto updateDto);
         Task DeleteHotelAsync(int id);
+        // Devuelve las horas de reserva por defecto para un hotel dado
+        Task<int> GetDefaultBookingHoursAsync(int? hotelId);
     }
 }

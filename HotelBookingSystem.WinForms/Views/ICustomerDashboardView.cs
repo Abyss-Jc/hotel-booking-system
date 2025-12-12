@@ -28,6 +28,7 @@ namespace HotelBookingSystem.WinForms.Views
         void LoadSearchResults(List<RoomDto> rooms);
         void LoadMyBookings(List<BookingDto> bookings);
         void LoadFoodOrders(List<FoodOrderDto> orders);
+        void ClearFoodOrderList();
         
         // === User Info & Status ===
         void SetCurrentUser(UserDto user);
@@ -36,6 +37,8 @@ namespace HotelBookingSystem.WinForms.Views
         void ShowBookingConfirmation(string message);
         void ShowError(string message);
         void ShowSuccess(string message);
+        
+        void LoadDefaultBookingHours(int hours);
         
         // === Navigation ===
         event EventHandler LogoutClick;
@@ -46,6 +49,8 @@ namespace HotelBookingSystem.WinForms.Views
         event EventHandler OrderFoodClick;
         event EventHandler SelectedBookingChanged;
         event EventHandler CancelBookingClick;
+
+        event EventHandler SelectedHotelChanged;
 
         // === UI State ===
         void SetBookingPanelEnabled(bool enabled);

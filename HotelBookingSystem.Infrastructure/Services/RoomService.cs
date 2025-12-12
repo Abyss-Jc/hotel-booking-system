@@ -210,6 +210,26 @@ namespace HotelBookingSystem.Infrastructure.Services
             return rooms.Select(room => MapToDtoAsync(room).Result).ToList();
         }
 
+        public async Task<int> GetDefaultHoursAsync(int roomId)
+        {
+            var room = await _context.Rooms
+                .Include(r => r.Floor)
+                    .ThenInclude(f => f.Hotel)
+                .FirstOrDefaultAsync(r => r.RoomId == roomId);
+
+            if (room == null)
+                throw new KeyNotFoundException($"Room with ID {roomId} not found");
+
+            // If the room has an override, use it; otherwise fall back to hotel default
+            if (room.DurationHoursOverride.HasValue)
+                return room.DurationHoursOverride.Value;
+
+            if (room.Floor?.Hotel == null)
+                throw new InvalidOperationException("Room does not have an associated hotel to obtain default hours.");
+
+            return room.Floor.Hotel.DefaultBookingHours;
+        }
+
         // Helper method to generate the next room number based on floor number
         
         private async Task<string> GenerateNextRoomNumberAsync(int floorId, int floorNumber)
