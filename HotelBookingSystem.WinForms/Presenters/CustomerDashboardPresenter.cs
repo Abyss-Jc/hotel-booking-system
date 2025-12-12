@@ -55,6 +55,7 @@ namespace HotelBookingSystem.WinForms.Presenters
             _view.SelectedBookingChanged += OnSelectedBookingChanged;
             _view.LogoutClick += OnLogout;
             _view.CancelBookingClick += OnCancelBookingAsync;
+            _view.SelectedHotelChanged += OnSelectedHotelChangedAsync;
         }
 
 
@@ -90,7 +91,10 @@ namespace HotelBookingSystem.WinForms.Presenters
                 await _bookingService.CancelBookingAsync(selectedBooking.BookingId);
                 _view.ShowSuccess("Booking cancelled successfully!");
                 
+                _view.ClearFoodOrderList();
                 await LoadUserBookings();
+                
+
             }
             catch (Exception ex)
             {
@@ -241,12 +245,31 @@ namespace HotelBookingSystem.WinForms.Presenters
                     $"Total hours: {duration}"
                 );
 
+                
+                
                 // Recargar bookings
                 await LoadUserBookings();
             }
             catch (Exception ex)
             {
                 _view.ShowError($"Booking error: {ex.Message}");
+            }
+        }
+
+        private async void OnSelectedHotelChangedAsync(object? sender, EventArgs e)
+        {
+            try
+            {
+                var selectedHotelId = _view.SelectedHotelId;
+                if (selectedHotelId.HasValue)
+                {
+                    int hours = await _hotelService.GetDefaultBookingHoursAsync(selectedHotelId.Value);
+                    _view.LoadDefaultBookingHours(hours);
+                }
+            }
+            catch(Exception ex)
+            {
+                _view.ShowError($"Error loading default booking hours: {ex.Message}");
             }
         }
 

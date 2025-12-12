@@ -9,10 +9,7 @@ namespace HotelBookingSystem.WinForms.Forms;
 
 public partial class FormCustomerDashboard : Form, ICustomerDashboardView
 {
-
     private CustomerDashboardPresenter? _presenter;
-
-
 
 
     private readonly BindingSource _bsHotels = new();
@@ -25,7 +22,6 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
     private readonly FormLogin _loginForm;
 
     private UserDto _currentUser = new();
-
 
 
     public FormCustomerDashboard(FormLogin loginForm)
@@ -43,14 +39,13 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
         ConfigureRoomsGrid();
         ConfigureFoodOrdersGrid();
         ConfigureBookingsGrid();
+        
 
         // Setup data bindings and event handlers
         SetupDataBindings();
         SetupEventHandlers();
 
         this.Load += FormCustomerDashboard_Load;
-
-
     }
 
     private async void FormCustomerDashboard_Load(object? sender, EventArgs e)
@@ -62,15 +57,14 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"An error occurred while loading the dashboard: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show($"An error occurred while loading the dashboard: {ex.Message}", "Error",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
-
     }
 
     private CustomerDashboardPresenter GetPresenter()
     {
         return new CustomerDashboardPresenter(
-
             this,
             Program.ServiceProvider.GetRequiredService<IHotelService>(),
             Program.ServiceProvider.GetRequiredService<IRoomTypeService>(),
@@ -83,8 +77,18 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
         );
     }
 
+    public void LoadDefaultBookingHours(int hours)
+    {
+        nudDays.Value =hours / 24; 
+        nudHours.Value = hours % 24;
+    }
 
-
+    public void ClearFoodOrderList()
+    {
+        _bsFoodOrders.Clear();
+        txtNewOrder.Text = string.Empty;
+        nudOrderQuantity.Value = 1;
+    }
 
     private void ConfigureBookingsGrid()
     {
@@ -133,9 +137,9 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
             HeaderText = "Check-Out",
             DataPropertyName = "CheckOutDate",
             DefaultCellStyle = { Format = "g" }
-
         });
     }
+
     private void ConfigureFoodOrdersGrid()
     {
         dtgFoodOrders.Columns.Clear();
@@ -172,7 +176,6 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
             DefaultCellStyle = { Format = "C2" }
         });
     }
-
 
 
     private void ConfigureRoomsGrid()
@@ -218,7 +221,6 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
             HeaderText = "Assets",
             DataPropertyName = "AssetSummary",
             AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-
         });
 
         dgvRooms.DefaultCellStyle.ForeColor = Color.Black;
@@ -236,7 +238,6 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
 
     private void SetupDataBindings()
     {
-
         _bsHotels.DataSource = new List<HotelDto>();
         _bsRoomTypes.DataSource = new List<RoomTypeDto>();
         _bsFoodOptions.DataSource = new List<FoodOptionDto>();
@@ -271,6 +272,9 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
         btnOrderFood.Click += (s, e) => OrderFoodClick?.Invoke(this, EventArgs.Empty);
         btnLogOut.Click += BtnLogOut_Click;
         btnCancelBooking.Click += (s, e) => CancelBookingClick?.Invoke(this, EventArgs.Empty);
+        cmbHotels.SelectedIndexChanged += (s, e) => SelectedHotelChanged?.Invoke(this, EventArgs.Empty);
+        
+        
 
         // Selection changes
         dgvBookings.SelectionChanged += (s, e) => SelectedBookingChanged?.Invoke(this, EventArgs.Empty);
@@ -282,7 +286,6 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
 
     private void BtnLogOut_Click(object? sender, EventArgs e)
     {
-
         _loginForm.Show();
         Close();
     }
@@ -298,7 +301,7 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
 
     public DateTimeOffset CheckInDate => dtpCheckIn.Value;
 
-    public int DurationHours => (int)nudDuration.Value * 24; //Convert days to hours
+    public int DurationHours => (int)(nudDays.Value * 24) + (int)nudHours.Value; //Convert days to hours
 
     public RoomDto? SelectedRoom => _bsRooms.Current as RoomDto;
 
@@ -364,7 +367,15 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
 
     public void SetRemainingMeals(int remaining)
     {
-        lblOrdersRemainingShow.Text = remaining.ToString();
+        if (remaining == int.MaxValue)
+        {
+            lblOrdersRemainingShow.Text = "Unlimited";
+        }
+        else
+        {
+            lblOrdersRemainingShow.Text = remaining.ToString();
+        }
+        
         lblOrdersRemainingShow.ForeColor = remaining > 0 ? System.Drawing.Color.LightGreen : System.Drawing.Color.Red;
     }
 
@@ -410,6 +421,8 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
 
     public event EventHandler? CancelBookingClick;
 
+    public event EventHandler? SelectedHotelChanged;
+
 
     //Event cleanup
 
@@ -426,86 +439,69 @@ public partial class FormCustomerDashboard : Form, ICustomerDashboardView
 
     private void label1_Click(object sender, EventArgs e)
     {
-
     }
 
     private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
     {
-
     }
 
     private void panel2_Paint(object sender, PaintEventArgs e)
     {
-
     }
 
     private void label2_Click(object sender, EventArgs e)
     {
-
     }
 
     private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
-
     }
 
     private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
-
     }
 
     private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
     {
-
     }
 
     private void label6_Click(object sender, EventArgs e)
     {
-
     }
 
     private void lblBooking_Click(object sender, EventArgs e)
     {
-
     }
 
     private void label8_Click(object sender, EventArgs e)
     {
-
     }
 
     private void lblCheckInDate_Click(object sender, EventArgs e)
     {
-
     }
 
     private void panel3_Paint(object sender, PaintEventArgs e)
     {
-
     }
 
     private void FormCustomerDashboard_Load_1(object sender, EventArgs e)
     {
-
     }
 
     private void lblOrdersRemainingShow_Click(object sender, EventArgs e)
     {
-
     }
 
     private void lblFoodOptionShow_Click(object sender, EventArgs e)
     {
-
     }
 
     private void nudDuration_ValueChanged(object sender, EventArgs e)
     {
-
     }
 
     private void label2_Click_1(object sender, EventArgs e)
     {
-
     }
 }
