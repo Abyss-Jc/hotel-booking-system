@@ -12,6 +12,8 @@ namespace HotelBookingSystem.Application.DTOs
         public string LastName { get; set; } = string.Empty;
         public string Phone { get; set; } = string.Empty;
         public List<string> Roles { get; set; } = new List<string>();
+        
+        public string RolesSummary => string.Join(", ", Roles);
 
     }
     
