@@ -21,6 +21,7 @@ public class AdminDashboardPresenter
     private readonly IFoodOrderService _foodOrderService;
     private readonly IRoomTypeService _roomTypeService;
     private readonly IFoodOptionService _foodOptionService;
+    private readonly IUserService _userService;
     private readonly int _currentAdminId;
 
     private const string DUMMY_TEXT = "Loading...";
@@ -36,6 +37,7 @@ public class AdminDashboardPresenter
         IFoodOrderService foodOrderService,
         IRoomTypeService roomTypeService,
         IFoodOptionService foodOptionService,
+        IUserService userService,
         int currentAdminId)
     {
         _view = view;
@@ -49,6 +51,7 @@ public class AdminDashboardPresenter
         _foodOrderService = foodOrderService;
         _roomTypeService = roomTypeService;
         _foodOptionService = foodOptionService;
+        _userService = userService;
 
         SubscribeToEvents();
     }
@@ -58,8 +61,45 @@ public class AdminDashboardPresenter
         _view.LoadDashboard += OnLoadDashboardAsync;
         _view.NodeExpanded += OnNodeExpanding;
         _view.NodeSelected += OnNodeSelected;
-        
+
+        _view.PromoteUserClick += OnPromoteUserContextClicked;
+
     }
+
+    private async void OnPromoteUserContextClicked(object? sender, EventArgs e)
+    {
+        var user = _view.SelectedUserInGrid;
+        
+        if (user == null)
+        {
+            _view.ShowError("No user selected.");
+            return;
+        }
+        
+        if (user.Roles.Contains("Admin"))
+        {
+            _view.ShowError("Selected user is already an Admin.");
+            return;
+        }
+
+        await _userService.PromoteToAdminAsync(user.UserId);
+        _view.ShowMessage($"User {user.Username} has been promoted to Admin.");
+        await LoadUsers();
+    }
+
+    private async Task LoadUsers()
+    {
+        try
+        {
+            var users = await _userService.GetAllUsersAsync();
+            _view.LoadUserGrid(users);
+        }
+        catch (Exception ex)
+        {
+            _view.ShowError($"Error loading users: {ex.Message}");
+        }
+    }
+
 
     private void OnNodeSelected(object? sender, TreeViewEventArgs e)
     {
@@ -525,6 +565,11 @@ public class AdminDashboardPresenter
     private async void OnLoadDashboardAsync(object? sender, EventArgs e)
     {
         _view.ClearTreeView();
+        _view.ConfigureUsersGrid(); 
+
+        await LoadUsers();
+        
+        
 
         // Preload types for the PropertyGrid
         RoomTypeConverter.RoomTypes = await _roomTypeService.GetAllRoomTypesAsync();

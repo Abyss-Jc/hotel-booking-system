@@ -15,9 +15,11 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
     private UserDto _currentUser = new();
     public event TreeViewCancelEventHandler? NodeExpanded;
     public event TreeViewEventHandler? NodeSelected;
-    
+
 
     public event EventHandler? LoadDashboard;
+    
+    public event EventHandler? PromoteUserClick;
 
     private readonly FormLogin _loginForm;
 
@@ -46,10 +48,82 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
             Program.ServiceProvider.GetRequiredService<IFoodOrderService>(),
             Program.ServiceProvider.GetRequiredService<IRoomTypeService>(),
             Program.ServiceProvider.GetRequiredService<IFoodOptionService>(),
+            Program.ServiceProvider.GetRequiredService<IUserService>(),
             _currentUser.UserId
         );
     }
 
+
+    public void ConfigureUsersGrid()
+    {
+        dgvUsers.AutoGenerateColumns = false;
+        dgvUsers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        dgvUsers.MultiSelect = false;
+        dgvUsers.Columns.Clear();
+
+        dgvUsers.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = "Username",
+            HeaderText = "Username",
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+        });
+
+        dgvUsers.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = "Email",
+            HeaderText = "Email",
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+        });
+
+        dgvUsers.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = "FirstName",
+            HeaderText = "First Name",
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+        });
+
+        dgvUsers.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = "LastName",
+            HeaderText = "Last Name",
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+        });
+
+        dgvUsers.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = "Phone",
+            HeaderText = "Phone",
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+        });
+
+        dgvUsers.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = "RolesSummary",
+            HeaderText = "Roles",
+            AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+        });
+        
+    }
+
+
+
+
+    public UserDto? SelectedUserInGrid
+    {
+        get
+        {
+            if (dgvUsers.SelectedRows.Count > 0)
+                return dgvUsers.SelectedRows[0].DataBoundItem as UserDto;
+            return null;
+        }
+    }
+
+    public void LoadUserGrid(List<UserDto> users)
+    {
+        dgvUsers.DataSource = null;
+        dgvUsers.DataSource = users;
+        
+    }
 
     private void BtnLogOut_Click(object? sender, EventArgs e)
     {
@@ -142,6 +216,9 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
         tvHotels.AfterSelect += (s, e) => NodeSelected?.Invoke(s, e);
         btnLogOut.Click += BtnLogOut_Click;
         this.Load += (s, e) => LoadDashboard?.Invoke(s, e);
+        
+        
+        menuItemPromote.Click += (s, e) => PromoteUserClick?.Invoke(s, e);
     }
 
     public void AddNodeTo(TreeNode? parentNode, TreeNode childNode)
@@ -183,6 +260,11 @@ public partial class FormAdminDashboard : Form, IAdminDashboardView
     }
 
     private void tvHotels_AfterSelect(object sender, TreeViewEventArgs e)
+    {
+
+    }
+
+    private void dgvUsers_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
 
     }
