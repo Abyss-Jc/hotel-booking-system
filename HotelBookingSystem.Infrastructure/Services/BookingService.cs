@@ -92,7 +92,7 @@ namespace HotelBookingSystem.Infrastructure.Services
                 _context.Bookings.Add(booking);
                 await _context.SaveChangesAsync();
 
-                // cargar relaciones mínimas para DTO
+                // reload minimal relations for DTO
                 await _context.Entry(booking).Reference(b => b.FoodOption).LoadAsync();
                 await _context.Entry(booking).Reference(b => b.Room).LoadAsync();
                 if (booking.Room != null)
@@ -392,4 +392,3 @@ namespace HotelBookingSystem.Infrastructure.Services
         }
     }
 }
-

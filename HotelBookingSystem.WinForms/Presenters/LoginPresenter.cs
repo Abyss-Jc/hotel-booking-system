@@ -55,7 +55,7 @@ namespace HotelBookingSystem.WinForms.Presenters
                     return;
                 }
 
-                // Navegación
+                // Navigation
                 _view.Hide();
                 if (user.Roles.Contains("Admin"))
                 {

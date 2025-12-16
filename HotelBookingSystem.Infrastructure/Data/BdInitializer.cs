@@ -10,7 +10,7 @@ namespace HotelBookingSystem.Infrastructure.Data
 {
     public static class DbInitializer
     {
-        public static async Task InitializeAsync(AppDbContext context, bool isDevelopment = false)
+        public static async Task InitializeAsync(AppDbContext context, bool isDevelopment = true)
         {
             //Apply migrations if any
             await context.Database.MigrateAsync();
@@ -52,39 +52,105 @@ namespace HotelBookingSystem.Infrastructure.Data
                 await context.SaveChangesAsync();
                 Console.WriteLine("Food options seeded");
             }
-
-            // Seed Admin User (only in development and if no users exist)
-            if (isDevelopment && !await context.Users.AnyAsync())
+            
+            // Seed Room Types
+            var standardType = await context.RoomTypes.FirstOrDefaultAsync(rt => rt.TypeName == "Standard");
+            if (standardType == null)
             {
-                var adminRole = await context.Roles.FirstAsync(r => r.RoleName == "Admin");
-                
-                // verify if admin user already exists
-                if (!await context.Users.AnyAsync(u => u.Username == "admin"))
+                standardType = new RoomType
                 {
-                    var adminUser = new User
-                    {
-                        Username = "admin",
-                        PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin123!"),
-                        FirstName = "System",
-                        LastName = "Administrator",
-                        Email = "admin@hotel.com",
-                        Phone = "555-0001",
-                        CreatedAt = DateTimeOffset.UtcNow,
-                        CreatedBy = null
-                    };
-                    
-                    context.Users.Add(adminUser);
-                    await context.SaveChangesAsync();
-
-                    context.UserRoles.Add(new UserRole 
-                    { 
-                        UserId = adminUser.UserId, 
-                        RoleId = adminRole.RoleId 
-                    });
-                    await context.SaveChangesAsync();
-                    Console.WriteLine("Admin user created (admin / Admin123!)");
-                }
+                    TypeName = "Standard",
+                    Description = "Standard room with basic amenities",
+                    BasePrice = 100.00m,
+                    MaxOccupancy = 2,
+                    IsActive = true,
+                    CreatedAt = DateTimeOffset.UtcNow,
+                    CreatedBy = 1
+                };
+                context.RoomTypes.Add(standardType);
+                
+                var deluxeType = new RoomType
+                {
+                    TypeName = "Deluxe",
+                    Description = "Deluxe room with premium amenities",
+                    BasePrice = 200.00m,
+                    MaxOccupancy = 4,
+                    IsActive = true,
+                    CreatedAt = DateTimeOffset.UtcNow,
+                    CreatedBy = 1
+                };
+                context.RoomTypes.Add(deluxeType);
+                
+                var suiteType = new RoomType
+                {
+                    TypeName = "Suite",
+                    Description = "Luxury suite with separate living area",
+                    BasePrice = 350.00m,
+                    MaxOccupancy = 6,
+                    IsActive = true,
+                    CreatedAt = DateTimeOffset.UtcNow,
+                    CreatedBy = 1
+                };
+                context.RoomTypes.Add(suiteType);
+                
+                var familyType = new RoomType
+                {
+                    TypeName = "Family",
+                    Description = "Spacious room suitable for families",
+                    BasePrice = 250.00m,
+                    MaxOccupancy = 5,
+                    IsActive = true,
+                    CreatedAt = DateTimeOffset.UtcNow,
+                    CreatedBy = 1
+                };
+                context.RoomTypes.Add(familyType);
+                
+                var cheaperType = new RoomType
+                {
+                    TypeName = "Economy",
+                    Description = "Budget-friendly room with essential amenities",
+                    BasePrice = 75.00m,
+                    MaxOccupancy = 2,
+                    IsActive = true,
+                    CreatedAt = DateTimeOffset.UtcNow,
+                    CreatedBy = 1
+                };
+                context.RoomTypes.Add(cheaperType);
+                
+                await context.SaveChangesAsync();
             }
+            
+            // Seed Admin User (only if not exists)
+            var adminRole = await context.Roles.FirstAsync(r => r.RoleName == "Admin");
+                
+            // verify if admin user already exists
+            if (!await context.Users.AnyAsync(u => u.Username == "admin"))
+            {
+                var adminUser = new User
+                {
+                    Username = "admin",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin123!"),
+                    FirstName = "System",
+                    LastName = "Administrator",
+                    Email = "admin@hotel.com",
+                    Phone = "555-0001",
+                    CreatedAt = DateTimeOffset.UtcNow,
+                    CreatedBy = null
+                };
+                    
+                context.Users.Add(adminUser);
+                await context.SaveChangesAsync();
+
+                context.UserRoles.Add(new UserRole 
+                { 
+                    UserId = adminUser.UserId, 
+                    RoleId = adminRole.RoleId 
+                });
+                await context.SaveChangesAsync();
+                Console.WriteLine("Admin user created (admin / Admin123!)");
+            }
+            
+            
 
             // Seed Demo Hotel  (only in development and if no hotels exist)
             if (isDevelopment && !await context.Hotels.AnyAsync())

@@ -7,8 +7,8 @@ using HotelBookingSystem.Application.DTOs;
 namespace HotelBookingSystem.WinForms.ViewModels;
 
 /// <summary>
-/// ViewModel simple para seleccionar un Asset desde un PropertyGrid.
-/// La propiedad visible será AssetName (con lista desplegable) y se podrá obtener el AssetId seleccionado.
+/// Simple ViewModel to select an Asset from a PropertyGrid.
+/// The visible property will be AssetName (with a dropdown) and the selected AssetId can be retrieved.
 /// </summary>
 public class SelectAssetViewModel : INotifyPropertyChanged
 {
@@ -26,7 +26,7 @@ public class SelectAssetViewModel : INotifyPropertyChanged
 
     [Category("Selection")]
     [DisplayName("Asset")]
-    [Description("Seleccione un asset de la lista.")]
+    [Description("Select an asset from the list.")]
     [TypeConverter(typeof(AssetConverter))]
     public string AssetName
     {
@@ -64,5 +64,3 @@ public class SelectAssetViewModel : INotifyPropertyChanged
         return true;
     }
 }
-
-

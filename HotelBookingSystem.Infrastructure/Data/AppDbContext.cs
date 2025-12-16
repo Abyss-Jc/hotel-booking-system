@@ -1,5 +1,4 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using HotelBookingSystem.Domain.Entities;
 
 
@@ -170,7 +169,7 @@ namespace HotelBookingSystem.Infrastructure.Data
             
             modelBuilder.Entity<FoodOption>()
                 .Property(fo => fo.Price)
-                .HasPrecision(18, 2); // 18 dígitos, 2 decimales
+                .HasPrecision(18, 2); // 18 digits, 2 decimals
 
             modelBuilder.Entity<FoodOrder>()
                 .Property(fo => fo.UnitPrice)

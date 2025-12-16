@@ -36,7 +36,7 @@ namespace HotelBookingSystem.Application.Validators
 
         private static void ValidateDefaultBookingHours(int hours)
         {
-            if (hours <= 0 || hours > 168) // Máximo 1 semana
+            if (hours <= 0 || hours > 168) // Maximum 1 week
                 throw new ArgumentException("Default booking hours must be between 1 and 168");
         }
 

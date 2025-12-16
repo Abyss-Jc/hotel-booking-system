@@ -4,7 +4,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using HotelBookingSystem.Application.DTOs;
 
-// 1. Agregamos la interfaz explícita
+// 1. We add the explicit interface
 public class CreateHotelViewModel : INotifyPropertyChanged
 {
     private string _name = string.Empty;
@@ -97,4 +97,4 @@ public class CreateHotelViewModel : INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         return true;
     }
-}   
+}

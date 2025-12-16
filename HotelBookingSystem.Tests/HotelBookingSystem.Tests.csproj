@@ -1,7 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
+        <TargetFramework>net8.0-windows</TargetFramework>
+
+        <UseWindowsForms>true</UseWindowsForms>
+
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
 
@@ -17,6 +20,7 @@
         <PackageReference Include="NUnit" Version="3.14.0"/>
         <PackageReference Include="NUnit.Analyzers" Version="3.9.0"/>
         <PackageReference Include="NUnit3TestAdapter" Version="4.5.0"/>
+        <PackageReference Include="Moq" Version="4.20.70" />
     </ItemGroup>
 
     <ItemGroup>
@@ -24,13 +28,15 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\HotelBookingSystem.Application\HotelBookingSystem.Application.csproj" />
-      <ProjectReference Include="..\HotelBookingSystem.Domain\HotelBookingSystem.Domain.csproj" />
-      <ProjectReference Include="..\HotelBookingSystem.Infrastructure\HotelBookingSystem.Infrastructure.csproj" />
+        <ProjectReference Include="..\HotelBookingSystem.Application\HotelBookingSystem.Application.csproj" />
+        <ProjectReference Include="..\HotelBookingSystem.Domain\HotelBookingSystem.Domain.csproj" />
+        <ProjectReference Include="..\HotelBookingSystem.Infrastructure\HotelBookingSystem.Infrastructure.csproj" />
+
+        <ProjectReference Include="..\HotelBookingSystem.WinForms\HotelBookingSystem.WinForms.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Views\" />
+        <Folder Include="Views\" />
     </ItemGroup>
 
 </Project>
